@@ -1,87 +1,129 @@
 # ICT Analyst: Learning Fundamentals for Beginners
 
 Role path: ICT Analyst
-Audience: beginners and career switchers
+Audience: true beginners and career switchers
 Cost: free tools only
 Author: Pradip Pandey
+Estimated reading time: 35 to 45 minutes
 
-## 1. Why this path matters
-This guide is the starting document for the ICT Analyst path. Read it before Lab 1. Every later lab assumes you can install the free tools listed here, keep notes, and verify your own work.
+## 1. What is this role and a day in the life
+ICT Analyst work is practical. A junior ICT analyst interviews a stakeholder, writes a testable requirement, checks the data, and presents a recommendation with evidence.
 
-## 2. Learning outcomes
+You do not need to know every tool on day one. You do need to follow a procedure, check the result, and write down what happened.
+
+## 2. Plain-English starting point
+An analyst is a translator. Stakeholders describe a problem in everyday language. The analyst turns that into requirements, process steps, and numbers a manager can act on.
+
+Read this guide once before Lab 1. Then keep it open while you work. If a lab step uses a word you do not know, come back to the glossary.
+
+## 3. Learning outcomes
 After this guide you should be able to:
-- Gather and write requirements.
-- Map a simple business process.
-- Analyse CSV data with SQLite and Python.
-- Present findings in a free dashboard.
+- Explain the role in two or three plain sentences.
+- Install or open the free tools listed below.
+- Use the starter commands or clicks without guessing.
+- Avoid the common beginner mistakes.
+- Answer the entry-level interview questions.
+- Follow the six-week roadmap and tick the readiness checklist.
 
-## 3. Core concepts
-- **Stakeholders:** Analysts identify who needs the system and what success looks like.
-- **Requirements:** Functional and non-functional needs must be testable.
-- **Process mapping:** A current-state flow shows delays and hand-offs.
-- **Data analysis:** Clean data before drawing conclusions.
-- **Communication:** Findings need a recommendation, not only a chart.
+## 4. Core concepts from scratch
+An analyst is a translator. Stakeholders describe a problem in everyday language. The analyst turns that into requirements, process steps, and numbers a manager can act on.
 
-## 4. Free tools you will use
-- Python 3
-- SQLite
-- LibreOffice or Excel alternative
-- Power BI Desktop free on Windows, or Python charts
+Work through these ideas slowly:
+- Stakeholder: A person who uses, funds, or is affected by a system.
+- Requirement: A testable statement of what the system must do.
+- Acceptance criteria: The checks that prove a requirement is met.
+- Process map: A drawing of how work moves from start to finish.
+- Current state: How the work happens today.
+- Future state: How the work should happen after the change.
 
-## 5. Safe lab rules
-- Practise only on systems you own or on isolated virtual networks.
-- Never scan, exploit, or log in to systems you do not have written permission to test.
+A useful habit is to say the idea out loud, then prove it with one command or one screenshot.
+
+## 5. Glossary
+- **Stakeholder:** A person who uses, funds, or is affected by a system.
+- **Requirement:** A testable statement of what the system must do.
+- **Acceptance criteria:** The checks that prove a requirement is met.
+- **Process map:** A drawing of how work moves from start to finish.
+- **Current state:** How the work happens today.
+- **Future state:** How the work should happen after the change.
+- **CSV:** A simple table file of comma-separated values.
+- **SQL:** The language used to query a database.
+- **Dashboard:** A visual summary of the numbers.
+- **Recommendation:** A proposed action supported by evidence.
+- **Risk:** Something that could stop the change from succeeding.
+- **Scope:** What is included and excluded from the work.
+
+## 6. Essential tools and free download links
+- **Python 3:** Free language for reports. Download or sign up at https://www.python.org/downloads/
+- **SQLite:** Free local database. Download or sign up at https://www.sqlite.org/download.html
+- **Power BI Desktop:** Free Windows dashboard tool. Download or sign up at https://www.microsoft.com/download/details.aspx?id=58494
+- **LibreOffice:** Free spreadsheet alternative. Download or sign up at https://www.libreoffice.org/download/download/
+
+Create one notes folder before Lab 1. Save screenshots with names such as `ict-analyst-lab1-verify.png`.
+
+## 7. Commands and clicks cheat sheet
+Copy these examples only inside your own lab:
+- `python3 --version` — Confirm Python is installed.
+- `sqlite3 tickets.db` — Open the lab database.
+- `python3 report.py` — Run the reporting script.
+
+If a command fails, read the error, check spelling, and confirm you are in the correct folder or device.
+
+## 8. Common beginner pitfalls
+- Writing vague requirements such as make it faster.
+- Drawing a process map with no named owner for each step.
+- Charting data before checking the row counts.
+- Presenting a chart with no recommendation.
+- Using a paid BI tool when a free option is required.
+
+## 9. Entry-level interview questions and model answers
+**Q: What makes a requirement testable?**
+
+A: A reviewer can observe a pass or fail result.
+
+**Q: Why map the current process first?**
+
+A: You cannot improve a flow you have not described accurately.
+
+**Q: Why use SQLite in this path?**
+
+A: It is free, local, and enough for small analysis labs.
+
+**Q: What belongs in a recommendation pack?**
+
+A: Problem, evidence, options, preferred option, risks, and next steps.
+
+**Q: What is a stakeholder?**
+
+A: Anyone who uses, funds, supports, or is affected by the system.
+
+**Q: How do you check a dashboard?**
+
+A: Compare the chart totals with the source query.
+
+## 10. Six-week free-resource study roadmap
+1. Week 1: Write the stakeholder brief and requirements.
+2. Week 2: Map the current and future process.
+3. Week 3: Load ticket data into SQLite and run counts.
+4. Week 4: Build the Python report and findings note.
+5. Week 5: Create the dashboard and recommendation pack.
+6. Week 6: Present the pack in five minutes and answer questions.
+
+Study in short sessions. Finish one lab completely before starting the next.
+
+## 11. Readiness checklist
+- I can write a testable requirement.
+- I can map a simple process with owners.
+- I can query SQLite and explain the counts.
+- I can produce a free chart or dashboard.
+- I can recommend one action and name one risk.
+
+If any box is still unclear, repeat the matching lab before the capstone.
+
+## 12. Safe lab rules
+- Practise only on systems you own or on isolated lab networks.
+- Never scan, exploit, or sign in to systems you do not have written permission to test.
 - Keep cloud labs on free-tier or student credits and delete resources when finished.
 - Store passwords in a local notes file. Do not commit secrets to GitHub.
 
-## 6. Beginner study plan
-1. Write a requirements brief.
-2. Map the current process.
-3. Load sample data into SQLite.
-4. Finish with a dashboard and recommendation pack.
-
-## 7. How to use the labs
-1. Open Lab 1 and complete every numbered step.
-2. Copy expected outputs into a lab journal.
-3. If a verification command fails, use the troubleshooting section before moving on.
-4. Finish Lab 5 only after Labs 1-4 verify cleanly.
-
-## 8. First action
-Start Lab 1: Stakeholder interview and requirements brief after you install the tools in section 4.
-
-## 9. Evidence to keep
-- Screenshots of successful verification commands
-- A one-page summary of what you built
-- Cleanup confirmation so no paid cloud resources remain
-
-## Appendix A. Free tool installation
-1. Install Python 3 and confirm with: python3 --version
-2. Confirm SQLite with: python3 -c "import sqlite3; print(sqlite3.sqlite_version)"
-3. Install a free editor such as VS Code or use a plain text editor.
-4. On Windows, download Power BI Desktop free from Microsoft if you want the desktop dashboard.
-5. If Power BI is unavailable, install matplotlib with: python3 -m pip install matplotlib
-6. LibreOffice Calc can open the CSV exports at no cost.
-
-
-## Appendix B. Expected output checkpoints
-1. After tool installation, the required program launches or the version command prints a version string.
-2. After addressing or account setup, the verification command returns the planned names, IPs, users, or resources.
-3. After the main configuration, the success test in the Verification section passes.
-4. After a deliberate negative test, the blocked action fails in the way the lab describes.
-5. After cleanup, leftover lab resources, containers, or temporary accounts are removed or clearly documented.
-
-Sample journal format:
-- Command or click:
-- Expected result:
-- Actual result:
-- Pass or fail:
-- Screenshot filename:
-
-
-## Appendix C. Extra troubleshooting
-- If a command is not found, install the missing free package and reopen the terminal.
-- If a permission error appears, confirm you are using the lab admin account and sudo where the step requires it.
-- If a web console does not load, confirm the service is running and the URL uses the correct localhost port.
-- If a cloud command fails, run the matching login command again and confirm the free subscription is selected.
-- If a verification step fails, do not continue to the next lab. Recheck the previous milestone first.
-- If you are unsure whether a resource is billable, delete the lab resource group, container, or VM and recreate it later.
+## 13. First action
+Complete Step 0 of Lab 1 only after you can open the main tool for this path and save a notes file.

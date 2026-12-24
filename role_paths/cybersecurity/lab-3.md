@@ -4,86 +4,186 @@ Level: Intermediate
 Estimated time: 80 minutes
 Cost: free resources only
 Author: Pradip Pandey
+Path: Cybersecurity
 
-## 1. Objectives
+## Overview and why it matters
+This lab is part of the Cybersecurity path. A junior SOC analyst watches alerts, checks logs, decides whether activity is expected, and writes a clear ticket. The work is careful, evidence-based, and limited to authorised systems.
+
+Learning objectives:
 - Capture ICMP and HTTP on LabNet
 - Filter packets
 - Export a short analysis
 
-## 2. Free tools and prerequisites
+Real-world relevance: junior staff are trusted when they can follow a procedure, prove the result, and explain it in plain English.
+
+Exact free tools:
+- VirtualBox: Free hypervisor for isolated VMs. Link: https://www.virtualbox.org/wiki/Downloads
+- Ubuntu 22.04: Free defender VM. Link: https://ubuntu.com/download/desktop
+- Kali Linux: Free lab workstation for authorised tests. Link: https://www.kali.org/get-kali/
+- Wireshark: Free packet analyser. Link: https://www.wireshark.org/download.html
+- Nmap: Free host and port scanner for lab targets. Link: https://nmap.org/download.html
 - Wireshark
 - Lab VMs
 
-## 3. Setup
-1. Install Wireshark on the host or Kali: sudo apt install -y wireshark
-2. Allow non-root capture if prompted.
+## Step 0 - Basic environment and tool setup
+Do these checks before the main procedure. If any check fails, fix it first.
 
-## 4. Scenario and architecture
+1. Download VirtualBox from https://www.virtualbox.org/wiki/Downloads and install it.
+2. Download Ubuntu 22.04 from https://ubuntu.com/download/desktop.
+3. Download Kali Linux from https://www.kali.org/get-kali/.
+4. Create two VMs and attach both to LabNet only.
+5. Install both operating systems and take a snapshot named clean-start.
+6. Create a folder named cyber-labs for notes, scans, and screenshots.
+7. Install Wireshark on the host or Kali: sudo apt install -y wireshark
+8. Allow non-root capture if prompted.
+
+After setup, confirm you can open the main tool, see a terminal or console if the lab needs one, and save a file in your notes folder.
+
+## Lab scenario and architecture
 Generate ping and a simple HTTP request between Kali and Ubuntu, then analyse the capture.
 
-## 5. Step-by-step procedure
-1. On Ubuntu run: sudo apt install -y python3
-2. On Ubuntu run: python3 -m http.server 8080
-3. Start Wireshark and capture on the LabNet interface.
-4. From Kali run: ping -c 4 192.168.56.20
-5. From Kali run: curl http://192.168.56.20:8080
-6. Stop the capture.
-7. Apply filter: icmp
-8. Apply filter: http
-9. Apply filter: ip.addr == 192.168.56.20
-10. Export the capture as cyber-lab3.pcapng
-11. Write the source, destination, and protocol for three packets.
+Draw or write the layout before you start. Include names, addresses, users, or folders used in this lab.
 
-## 6. Expected results
+## Granular step-by-step procedure
+Work through one step at a time. Read the expected output before you continue.
+
+### Step 1
+What you are doing: On Ubuntu run: sudo apt install -y python3
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: On Ubuntu run: sudo apt install -y python3
+
+Expected output: The package command finishes without an error and returns to the prompt.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 2
+What you are doing: On Ubuntu run: python3 -m http.server 8080
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: On Ubuntu run: python3 -m http.server 8080
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 3
+What you are doing: Start Wireshark and capture on the LabNet interface.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Start Wireshark and capture on the LabNet interface.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 4
+What you are doing: From Kali run: ping -c 4 192.168.56.20
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: From Kali run: ping -c 4 192.168.56.20
+
+Expected output: The ping output shows replies and 0 percent packet loss, or a clear failure if the lab expects isolation.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 5
+What you are doing: From Kali run: curl http://192.168.56.20:8080
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: From Kali run: curl http://192.168.56.20:8080
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 6
+What you are doing: Stop the capture.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Stop the capture.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 7
+What you are doing: Apply filter: icmp
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Apply filter: icmp
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 8
+What you are doing: Apply filter: http
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Apply filter: http
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 9
+What you are doing: Apply filter: ip.addr == 192.168.56.20
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Apply filter: ip.addr == 192.168.56.20
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 10
+What you are doing: Export the capture as cyber-lab3.pcapng
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Export the capture as cyber-lab3.pcapng
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 11
+What you are doing: Write the source, destination, and protocol for three packets.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Write the source, destination, and protocol for three packets.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+
+## Expected results
 - ICMP echo request and reply are visible.
 - HTTP GET to port 8080 is visible.
 - The pcap file is saved.
 
-## 7. Verification
+## Verification and testing
+Run every check below. Save a screenshot of each successful result.
 1. Confirm filters change the packet list.
 2. Confirm no capture was taken on a public interface.
+3. Repeat the main success test from the procedure and save the output.
+4. Confirm every expected result in the previous section is true.
+5. Write pass or fail for each check in your lab journal.
 
-## 8. Troubleshooting
+## Troubleshooting common beginner mistakes
 - **No packets:** Capture on the LabNet adapter.
 - **HTTP missing:** Confirm the Python server is still running.
+- Wrong folder or device: run pwd or check the selected VM, then repeat the step.
+- Verification fails: stop, compare the screen with the expected output, and fix this step before continuing.
+- A cloud or container resource is still running: stop or delete it before you finish.
 
-## 9. Cleanup
+## Cleanup and portfolio tips
 1. Stop the Python HTTP server with Ctrl+C.
 2. Keep the pcap for the journal.
 
-## 10. Portfolio evidence
-Save screenshots of the verification commands, a short architecture note, and the cleanup confirmation. These artefacts are what a recruiter or assessor can review.
-
-## Appendix A. Free tool installation
-1. Download VirtualBox from https://www.virtualbox.org and install it.
-2. Download Ubuntu 22.04 and Kali Linux ISO files from the official sites.
-3. In VirtualBox, create Host-only network LabNet.
-4. Create one VM for Ubuntu and one for Kali, each with 2 CPU and 2-4 GB RAM.
-5. Attach both VMs to LabNet only.
-6. Install Nmap on Kali with: sudo apt update && sudo apt install -y nmap
-7. Install Wireshark with: sudo apt install -y wireshark
-8. Confirm both VMs boot to a login prompt before starting the lab steps.
-
-
-## Appendix B. Expected output checkpoints
-1. After tool installation, the required program launches or the version command prints a version string.
-2. After addressing or account setup, the verification command returns the planned names, IPs, users, or resources.
-3. After the main configuration, the success test in the Verification section passes.
-4. After a deliberate negative test, the blocked action fails in the way the lab describes.
-5. After cleanup, leftover lab resources, containers, or temporary accounts are removed or clearly documented.
-
-Sample journal format:
-- Command or click:
-- Expected result:
-- Actual result:
-- Pass or fail:
-- Screenshot filename:
-
-
-## Appendix C. Extra troubleshooting
-- If a command is not found, install the missing free package and reopen the terminal.
-- If a permission error appears, confirm you are using the lab admin account and sudo where the step requires it.
-- If a web console does not load, confirm the service is running and the URL uses the correct localhost port.
-- If a cloud command fails, run the matching login command again and confirm the free subscription is selected.
-- If a verification step fails, do not continue to the next lab. Recheck the previous milestone first.
-- If you are unsure whether a resource is billable, delete the lab resource group, container, or VM and recreate it later.
+Portfolio tips:
+- Save the verification screenshots in a folder named after this lab.
+- Write three sentences: what you built, how you tested it, and what you would improve.
+- Add the write-up to GitHub or LinkedIn only after secrets and public IPs are removed.
+- Keep cloud, container, and VM resources stopped or deleted when the lab is finished.

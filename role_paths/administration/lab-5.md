@@ -4,83 +4,184 @@ Level: Advanced Capstone
 Estimated time: 120 minutes
 Cost: free resources only
 Author: Pradip Pandey
+Path: Systems Administration
 
-## 1. Objectives
+## Overview and why it matters
+This lab is part of the Systems Administration path. A junior administrator creates accounts, checks services, applies updates, restores a file from backup, and writes down what changed.
+
+Learning objectives:
 - Create department folders
 - Apply group permissions
 - Document backup and access
 
-## 2. Free tools and prerequisites
+Real-world relevance: junior staff are trusted when they can follow a procedure, prove the result, and explain it in plain English.
+
+Exact free tools:
+- Ubuntu 22.04: Free server or desktop OS. Link: https://ubuntu.com/download/desktop
+- VirtualBox: Free VM platform. Link: https://www.virtualbox.org/wiki/Downloads
+- WSL2: Free Ubuntu environment on Windows. Link: https://learn.microsoft.com/windows/wsl/install
 - Ubuntu VM
 - Samba or local share folder
 
-## 3. Setup
-1. Boot Ubuntu.
-2. Reuse itops users from Lab 1.
+## Step 0 - Basic environment and tool setup
+Do these checks before the main procedure. If any check fails, fix it first.
 
-## 4. Scenario and architecture
+1. Install VirtualBox from https://www.virtualbox.org/wiki/Downloads or enable WSL2 with: wsl --install -d Ubuntu
+2. Create a VM with 2 CPU, 4 GB RAM, and 25 GB disk.
+3. Install Ubuntu with a local administrator user.
+4. Open a terminal.
+5. Run: sudo apt update && sudo apt upgrade -y
+6. Create a folder named admin-labs for notes and backups.
+7. Boot Ubuntu.
+8. Reuse itops users from Lab 1.
+
+After setup, confirm you can open the main tool, see a terminal or console if the lab needs one, and save a file in your notes folder.
+
+## Lab scenario and architecture
 Build /srv/files with hr and it folders. HR files are not readable by helpdesk. IT files are writable by sysadmin.
 
-## 5. Step-by-step procedure
-1. Run: sudo apt install -y samba
-2. Run: sudo mkdir -p /srv/files/hr /srv/files/it
-3. Run: sudo groupadd hrteam || true
-4. Run: sudo chown -R sysadmin:itops /srv/files/it
-5. Run: sudo chmod 770 /srv/files/it
-6. Run: sudo chown -R root:hrteam /srv/files/hr
-7. Run: sudo chmod 770 /srv/files/hr
-8. Create a Samba share definition for /srv/files/it in /etc/samba/smb.conf if you want SMB access.
-9. Run: sudo testparm
-10. Create a backup of /srv/files with tar.
-11. Write an access matrix showing who can read each folder.
+Draw or write the layout before you start. Include names, addresses, users, or folders used in this lab.
 
-## 6. Expected results
+## Granular step-by-step procedure
+Work through one step at a time. Read the expected output before you continue.
+
+### Step 1
+What you are doing: Run: sudo apt install -y samba
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: sudo apt install -y samba
+
+Expected output: The package command finishes without an error and returns to the prompt.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 2
+What you are doing: Run: sudo mkdir -p /srv/files/hr /srv/files/it
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: sudo mkdir -p /srv/files/hr /srv/files/it
+
+Expected output: The new folder exists. A later ls or file explorer view shows it.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 3
+What you are doing: Run: sudo groupadd hrteam || true
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: sudo groupadd hrteam || true
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 4
+What you are doing: Run: sudo chown -R sysadmin:itops /srv/files/it
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: sudo chown -R sysadmin:itops /srv/files/it
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 5
+What you are doing: Run: sudo chmod 770 /srv/files/it
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: sudo chmod 770 /srv/files/it
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 6
+What you are doing: Run: sudo chown -R root:hrteam /srv/files/hr
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: sudo chown -R root:hrteam /srv/files/hr
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 7
+What you are doing: Run: sudo chmod 770 /srv/files/hr
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: sudo chmod 770 /srv/files/hr
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 8
+What you are doing: Create a Samba share definition for /srv/files/it in /etc/samba/smb.conf if you want SMB access.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Create a Samba share definition for /srv/files/it in /etc/samba/smb.conf if you want SMB access.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 9
+What you are doing: Run: sudo testparm
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: sudo testparm
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 10
+What you are doing: Create a backup of /srv/files with tar.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Create a backup of /srv/files with tar.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 11
+What you are doing: Write an access matrix showing who can read each folder.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Write an access matrix showing who can read each folder.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+
+## Expected results
 - Folder permissions match the access matrix.
 - Backup archive exists.
 - testparm reports no fatal errors if Samba is used.
 
-## 7. Verification
+## Verification and testing
+Run every check below. Save a screenshot of each successful result.
 1. Run: ls -ld /srv/files/hr /srv/files/it
 2. Attempt access as helpdesk and record the result.
+3. Repeat the main success test from the procedure and save the output.
+4. Confirm every expected result in the previous section is true.
+5. Write pass or fail for each check in your lab journal.
 
-## 8. Troubleshooting
+## Troubleshooting common beginner mistakes
 - **Permission denied unexpectedly:** Check group membership with id.
 - **Samba fails:** Run testparm and fix the share stanza.
+- Wrong folder or device: run pwd or check the selected VM, then repeat the step.
+- Verification fails: stop, compare the screen with the expected output, and fix this step before continuing.
+- A cloud or container resource is still running: stop or delete it before you finish.
 
-## 9. Cleanup
+## Cleanup and portfolio tips
 1. Keep the access matrix and backup.
 2. Do not expose Samba to the internet.
 
-## 10. Portfolio evidence
-Save screenshots of the verification commands, a short architecture note, and the cleanup confirmation. These artefacts are what a recruiter or assessor can review.
-
-## Appendix A. Free tool installation
-1. Install VirtualBox or enable WSL2.
-2. Install Ubuntu 22.04 and create a local admin user.
-3. Run: sudo apt update && sudo apt upgrade -y
-4. Confirm systemd with: systemctl --version
-5. Optional: download a Windows evaluation ISO only if you want to repeat the same checks in a Windows VM.
-
-
-## Appendix B. Expected output checkpoints
-1. After tool installation, the required program launches or the version command prints a version string.
-2. After addressing or account setup, the verification command returns the planned names, IPs, users, or resources.
-3. After the main configuration, the success test in the Verification section passes.
-4. After a deliberate negative test, the blocked action fails in the way the lab describes.
-5. After cleanup, leftover lab resources, containers, or temporary accounts are removed or clearly documented.
-
-Sample journal format:
-- Command or click:
-- Expected result:
-- Actual result:
-- Pass or fail:
-- Screenshot filename:
-
-
-## Appendix C. Extra troubleshooting
-- If a command is not found, install the missing free package and reopen the terminal.
-- If a permission error appears, confirm you are using the lab admin account and sudo where the step requires it.
-- If a web console does not load, confirm the service is running and the URL uses the correct localhost port.
-- If a cloud command fails, run the matching login command again and confirm the free subscription is selected.
-- If a verification step fails, do not continue to the next lab. Recheck the previous milestone first.
-- If you are unsure whether a resource is billable, delete the lab resource group, container, or VM and recreate it later.
+Portfolio tips:
+- Save the verification screenshots in a folder named after this lab.
+- Write three sentences: what you built, how you tested it, and what you would improve.
+- Add the write-up to GitHub or LinkedIn only after secrets and public IPs are removed.
+- Keep cloud, container, and VM resources stopped or deleted when the lab is finished.

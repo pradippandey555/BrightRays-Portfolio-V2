@@ -4,87 +4,178 @@ Level: Advanced Capstone
 Estimated time: 140 minutes
 Cost: free resources only
 Author: Pradip Pandey
+Path: Cybersecurity
 
-## 1. Objectives
+## Overview and why it matters
+This lab is part of the Cybersecurity path. A junior SOC analyst watches alerts, checks logs, decides whether activity is expected, and writes a clear ticket. The work is careful, evidence-based, and limited to authorised systems.
+
+Learning objectives:
 - Detect suspicious activity
 - Collect evidence
 - Write an incident report
 
-## 2. Free tools and prerequisites
+Real-world relevance: junior staff are trusted when they can follow a procedure, prove the result, and explain it in plain English.
+
+Exact free tools:
+- VirtualBox: Free hypervisor for isolated VMs. Link: https://www.virtualbox.org/wiki/Downloads
+- Ubuntu 22.04: Free defender VM. Link: https://ubuntu.com/download/desktop
+- Kali Linux: Free lab workstation for authorised tests. Link: https://www.kali.org/get-kali/
+- Wireshark: Free packet analyser. Link: https://www.wireshark.org/download.html
+- Nmap: Free host and port scanner for lab targets. Link: https://nmap.org/download.html
 - Lab VMs
 - Nmap
 - Wireshark
 - Wazuh or auth logs
 
-## 3. Setup
-1. Start from clean snapshots.
-2. Create a timeline document.
+## Step 0 - Basic environment and tool setup
+Do these checks before the main procedure. If any check fails, fix it first.
 
-## 4. Scenario and architecture
+1. Download VirtualBox from https://www.virtualbox.org/wiki/Downloads and install it.
+2. Download Ubuntu 22.04 from https://ubuntu.com/download/desktop.
+3. Download Kali Linux from https://www.kali.org/get-kali/.
+4. Create two VMs and attach both to LabNet only.
+5. Install both operating systems and take a snapshot named clean-start.
+6. Create a folder named cyber-labs for notes, scans, and screenshots.
+7. Start from clean snapshots.
+8. Create a timeline document.
+
+After setup, confirm you can open the main tool, see a terminal or console if the lab needs one, and save a file in your notes folder.
+
+## Lab scenario and architecture
 A lab user reports unexpected SSH failures. You will collect scan data, packet evidence, and authentication logs, then write a one-page incident report.
 
-## 5. Step-by-step procedure
-1. Record the current time as detection time.
-2. From Kali, generate five failed SSH attempts against Ubuntu.
-3. On Ubuntu collect: sudo journalctl -u ssh -n 50 --no-pager
-4. Capture the traffic in Wireshark during the failed logins.
-5. Run a local Nmap scan of the Ubuntu host and save the output.
-6. Identify source IP, target account, and timestamps.
-7. Write containment: disable the targeted account or block the source on the lab firewall.
-8. Write eradication and recovery notes.
-9. Write lessons learned and one detection improvement.
-10. Save the report as cyber-lab5-incident.md
+Draw or write the layout before you start. Include names, addresses, users, or folders used in this lab.
 
-## 6. Expected results
+## Granular step-by-step procedure
+Work through one step at a time. Read the expected output before you continue.
+
+### Step 1
+What you are doing: Record the current time as detection time.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Record the current time as detection time.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 2
+What you are doing: From Kali, generate five failed SSH attempts against Ubuntu.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: From Kali, generate five failed SSH attempts against Ubuntu.
+
+Expected output: The SSH client connects, or the lab records the expected failed login.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 3
+What you are doing: On Ubuntu collect: sudo journalctl -u ssh -n 50 --no-pager
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: On Ubuntu collect: sudo journalctl -u ssh -n 50 --no-pager
+
+Expected output: The SSH client connects, or the lab records the expected failed login.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 4
+What you are doing: Capture the traffic in Wireshark during the failed logins.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Capture the traffic in Wireshark during the failed logins.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 5
+What you are doing: Run a local Nmap scan of the Ubuntu host and save the output.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run a local Nmap scan of the Ubuntu host and save the output.
+
+Expected output: Nmap lists the lab host and any open ports found on that host only.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 6
+What you are doing: Identify source IP, target account, and timestamps.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Identify source IP, target account, and timestamps.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 7
+What you are doing: Write containment: disable the targeted account or block the source on the lab firewall.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Write containment: disable the targeted account or block the source on the lab firewall.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 8
+What you are doing: Write eradication and recovery notes.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Write eradication and recovery notes.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 9
+What you are doing: Write lessons learned and one detection improvement.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Write lessons learned and one detection improvement.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 10
+What you are doing: Save the report as cyber-lab5-incident.md
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Save the report as cyber-lab5-incident.md
+
+Expected output: The file is saved and can be reopened.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+
+## Expected results
 - Timeline includes detection, evidence, and containment.
 - Logs and packets support the findings.
 - The report is saved.
 
-## 7. Verification
+## Verification and testing
+Run every check below. Save a screenshot of each successful result.
 1. Check the report has evidence references.
 2. Confirm containment command output is captured.
+3. Repeat the main success test from the procedure and save the output.
+4. Confirm every expected result in the previous section is true.
+5. Write pass or fail for each check in your lab journal.
 
-## 8. Troubleshooting
+## Troubleshooting common beginner mistakes
 - **Missing logs:** Reproduce the failed logins and collect journalctl again.
 - **Report too vague:** Add timestamps and command output.
+- Wrong folder or device: run pwd or check the selected VM, then repeat the step.
+- Verification fails: stop, compare the screen with the expected output, and fix this step before continuing.
+- A cloud or container resource is still running: stop or delete it before you finish.
 
-## 9. Cleanup
+## Cleanup and portfolio tips
 1. Restore clean snapshots after evidence is saved.
 2. Keep the report, not the noisy VM state.
 
-## 10. Portfolio evidence
-Save screenshots of the verification commands, a short architecture note, and the cleanup confirmation. These artefacts are what a recruiter or assessor can review.
-
-## Appendix A. Free tool installation
-1. Download VirtualBox from https://www.virtualbox.org and install it.
-2. Download Ubuntu 22.04 and Kali Linux ISO files from the official sites.
-3. In VirtualBox, create Host-only network LabNet.
-4. Create one VM for Ubuntu and one for Kali, each with 2 CPU and 2-4 GB RAM.
-5. Attach both VMs to LabNet only.
-6. Install Nmap on Kali with: sudo apt update && sudo apt install -y nmap
-7. Install Wireshark with: sudo apt install -y wireshark
-8. Confirm both VMs boot to a login prompt before starting the lab steps.
-
-
-## Appendix B. Expected output checkpoints
-1. After tool installation, the required program launches or the version command prints a version string.
-2. After addressing or account setup, the verification command returns the planned names, IPs, users, or resources.
-3. After the main configuration, the success test in the Verification section passes.
-4. After a deliberate negative test, the blocked action fails in the way the lab describes.
-5. After cleanup, leftover lab resources, containers, or temporary accounts are removed or clearly documented.
-
-Sample journal format:
-- Command or click:
-- Expected result:
-- Actual result:
-- Pass or fail:
-- Screenshot filename:
-
-
-## Appendix C. Extra troubleshooting
-- If a command is not found, install the missing free package and reopen the terminal.
-- If a permission error appears, confirm you are using the lab admin account and sudo where the step requires it.
-- If a web console does not load, confirm the service is running and the URL uses the correct localhost port.
-- If a cloud command fails, run the matching login command again and confirm the free subscription is selected.
-- If a verification step fails, do not continue to the next lab. Recheck the previous milestone first.
-- If you are unsure whether a resource is billable, delete the lab resource group, container, or VM and recreate it later.
+Portfolio tips:
+- Save the verification screenshots in a folder named after this lab.
+- Write three sentences: what you built, how you tested it, and what you would improve.
+- Add the write-up to GitHub or LinkedIn only after secrets and public IPs are removed.
+- Keep cloud, container, and VM resources stopped or deleted when the lab is finished.

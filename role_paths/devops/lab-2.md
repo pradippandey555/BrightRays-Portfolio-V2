@@ -4,78 +4,132 @@ Level: Beginner
 Estimated time: 75 minutes
 Cost: free resources only
 Author: Pradip Pandey
+Path: DevOps
 
-## 1. Objectives
+## Overview and why it matters
+This lab is part of the DevOps path. A junior DevOps engineer commits a small change, lets CI run tests, builds a container, and records how to roll the change back.
+
+Learning objectives:
 - Write a tiny app
 - Create a Dockerfile
 - Run the container
 
-## 2. Free tools and prerequisites
+Real-world relevance: junior staff are trusted when they can follow a procedure, prove the result, and explain it in plain English.
+
+Exact free tools:
+- Git: Free version control. Link: https://git-scm.com/downloads
+- GitHub: Free repository hosting and Actions. Link: https://github.com
+- Docker: Free container engine. Link: https://docs.docker.com/get-docker/
+- Terraform: Free infrastructure-as-code CLI. Link: https://developer.hashicorp.com/terraform/install
 - Docker
 - Python 3
 
-## 3. Setup
-1. Install Docker.
-2. Create folder devops-lab2.
+## Step 0 - Basic environment and tool setup
+Do these checks before the main procedure. If any check fails, fix it first.
 
-## 4. Scenario and architecture
+1. Install Git from https://git-scm.com/downloads.
+2. Install Docker from https://docs.docker.com/get-docker/.
+3. Install Python 3 and run: python3 --version
+4. Install Terraform from https://developer.hashicorp.com/terraform/install.
+5. Create a folder named devops-labs for repositories and notes.
+6. Create folder devops-lab2.
+
+After setup, confirm you can open the main tool, see a terminal or console if the lab needs one, and save a file in your notes folder.
+
+## Lab scenario and architecture
 Serve a one-line Python HTTP app from a container on port 8000.
 
-## 5. Step-by-step procedure
-1. Create app.py that prints hello from devops lab 2 using http.server or Flask if already installed.
-2. Create Dockerfile with FROM python:3.11-slim, COPY, and CMD.
-3. Run: docker build -t devops-lab2 .
-4. Run: docker run --rm -p 8000:8000 devops-lab2
-5. Open http://localhost:8000 or curl it.
-6. Run: docker images
+Draw or write the layout before you start. Include names, addresses, users, or folders used in this lab.
 
-## 6. Expected results
+## Granular step-by-step procedure
+Work through one step at a time. Read the expected output before you continue.
+
+### Step 1
+What you are doing: Create app.py that prints hello from devops lab 2 using http.server or Flask if already installed.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Create app.py that prints hello from devops lab 2 using http.server or Flask if already installed.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 2
+What you are doing: Create Dockerfile with FROM python:3.11-slim, COPY, and CMD.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Create Dockerfile with FROM python:3.11-slim, COPY, and CMD.
+
+Expected output: Docker prints the container, image, or hello-world success message.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 3
+What you are doing: Run: docker build -t devops-lab2 .
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: docker build -t devops-lab2 .
+
+Expected output: Docker prints the container, image, or hello-world success message.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 4
+What you are doing: Run: docker run --rm -p 8000:8000 devops-lab2
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: docker run --rm -p 8000:8000 devops-lab2
+
+Expected output: Docker prints the container, image, or hello-world success message.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 5
+What you are doing: Open http://localhost:8000 or curl it.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Open http://localhost:8000 or curl it.
+
+Expected output: The requested window, device, or page is visible on screen.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 6
+What you are doing: Run: docker images
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: docker images
+
+Expected output: Docker prints the container, image, or hello-world success message.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+
+## Expected results
 - The image builds.
 - The container responds on port 8000.
 
-## 7. Verification
+## Verification and testing
+Run every check below. Save a screenshot of each successful result.
 1. Run: docker ps while the container is running.
 2. Confirm curl returns the lab message.
+3. Repeat the main success test from the procedure and save the output.
+4. Confirm every expected result in the previous section is true.
+5. Write pass or fail for each check in your lab journal.
 
-## 8. Troubleshooting
+## Troubleshooting common beginner mistakes
 - **Port conflict:** Map 8001:8000.
 - **Build fails:** Check Dockerfile filenames and context.
+- Wrong folder or device: run pwd or check the selected VM, then repeat the step.
+- Verification fails: stop, compare the screen with the expected output, and fix this step before continuing.
+- A cloud or container resource is still running: stop or delete it before you finish.
 
-## 9. Cleanup
+## Cleanup and portfolio tips
 1. Stop the container.
 2. Keep the image for Lab 3 if useful.
 
-## 10. Portfolio evidence
-Save screenshots of the verification commands, a short architecture note, and the cleanup confirmation. These artefacts are what a recruiter or assessor can review.
-
-## Appendix A. Free tool installation
-1. Install Git from https://git-scm.com
-2. Create a free GitHub account.
-3. Install Docker and confirm with: docker run --rm hello-world
-4. Install Python 3 and confirm with: python3 --version
-5. Download the free Terraform CLI from HashiCorp and confirm with: terraform version
-6. Create a GitHub personal access token or SSH key for pushes.
-
-
-## Appendix B. Expected output checkpoints
-1. After tool installation, the required program launches or the version command prints a version string.
-2. After addressing or account setup, the verification command returns the planned names, IPs, users, or resources.
-3. After the main configuration, the success test in the Verification section passes.
-4. After a deliberate negative test, the blocked action fails in the way the lab describes.
-5. After cleanup, leftover lab resources, containers, or temporary accounts are removed or clearly documented.
-
-Sample journal format:
-- Command or click:
-- Expected result:
-- Actual result:
-- Pass or fail:
-- Screenshot filename:
-
-
-## Appendix C. Extra troubleshooting
-- If a command is not found, install the missing free package and reopen the terminal.
-- If a permission error appears, confirm you are using the lab admin account and sudo where the step requires it.
-- If a web console does not load, confirm the service is running and the URL uses the correct localhost port.
-- If a cloud command fails, run the matching login command again and confirm the free subscription is selected.
-- If a verification step fails, do not continue to the next lab. Recheck the previous milestone first.
-- If you are unsure whether a resource is billable, delete the lab resource group, container, or VM and recreate it later.
+Portfolio tips:
+- Save the verification screenshots in a folder named after this lab.
+- Write three sentences: what you built, how you tested it, and what you would improve.
+- Add the write-up to GitHub or LinkedIn only after secrets and public IPs are removed.
+- Keep cloud, container, and VM resources stopped or deleted when the lab is finished.

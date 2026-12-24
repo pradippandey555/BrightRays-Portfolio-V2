@@ -4,79 +4,123 @@ Level: Beginner
 Estimated time: 70 minutes
 Cost: free resources only
 Author: Pradip Pandey
+Path: Cloud
 
-## 1. Objectives
+## Overview and why it matters
+This lab is part of the Cloud path. A junior cloud engineer creates a resource group, checks identity and network rules, reviews logs, and deletes unused resources so the bill stays at zero.
+
+Learning objectives:
 - Sign in
 - Install Azure CLI
 - Create and list a resource group
 
-## 2. Free tools and prerequisites
+Real-world relevance: junior staff are trusted when they can follow a procedure, prove the result, and explain it in plain English.
+
+Exact free tools:
+- Azure free account: Free or student Azure subscription. Link: https://azure.microsoft.com/free
+- Azure CLI: Command-line tool for Azure. Link: https://learn.microsoft.com/cli/azure/install-azure-cli
+- AWS Free Tier: Optional alternative cloud account. Link: https://aws.amazon.com/free
 - Azure free or student account
 - Azure CLI
 
-## 3. Setup
-1. Create an Azure free or student account at https://azure.microsoft.com/free
-2. Install Azure CLI from Microsoft docs for your OS.
-3. Run: az login
-4. Complete the browser sign-in.
+## Step 0 - Basic environment and tool setup
+Do these checks before the main procedure. If any check fails, fix it first.
 
-## 4. Scenario and architecture
+1. Open https://azure.microsoft.com/free and create a free or student account.
+2. Sign in to https://portal.azure.com and confirm the subscription is active.
+3. Install Azure CLI from https://learn.microsoft.com/cli/azure/install-azure-cli.
+4. Open a terminal and run: az version
+5. Run: az login and complete the browser sign-in.
+6. Run: az account show and confirm the subscription name.
+7. Create a budget alert in the portal before deploying any resource.
+8. Create an Azure free or student account at https://azure.microsoft.com/free
+9. Complete the browser sign-in.
+
+After setup, confirm you can open the main tool, see a terminal or console if the lab needs one, and save a file in your notes folder.
+
+## Lab scenario and architecture
 Create resource group rg-cloud-lab1 in australiaeast or the nearest free-tier region.
 
-## 5. Step-by-step procedure
-1. Run: az account show
-2. Run: az group create --name rg-cloud-lab1 --location australiaeast
-3. Run: az group list --output table
-4. Run: az group show --name rg-cloud-lab1
-5. Optional AWS path: aws configure, then aws sts get-caller-identity
+Draw or write the layout before you start. Include names, addresses, users, or folders used in this lab.
 
-## 6. Expected results
+## Granular step-by-step procedure
+Work through one step at a time. Read the expected output before you continue.
+
+### Step 1
+What you are doing: Run: az account show
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: az account show
+
+Expected output: Azure CLI prints the requested resource details or a success message.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 2
+What you are doing: Run: az group create --name rg-cloud-lab1 --location australiaeast
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: az group create --name rg-cloud-lab1 --location australiaeast
+
+Expected output: Azure CLI prints the requested resource details or a success message.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 3
+What you are doing: Run: az group list --output table
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: az group list --output table
+
+Expected output: Azure CLI prints the requested resource details or a success message.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 4
+What you are doing: Run: az group show --name rg-cloud-lab1
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: az group show --name rg-cloud-lab1
+
+Expected output: Azure CLI prints the requested resource details or a success message.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 5
+What you are doing: Optional AWS path: aws configure, then aws sts get-caller-identity
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Optional AWS path: aws configure, then aws sts get-caller-identity
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+
+## Expected results
 - az account show returns your subscription.
 - rg-cloud-lab1 appears in the group list.
 
-## 7. Verification
+## Verification and testing
+Run every check below. Save a screenshot of each successful result.
 1. Confirm the resource group location.
 2. Screenshot az group list.
+3. Repeat the main success test from the procedure and save the output.
+4. Confirm every expected result in the previous section is true.
+5. Write pass or fail for each check in your lab journal.
 
-## 8. Troubleshooting
+## Troubleshooting common beginner mistakes
 - **az login fails:** Use the same account that owns the free subscription.
 - **Location denied:** Choose another region allowed by the free offer.
+- Wrong folder or device: run pwd or check the selected VM, then repeat the step.
+- Verification fails: stop, compare the screen with the expected output, and fix this step before continuing.
+- A cloud or container resource is still running: stop or delete it before you finish.
 
-## 9. Cleanup
+## Cleanup and portfolio tips
 1. Keep the resource group for Lab 2 or delete it with: az group delete --name rg-cloud-lab1 --yes
 
-## 10. Portfolio evidence
-Save screenshots of the verification commands, a short architecture note, and the cleanup confirmation. These artefacts are what a recruiter or assessor can review.
-
-## Appendix A. Free tool installation
-1. Create an Azure free or Azure for Students account at https://azure.microsoft.com/free
-2. Sign in to https://portal.azure.com and confirm the subscription is active.
-3. Install Azure CLI from the Microsoft documentation for your operating system.
-4. Run: az version
-5. Run: az login
-6. Optional AWS path: create an AWS Free Tier account and install AWS CLI v2.
-7. Create a budget alert in the cloud portal before deploying any resource.
-
-
-## Appendix B. Expected output checkpoints
-1. After tool installation, the required program launches or the version command prints a version string.
-2. After addressing or account setup, the verification command returns the planned names, IPs, users, or resources.
-3. After the main configuration, the success test in the Verification section passes.
-4. After a deliberate negative test, the blocked action fails in the way the lab describes.
-5. After cleanup, leftover lab resources, containers, or temporary accounts are removed or clearly documented.
-
-Sample journal format:
-- Command or click:
-- Expected result:
-- Actual result:
-- Pass or fail:
-- Screenshot filename:
-
-
-## Appendix C. Extra troubleshooting
-- If a command is not found, install the missing free package and reopen the terminal.
-- If a permission error appears, confirm you are using the lab admin account and sudo where the step requires it.
-- If a web console does not load, confirm the service is running and the URL uses the correct localhost port.
-- If a cloud command fails, run the matching login command again and confirm the free subscription is selected.
-- If a verification step fails, do not continue to the next lab. Recheck the previous milestone first.
-- If you are unsure whether a resource is billable, delete the lab resource group, container, or VM and recreate it later.
+Portfolio tips:
+- Save the verification screenshots in a folder named after this lab.
+- Write three sentences: what you built, how you tested it, and what you would improve.
+- Add the write-up to GitHub or LinkedIn only after secrets and public IPs are removed.
+- Keep cloud, container, and VM resources stopped or deleted when the lab is finished.

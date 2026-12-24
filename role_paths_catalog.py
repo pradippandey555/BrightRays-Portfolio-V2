@@ -68,14 +68,14 @@ ROLE_PATHS = [
 
 CURRENTLY_LEARNING = [
     {
-        "title": "Ethical Hacking (ITC398)",
-        "status": "In progress · CSU 2026",
-        "detail": "Final-year Charles Sturt University subject covering authorised offensive testing, scoping, and defensive takeaways.",
+        "title": "IT Work Placement (ITC396)",
+        "status": "Upcoming · Session 202760 · 2027",
+        "detail": "Coursework is nearly complete with 5 High Distinctions and 8 Distinctions. The remaining subject is ITC396 IT Work Placement, 6 points, online, scheduled for session 202760.",
     },
     {
-        "title": "IT Project and IT Work Placement",
-        "status": "In progress · CSU 2026",
-        "detail": "ITC308 IT Project and ITC396 IT Work Placement, alongside Project Preparation, Ethics, and Personal Portfolio.",
+        "title": "Placement preparation",
+        "status": "Active · 2027 work placement",
+        "detail": "Preparing for 2027 IT Work Placement alongside hands-on SOC, cloud, and CCNA study after completing the 2026 subjects.",
     },
     {
         "title": "SOC detection and SIEM engineering",

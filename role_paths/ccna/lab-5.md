@@ -4,88 +4,176 @@ Level: Advanced Capstone
 Estimated time: 140 minutes
 Cost: free resources only
 Author: Pradip Pandey
+Path: CCNA Networking
 
-## 1. Objectives
+## Overview and why it matters
+This lab is part of the CCNA Networking path. A junior network engineer checks interface status, confirms VLANs, traces a failed ping, and writes a short change note. A SOC analyst uses the same skills to decide whether traffic belongs on a given VLAN.
+
+Learning objectives:
 - Build a three-VLAN campus
 - Provide DHCP
 - Translate inside users to a simulated ISP
 - Apply a least-privilege ACL
 
-## 2. Free tools and prerequisites
+Real-world relevance: junior staff are trusted when they can follow a procedure, prove the result, and explain it in plain English.
+
+Exact free tools:
+- Cisco Packet Tracer: Free student simulator for Cisco routers and switches. Link: https://www.netacad.com
+- Wireshark: Optional free packet viewer. Link: https://www.wireshark.org/download.html
 - Cisco Packet Tracer
 
-## 3. Setup
-1. Create ccna-lab5-capstone.pkt.
-2. Place one 2911 router, one 2960 switch, three PCs, one server, and one cloud/ISP router.
-3. Create VLANs 10 STAFF, 20 GUEST, and 30 SERVERS.
+## Step 0 - Basic environment and tool setup
+Do these checks before the main procedure. If any check fails, fix it first.
 
-## 4. Scenario and architecture
+1. Open a browser and go to https://www.netacad.com.
+2. Create a free Networking Academy account and confirm the email.
+3. Download Packet Tracer for Windows, macOS, or Linux.
+4. Click File, then New, and confirm a blank workspace opens.
+5. Create a folder named ccna-labs on your computer for saved .pkt files and screenshots.
+6. Create ccna-lab5-capstone.pkt.
+7. Place one 2911 router, one 2960 switch, three PCs, one server, and one cloud/ISP router.
+8. Create VLANs 10 STAFF, 20 GUEST, and 30 SERVERS.
+
+After setup, confirm you can open the main tool, see a terminal or console if the lab needs one, and save a file in your notes folder.
+
+## Lab scenario and architecture
 The campus router performs router-on-a-stick, DHCP for STAFF and GUEST, NAT overload toward a simulated ISP address 203.0.113.2, and an ACL that lets STAFF reach the server while GUEST can only use DNS and HTTP.
 
-## 5. Step-by-step procedure
-1. Configure trunking and subinterfaces for VLANs 10, 20, and 30 using the Lab 3 method.
-2. Create DHCP pools for STAFF and GUEST with default-router set to each VLAN gateway.
-3. Set PCs to DHCP and confirm they receive addresses.
-4. Place the server in VLAN 30 with static IP 192.168.30.20.
-5. Configure the ISP-facing interface and a default route toward the ISP router.
-6. Configure NAT overload with an access list that permits inside LANs.
-7. Create an ACL that permits STAFF to the server and permits GUEST only to UDP/53 and TCP/80.
-8. Apply the ACL on the guest subinterface inbound.
-9. Test STAFF DHCP, STAFF-to-server ping, GUEST HTTP, and GUEST blocked admin ports.
-10. Document the IP plan, VLAN table, and test results.
+Draw or write the layout before you start. Include names, addresses, users, or folders used in this lab.
 
-## 6. Expected results
+## Granular step-by-step procedure
+Work through one step at a time. Read the expected output before you continue.
+
+### Step 1
+What you are doing: Configure trunking and subinterfaces for VLANs 10, 20, and 30 using the Lab 3 method.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Configure trunking and subinterfaces for VLANs 10, 20, and 30 using the Lab 3 method.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 2
+What you are doing: Create DHCP pools for STAFF and GUEST with default-router set to each VLAN gateway.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Create DHCP pools for STAFF and GUEST with default-router set to each VLAN gateway.
+
+Expected output: The copy exists beside the original file.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 3
+What you are doing: Set PCs to DHCP and confirm they receive addresses.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Set PCs to DHCP and confirm they receive addresses.
+
+Expected output: The copy exists beside the original file.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 4
+What you are doing: Place the server in VLAN 30 with static IP 192.168.30.20.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Place the server in VLAN 30 with static IP 192.168.30.20.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 5
+What you are doing: Configure the ISP-facing interface and a default route toward the ISP router.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Configure the ISP-facing interface and a default route toward the ISP router.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 6
+What you are doing: Configure NAT overload with an access list that permits inside LANs.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Configure NAT overload with an access list that permits inside LANs.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 7
+What you are doing: Create an ACL that permits STAFF to the server and permits GUEST only to UDP/53 and TCP/80.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Create an ACL that permits STAFF to the server and permits GUEST only to UDP/53 and TCP/80.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 8
+What you are doing: Apply the ACL on the guest subinterface inbound.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Apply the ACL on the guest subinterface inbound.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 9
+What you are doing: Test STAFF DHCP, STAFF-to-server ping, GUEST HTTP, and GUEST blocked admin ports.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Test STAFF DHCP, STAFF-to-server ping, GUEST HTTP, and GUEST blocked admin ports.
+
+Expected output: The ping output shows replies and 0 percent packet loss, or a clear failure if the lab expects isolation.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 10
+What you are doing: Document the IP plan, VLAN table, and test results.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Document the IP plan, VLAN table, and test results.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+
+## Expected results
 - PCs receive DHCP addresses and gateways.
 - STAFF can reach the server.
 - GUEST HTTP works and unauthorised ports fail.
 - NAT translations appear when inside hosts reach the ISP side.
 
-## 7. Verification
+## Verification and testing
+Run every check below. Save a screenshot of each successful result.
 1. show ip dhcp binding
 2. show ip nat translations
 3. show access-lists
 4. Record pass/fail for each test case.
+5. Repeat the main success test from the procedure and save the output.
+6. Confirm every expected result in the previous section is true.
+7. Write pass or fail for each check in your lab journal.
 
-## 8. Troubleshooting
+## Troubleshooting common beginner mistakes
 - **PCs get 169.254 addresses:** DHCP pool, helper, or VLAN assignment is wrong.
 - **NAT is empty:** Generate traffic and confirm ip nat inside/outside roles.
+- Wrong folder or device: run pwd or check the selected VM, then repeat the step.
+- Verification fails: stop, compare the screen with the expected output, and fix this step before continuing.
+- A cloud or container resource is still running: stop or delete it before you finish.
 
-## 9. Cleanup
+## Cleanup and portfolio tips
 1. Save the capstone file and screenshots.
 2. No cloud resources are used.
 
-## 10. Portfolio evidence
-Save screenshots of the verification commands, a short architecture note, and the cleanup confirmation. These artefacts are what a recruiter or assessor can review.
-
-## Appendix A. Free tool installation
-1. Open https://www.netacad.com and create a free Networking Academy account.
-2. Confirm the account email.
-3. Open Resources, then Download Packet Tracer.
-4. Install Packet Tracer with the default options for Windows, macOS, or Linux.
-5. Launch Packet Tracer and sign in.
-6. Create a practice file and confirm you can drag a PC and a 2960 switch onto the workspace.
-7. If the installer is blocked, use the NetAcad web download page again and allow the installer through the OS security prompt.
-
-
-## Appendix B. Expected output checkpoints
-1. After tool installation, the required program launches or the version command prints a version string.
-2. After addressing or account setup, the verification command returns the planned names, IPs, users, or resources.
-3. After the main configuration, the success test in the Verification section passes.
-4. After a deliberate negative test, the blocked action fails in the way the lab describes.
-5. After cleanup, leftover lab resources, containers, or temporary accounts are removed or clearly documented.
-
-Sample journal format:
-- Command or click:
-- Expected result:
-- Actual result:
-- Pass or fail:
-- Screenshot filename:
-
-
-## Appendix C. Extra troubleshooting
-- If a command is not found, install the missing free package and reopen the terminal.
-- If a permission error appears, confirm you are using the lab admin account and sudo where the step requires it.
-- If a web console does not load, confirm the service is running and the URL uses the correct localhost port.
-- If a cloud command fails, run the matching login command again and confirm the free subscription is selected.
-- If a verification step fails, do not continue to the next lab. Recheck the previous milestone first.
-- If you are unsure whether a resource is billable, delete the lab resource group, container, or VM and recreate it later.
+Portfolio tips:
+- Save the verification screenshots in a folder named after this lab.
+- Write three sentences: what you built, how you tested it, and what you would improve.
+- Add the write-up to GitHub or LinkedIn only after secrets and public IPs are removed.
+- Keep cloud, container, and VM resources stopped or deleted when the lab is finished.

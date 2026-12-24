@@ -33,7 +33,7 @@ GRADE_LABELS = {
     "PS": "Pass",
     "SY": "Satisfactory",
     "TCR": "Transfer Credit",
-    "IP": "In Progress",
+    "IP": "Upcoming",
 }
 
 PERSONAL_INFO = {
@@ -41,13 +41,16 @@ PERSONAL_INFO = {
     "title": "SOC Analyst · Cloud Security · Cybersecurity Analyst",
     "tagline": "Final-year Bachelor of Information Technology student targeting SOC, cloud security, and analyst roles.",
     "summary": (
-        "I am a final-year Bachelor of Information Technology student at Charles Sturt University "
-        "with a Diploma of Information Technology (Networking) from TAFE NSW. My academic record "
-        "includes High Distinctions in Programming in Java 1 and Introduction to the Web, and "
-        "Distinctions in Cyber Security, Network Security, Cyber Security Management, Computer Systems, "
-        "ICT Project Management, and Programming Principles. I build hands-on labs in SIEM detection, "
-        "AWS and Azure security, network defence, and incident investigation, and I am seeking "
-        "SOC Analyst, Cloud Security, and Cybersecurity/IT Analyst opportunities in Adelaide and remotely."
+        "I am a Bachelor of Information Technology student at Charles Sturt University "
+        "with a Diploma of Information Technology (Networking) from TAFE NSW. My current academic record "
+        "shows a GPA of 6.09 / 7.0 and 186 accumulated credit points, including High Distinctions in "
+        "IT Project, Project Preparation, Building Resilience for the Workplace, Programming in Java 1, "
+        "and Introduction to the Web, and Distinctions in Ethical Hacking, Ethics and Professional Practice, "
+        "Cyber Security, Network Security, Cyber Security Management, Computer Systems, ICT Project Management, "
+        "and Programming Principles. Coursework is nearly complete, with IT Work Placement remaining in 2027. "
+        "I build hands-on labs in SIEM detection, AWS and Azure security, network defence, and incident "
+        "investigation, and I am seeking SOC Analyst, Cloud Security, and Cybersecurity/IT Analyst "
+        "opportunities in Adelaide and remotely."
     ),
     "email": "pradippandey555@gmail.com",
     "github": "pradippandey555",
@@ -180,30 +183,30 @@ CERTIFICATES = [
 SECURITY_SUBJECTS = {"ITC358", "ITC292", "ITC240", "ITC271", "ITC274", "ITC398"}
 
 SUBJECTS = [
-    {"code": "ITC206", "name": "Programming in Java 1", "grade": "HD", "points": 8, "session": "2024"},
-    {"code": "ITC293", "name": "Introduction to the Web", "grade": "HD", "points": 8, "session": "2024"},
-    {"code": "ITC358", "name": "Cyber Security", "grade": "DI", "points": 8, "session": "2024"},
-    {"code": "ITC292", "name": "Network Security", "grade": "DI", "points": 8, "session": "2025"},
-    {"code": "ITC240", "name": "Cyber Security Management", "grade": "DI", "points": 8, "session": "2025"},
-    {"code": "ITC161", "name": "Computer Systems", "grade": "DI", "points": 8, "session": "2025"},
-    {"code": "ITC218", "name": "ICT Project Management", "grade": "DI", "points": 8, "session": "2025"},
-    {"code": "ITC106", "name": "Programming Principles", "grade": "DI", "points": 8, "session": "2024"},
-    {"code": "ITC211", "name": "Systems Analysis and Design", "grade": "CR", "points": 8, "session": "2024"},
-    {"code": "ITC271", "name": "Network Forensics", "grade": "SY", "points": 2, "session": "2025"},
-    {"code": "ITC274", "name": "Development, Security & Operations", "grade": "SY", "points": 2, "session": "2025"},
-    {"code": "EMP101", "name": "Build Emotional Intelligence", "grade": "SY", "points": 2, "session": "2024"},
-    {"code": "IKC101", "name": "First Nations: Knowledge of Country", "grade": "PS", "points": 8, "session": "2024"},
-    {"code": "ITC212", "name": "Internet Technologies", "grade": "TCR", "points": 8, "session": "2024"},
-    {"code": "ITC114", "name": "Intro to Database Systems", "grade": "TCR", "points": 8, "session": "2024"},
-    {"code": "ITC105", "name": "Communication & Information Management", "grade": "TCR", "points": 8, "session": "2024"},
-    {"code": "ITC05C", "name": "Unspecified Information Technology subjects", "grade": "TCR", "points": 40, "session": "2024"},
-    {"code": "ITC398", "name": "Ethical Hacking", "grade": "IP", "points": 8, "session": "2026"},
-    {"code": "ITC308", "name": "IT Project", "grade": "IP", "points": 8, "session": "2026"},
-    {"code": "ITC396", "name": "IT Work Placement", "grade": "IP", "points": 6, "session": "2026"},
-    {"code": "ITC331", "name": "Ethics and Professional Practice", "grade": "IP", "points": 8, "session": "2026"},
-    {"code": "ITC306", "name": "Project Preparation", "grade": "IP", "points": 8, "session": "2026"},
-    {"code": "ITC290", "name": "Personal Portfolio", "grade": "IP", "points": 2, "session": "2026"},
-    {"code": "EMP100", "name": "Building Resilience for the Workplace", "grade": "IP", "points": 2, "session": "2026"},
+    {"code": "ITC308", "name": "IT Project", "grade": "HD", "points": 8, "session": "202660"},
+    {"code": "ITC306", "name": "Project Preparation", "grade": "HD", "points": 8, "session": "202630"},
+    {"code": "EMP100", "name": "Building Resilience for the Workplace", "grade": "HD", "points": 2, "session": "202630"},
+    {"code": "ITC206", "name": "Programming in Java 1", "grade": "HD", "points": 8, "session": "202460"},
+    {"code": "ITC293", "name": "Introduction to the Web", "grade": "HD", "points": 8, "session": "202430"},
+    {"code": "ITC398", "name": "Ethical Hacking", "grade": "DI", "points": 8, "session": "202630"},
+    {"code": "ITC331", "name": "Ethics and Professional Practice", "grade": "DI", "points": 8, "session": "202630"},
+    {"code": "ITC358", "name": "Cyber Security", "grade": "DI", "points": 8, "session": "202460"},
+    {"code": "ITC292", "name": "Network Security", "grade": "DI", "points": 8, "session": "202530"},
+    {"code": "ITC240", "name": "Cyber Security Management", "grade": "DI", "points": 8, "session": "202560"},
+    {"code": "ITC161", "name": "Computer Systems", "grade": "DI", "points": 8, "session": "202530"},
+    {"code": "ITC218", "name": "ICT Project Management", "grade": "DI", "points": 8, "session": "202560"},
+    {"code": "ITC106", "name": "Programming Principles", "grade": "DI", "points": 8, "session": "202430"},
+    {"code": "ITC211", "name": "Systems Analysis and Design", "grade": "CR", "points": 8, "session": "202460"},
+    {"code": "ITC290", "name": "Personal Portfolio", "grade": "SY", "points": 2, "session": "202630"},
+    {"code": "ITC271", "name": "Network Forensics", "grade": "SY", "points": 2, "session": "202574"},
+    {"code": "ITC274", "name": "Development, Security & Operations", "grade": "SY", "points": 2, "session": "202574"},
+    {"code": "EMP101", "name": "Build Emotional Intelligence", "grade": "SY", "points": 2, "session": "202460"},
+    {"code": "IKC101", "name": "First Nations: Knowledge of Country", "grade": "PS", "points": 8, "session": "202490"},
+    {"code": "ITC212", "name": "Internet Technologies", "grade": "TCR", "points": 8, "session": "202430"},
+    {"code": "ITC114", "name": "Intro to Database Systems", "grade": "TCR", "points": 8, "session": "202430"},
+    {"code": "ITC105", "name": "Communication & Information Management", "grade": "TCR", "points": 8, "session": "202430"},
+    {"code": "ITC05C", "name": "Unspecified Information Technology subjects", "grade": "TCR", "points": 40, "session": "202430"},
+    {"code": "ITC396", "name": "IT Work Placement", "grade": "IP", "points": 6, "session": "202760"},
 ]
 
 for subject in SUBJECTS:
@@ -220,14 +223,16 @@ EDUCATION = [
     {
         "degree": "Bachelor of Information Technology",
         "institution": "Charles Sturt University",
-        "year": "Active student · Final year",
+        "year": "Active student · Coursework nearly complete",
         "code": "2423IT",
         "details": (
-            "GPA 5.9 / 7.0 with 150 accumulated credit points. Coursework covers cyber security, "
-            "network security, network forensics, DevSecOps, programming, and ICT project management. "
-            "Transfer credit was granted from the TAFE NSW Diploma of Information Technology (Networking)."
+            "GPA 6.09 / 7.0 with 186 accumulated credit points. The record includes 5 High Distinctions "
+            "and 8 Distinctions, including IT Project, Project Preparation, Ethical Hacking, and Ethics "
+            "and Professional Practice. ITC396 IT Work Placement (6 points, session 202760, online) "
+            "remains for 2027. Transfer credit was granted from the TAFE NSW Diploma of Information "
+            "Technology (Networking)."
         ),
-        "tags": ["GPA 5.9 / 7.0", "150 credit points", "Cyber Security DI", "Network Security DI"],
+        "tags": ["GPA 6.09 / 7.0", "186 credit points", "5 HD · 8 DI", "ITC396 remaining"],
     },
     {
         "degree": "Diploma of Information Technology (Networking)",
@@ -513,8 +518,8 @@ def pdf_safe(text):
 def academic_highlights():
     graded = [s for s in SUBJECTS if s["grade"] in {"HD", "DI", "CR"}]
     return {
-        "gpa": "5.9 / 7.0",
-        "credit_points": 150,
+        "gpa": "6.09 / 7.0",
+        "credit_points": 186,
         "hd_count": sum(1 for s in SUBJECTS if s["grade"] == "HD"),
         "distinction_count": sum(1 for s in SUBJECTS if s["grade"] == "DI"),
         "graded_subjects": graded,
@@ -861,7 +866,8 @@ def handle_terminal_command():
         return jsonify({
             "response": (
                 "Charles Sturt University — Bachelor of Information Technology (2423IT)\n"
-                "GPA 5.9 / 7.0 · 150 credit points · Active student\n"
+                "GPA 6.09 / 7.0 · 186 credit points · Active student\n"
+                "Coursework nearly complete · ITC396 IT Work Placement remaining in 2027\n"
                 "TAFE NSW — Diploma of Information Technology (Networking), 2022\n"
                 "Type the Education section on the site for subject-level grades."
             )

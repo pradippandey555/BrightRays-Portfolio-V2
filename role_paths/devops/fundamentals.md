@@ -1,88 +1,130 @@
 # DevOps: Learning Fundamentals for Beginners
 
 Role path: DevOps
-Audience: beginners and career switchers
+Audience: true beginners and career switchers
 Cost: free tools only
 Author: Pradip Pandey
+Estimated reading time: 35 to 45 minutes
 
-## 1. Why this path matters
-This guide is the starting document for the DevOps path. Read it before Lab 1. Every later lab assumes you can install the free tools listed here, keep notes, and verify your own work.
+## 1. What is this role and a day in the life
+DevOps work is practical. A junior DevOps engineer commits a small change, lets CI run tests, builds a container, and records how to roll the change back.
 
-## 2. Learning outcomes
+You do not need to know every tool on day one. You do need to follow a procedure, check the result, and write down what happened.
+
+## 2. Plain-English starting point
+DevOps is a kitchen line. Git is the recipe book, CI is the taste test, and the container is the packed meal that should taste the same everywhere.
+
+Read this guide once before Lab 1. Then keep it open while you work. If a lab step uses a word you do not know, come back to the glossary.
+
+## 3. Learning outcomes
 After this guide you should be able to:
-- Use Git for version control.
-- Build a Docker image.
-- Run a GitHub Actions workflow.
-- Describe infrastructure as code.
+- Explain the role in two or three plain sentences.
+- Install or open the free tools listed below.
+- Use the starter commands or clicks without guessing.
+- Avoid the common beginner mistakes.
+- Answer the entry-level interview questions.
+- Follow the six-week roadmap and tick the readiness checklist.
 
-## 3. Core concepts
-- **Version control:** Git records every change and supports review.
-- **CI:** Automated tests run when code is pushed.
-- **Containers:** Docker packages an app with its runtime.
-- **IaC:** Terraform or similar tools declare infrastructure in files.
-- **DevSecOps:** Security checks belong in the same pipeline as tests.
+## 4. Core concepts from scratch
+DevOps is a kitchen line. Git is the recipe book, CI is the taste test, and the container is the packed meal that should taste the same everywhere.
 
-## 4. Free tools you will use
-- Git
-- GitHub free account
-- Docker
-- Python 3
-- Terraform CLI
+Work through these ideas slowly:
+- Repository: A project folder tracked by Git.
+- Commit: A saved snapshot of changes.
+- Remote: The GitHub copy of the repository.
+- CI: Continuous integration, usually automated tests on push.
+- Workflow: A GitHub Actions file that defines jobs.
+- Image: A packaged container filesystem.
 
-## 5. Safe lab rules
-- Practise only on systems you own or on isolated virtual networks.
-- Never scan, exploit, or log in to systems you do not have written permission to test.
+A useful habit is to say the idea out loud, then prove it with one command or one screenshot.
+
+## 5. Glossary
+- **Repository:** A project folder tracked by Git.
+- **Commit:** A saved snapshot of changes.
+- **Remote:** The GitHub copy of the repository.
+- **CI:** Continuous integration, usually automated tests on push.
+- **Workflow:** A GitHub Actions file that defines jobs.
+- **Image:** A packaged container filesystem.
+- **Container:** A running instance of an image.
+- **Dockerfile:** The recipe used to build an image.
+- **IaC:** Infrastructure as code.
+- **Plan:** A Terraform preview of changes.
+- **Secret:** A password or token that must not be committed.
+- **Rollback:** The steps used to undo a bad change.
+
+## 6. Essential tools and free download links
+- **Git:** Free version control. Download or sign up at https://git-scm.com/downloads
+- **GitHub:** Free repository hosting and Actions. Download or sign up at https://github.com
+- **Docker:** Free container engine. Download or sign up at https://docs.docker.com/get-docker/
+- **Terraform:** Free infrastructure-as-code CLI. Download or sign up at https://developer.hashicorp.com/terraform/install
+
+Create one notes folder before Lab 1. Save screenshots with names such as `devops-lab1-verify.png`.
+
+## 7. Commands and clicks cheat sheet
+Copy these examples only inside your own lab:
+- `git status` — Show changed files.
+- `git commit -m "message"` — Save a snapshot.
+- `docker build -t lab .` — Build an image from a Dockerfile.
+- `terraform plan` — Preview infrastructure changes.
+
+If a command fails, read the error, check spelling, and confirm you are in the correct folder or device.
+
+## 8. Common beginner pitfalls
+- Committing passwords or tokens.
+- Pushing to the wrong branch.
+- Building a container without checking the port mapping.
+- Running terraform apply without reading the plan.
+- Leaving test containers running after the lab.
+
+## 9. Entry-level interview questions and model answers
+**Q: What is a commit?**
+
+A: A saved snapshot of repository changes with a message.
+
+**Q: Why use CI?**
+
+A: It runs the same checks every time code is pushed.
+
+**Q: What is a container?**
+
+A: A running package of an app and its runtime.
+
+**Q: What does terraform plan show?**
+
+A: The resources Terraform intends to create, change, or destroy.
+
+**Q: Where should secrets live?**
+
+A: In a secret store or local environment file, never in Git.
+
+**Q: What is a rollback?**
+
+A: A planned way to return to the last known good version.
+
+## 10. Six-week free-resource study roadmap
+1. Week 1: Install Git and push the first repository.
+2. Week 2: Dockerise a tiny Python app.
+3. Week 3: Add a GitHub Actions test workflow.
+4. Week 4: Use Terraform with the local Docker provider.
+5. Week 5: Complete the build, test, and scan pipeline.
+6. Week 6: Break the pipeline on purpose, then restore it.
+
+Study in short sessions. Finish one lab completely before starting the next.
+
+## 11. Readiness checklist
+- I can commit and push a repository.
+- I can build and run a container.
+- I can read a GitHub Actions log.
+- I can run terraform plan, apply, and destroy.
+- I can explain how I would roll back a bad change.
+
+If any box is still unclear, repeat the matching lab before the capstone.
+
+## 12. Safe lab rules
+- Practise only on systems you own or on isolated lab networks.
+- Never scan, exploit, or sign in to systems you do not have written permission to test.
 - Keep cloud labs on free-tier or student credits and delete resources when finished.
 - Store passwords in a local notes file. Do not commit secrets to GitHub.
 
-## 6. Beginner study plan
-1. Create a GitHub repository.
-2. Containerise a tiny app.
-3. Add a GitHub Actions workflow.
-4. Finish with a pipeline and cleanup capstone.
-
-## 7. How to use the labs
-1. Open Lab 1 and complete every numbered step.
-2. Copy expected outputs into a lab journal.
-3. If a verification command fails, use the troubleshooting section before moving on.
-4. Finish Lab 5 only after Labs 1-4 verify cleanly.
-
-## 8. First action
-Start Lab 1: Git and GitHub repository basics after you install the tools in section 4.
-
-## 9. Evidence to keep
-- Screenshots of successful verification commands
-- A one-page summary of what you built
-- Cleanup confirmation so no paid cloud resources remain
-
-## Appendix A. Free tool installation
-1. Install Git from https://git-scm.com
-2. Create a free GitHub account.
-3. Install Docker and confirm with: docker run --rm hello-world
-4. Install Python 3 and confirm with: python3 --version
-5. Download the free Terraform CLI from HashiCorp and confirm with: terraform version
-6. Create a GitHub personal access token or SSH key for pushes.
-
-
-## Appendix B. Expected output checkpoints
-1. After tool installation, the required program launches or the version command prints a version string.
-2. After addressing or account setup, the verification command returns the planned names, IPs, users, or resources.
-3. After the main configuration, the success test in the Verification section passes.
-4. After a deliberate negative test, the blocked action fails in the way the lab describes.
-5. After cleanup, leftover lab resources, containers, or temporary accounts are removed or clearly documented.
-
-Sample journal format:
-- Command or click:
-- Expected result:
-- Actual result:
-- Pass or fail:
-- Screenshot filename:
-
-
-## Appendix C. Extra troubleshooting
-- If a command is not found, install the missing free package and reopen the terminal.
-- If a permission error appears, confirm you are using the lab admin account and sudo where the step requires it.
-- If a web console does not load, confirm the service is running and the URL uses the correct localhost port.
-- If a cloud command fails, run the matching login command again and confirm the free subscription is selected.
-- If a verification step fails, do not continue to the next lab. Recheck the previous milestone first.
-- If you are unsure whether a resource is billable, delete the lab resource group, container, or VM and recreate it later.
+## 13. First action
+Complete Step 0 of Lab 1 only after you can open the main tool for this path and save a notes file.

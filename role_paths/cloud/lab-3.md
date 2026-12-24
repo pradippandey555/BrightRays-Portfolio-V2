@@ -4,79 +4,134 @@ Level: Intermediate
 Estimated time: 90 minutes
 Cost: free resources only
 Author: Pradip Pandey
+Path: Cloud
 
-## 1. Objectives
+## Overview and why it matters
+This lab is part of the Cloud path. A junior cloud engineer creates a resource group, checks identity and network rules, reviews logs, and deletes unused resources so the bill stays at zero.
+
+Learning objectives:
 - Create a free-tier Ubuntu VM
 - SSH to it
 - Confirm the NSG works
 
-## 2. Free tools and prerequisites
+Real-world relevance: junior staff are trusted when they can follow a procedure, prove the result, and explain it in plain English.
+
+Exact free tools:
+- Azure free account: Free or student Azure subscription. Link: https://azure.microsoft.com/free
+- Azure CLI: Command-line tool for Azure. Link: https://learn.microsoft.com/cli/azure/install-azure-cli
+- AWS Free Tier: Optional alternative cloud account. Link: https://aws.amazon.com/free
 - Azure CLI
 - Lab 2 network
 - SSH client
 
-## 3. Setup
-1. Complete Lab 2.
-2. Create an SSH key if needed: ssh-keygen -t ed25519
+## Step 0 - Basic environment and tool setup
+Do these checks before the main procedure. If any check fails, fix it first.
 
-## 4. Scenario and architecture
+1. Open https://azure.microsoft.com/free and create a free or student account.
+2. Sign in to https://portal.azure.com and confirm the subscription is active.
+3. Install Azure CLI from https://learn.microsoft.com/cli/azure/install-azure-cli.
+4. Open a terminal and run: az version
+5. Run: az login and complete the browser sign-in.
+6. Run: az account show and confirm the subscription name.
+7. Create a budget alert in the portal before deploying any resource.
+8. Complete Lab 2.
+9. Create an SSH key if needed: ssh-keygen -t ed25519
+
+After setup, confirm you can open the main tool, see a terminal or console if the lab needs one, and save a file in your notes folder.
+
+## Lab scenario and architecture
 Deploy Ubuntu VM vm-lab3 into snet-web with a public IP, then SSH using the key.
 
-## 5. Step-by-step procedure
-1. Run: az vm create --resource-group rg-cloud-lab1 --name vm-lab3 --image Ubuntu2204 --vnet-name vnet-lab2 --subnet snet-web --admin-username azureuser --generate-ssh-keys --public-ip-sku Standard --size Standard_B1s
-2. Record the public IP from the command output.
-3. Run: ssh azureuser@PUBLIC_IP
-4. On the VM run: hostname && ip addr
-5. Run: exit
-6. If SSH times out, confirm the NSG source IP still matches your current public IP.
+Draw or write the layout before you start. Include names, addresses, users, or folders used in this lab.
 
-## 6. Expected results
+## Granular step-by-step procedure
+Work through one step at a time. Read the expected output before you continue.
+
+### Step 1
+What you are doing: Run: az vm create --resource-group rg-cloud-lab1 --name vm-lab3 --image Ubuntu2204 --vnet-name vnet-lab2 --subnet snet-web --admin-username azureuser --generate-ssh-keys --public-ip-sku Standard --size Standard_B1s
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: az vm create --resource-group rg-cloud-lab1 --name vm-lab3 --image Ubuntu2204 --vnet-name vnet-lab2 --subnet snet-web --admin-username azureuser --generate-ssh-keys --public-ip-sku Standard --size Standard_B1s
+
+Expected output: Azure CLI prints the requested resource details or a success message.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 2
+What you are doing: Record the public IP from the command output.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Record the public IP from the command output.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 3
+What you are doing: Run: ssh azureuser@PUBLIC_IP
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: ssh azureuser@PUBLIC_IP
+
+Expected output: The SSH client connects, or the lab records the expected failed login.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 4
+What you are doing: On the VM run: hostname && ip addr
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: On the VM run: hostname && ip addr
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 5
+What you are doing: Run: exit
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: exit
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 6
+What you are doing: If SSH times out, confirm the NSG source IP still matches your current public IP.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: If SSH times out, confirm the NSG source IP still matches your current public IP.
+
+Expected output: The SSH client connects, or the lab records the expected failed login.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+
+## Expected results
 - The VM is running.
 - SSH login succeeds.
 - hostname returns vm-lab3.
 
-## 7. Verification
+## Verification and testing
+Run every check below. Save a screenshot of each successful result.
 1. Run: az vm get-instance-view --resource-group rg-cloud-lab1 --name vm-lab3 --query instanceView.statuses
+2. Repeat the main success test from the procedure and save the output.
+3. Confirm every expected result in the previous section is true.
+4. Write pass or fail for each check in your lab journal.
 
-## 8. Troubleshooting
+## Troubleshooting common beginner mistakes
 - **Size not available:** Use another free-tier eligible size in the same region.
 - **SSH timeout:** Update the NSG source IP.
+- Wrong folder or device: run pwd or check the selected VM, then repeat the step.
+- Verification fails: stop, compare the screen with the expected output, and fix this step before continuing.
+- A cloud or container resource is still running: stop or delete it before you finish.
 
-## 9. Cleanup
+## Cleanup and portfolio tips
 1. Deallocate the VM when not in use: az vm deallocate --resource-group rg-cloud-lab1 --name vm-lab3
 
-## 10. Portfolio evidence
-Save screenshots of the verification commands, a short architecture note, and the cleanup confirmation. These artefacts are what a recruiter or assessor can review.
-
-## Appendix A. Free tool installation
-1. Create an Azure free or Azure for Students account at https://azure.microsoft.com/free
-2. Sign in to https://portal.azure.com and confirm the subscription is active.
-3. Install Azure CLI from the Microsoft documentation for your operating system.
-4. Run: az version
-5. Run: az login
-6. Optional AWS path: create an AWS Free Tier account and install AWS CLI v2.
-7. Create a budget alert in the cloud portal before deploying any resource.
-
-
-## Appendix B. Expected output checkpoints
-1. After tool installation, the required program launches or the version command prints a version string.
-2. After addressing or account setup, the verification command returns the planned names, IPs, users, or resources.
-3. After the main configuration, the success test in the Verification section passes.
-4. After a deliberate negative test, the blocked action fails in the way the lab describes.
-5. After cleanup, leftover lab resources, containers, or temporary accounts are removed or clearly documented.
-
-Sample journal format:
-- Command or click:
-- Expected result:
-- Actual result:
-- Pass or fail:
-- Screenshot filename:
-
-
-## Appendix C. Extra troubleshooting
-- If a command is not found, install the missing free package and reopen the terminal.
-- If a permission error appears, confirm you are using the lab admin account and sudo where the step requires it.
-- If a web console does not load, confirm the service is running and the URL uses the correct localhost port.
-- If a cloud command fails, run the matching login command again and confirm the free subscription is selected.
-- If a verification step fails, do not continue to the next lab. Recheck the previous milestone first.
-- If you are unsure whether a resource is billable, delete the lab resource group, container, or VM and recreate it later.
+Portfolio tips:
+- Save the verification screenshots in a folder named after this lab.
+- Write three sentences: what you built, how you tested it, and what you would improve.
+- Add the write-up to GitHub or LinkedIn only after secrets and public IPs are removed.
+- Keep cloud, container, and VM resources stopped or deleted when the lab is finished.

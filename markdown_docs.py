@@ -159,6 +159,9 @@ def markdown_to_pdf(title, markdown_text):
         elif safe.startswith("- "):
             pdf.set_font("Arial", size=11)
             pdf.multi_cell(0, 6, "- " + safe[2:])
+        elif safe[:3].rstrip(".").isdigit() and ". " in safe[:5]:
+            pdf.set_font("Arial", size=11)
+            pdf.multi_cell(0, 6, safe)
         else:
             pdf.set_font("Arial", size=11)
             pdf.multi_cell(0, 6, safe)

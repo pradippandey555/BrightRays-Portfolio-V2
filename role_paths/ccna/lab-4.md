@@ -4,90 +4,231 @@ Level: Advanced
 Estimated time: 110 minutes
 Cost: free resources only
 Author: Pradip Pandey
+Path: CCNA Networking
 
-## 1. Objectives
+## Overview and why it matters
+This lab is part of the CCNA Networking path. A junior network engineer checks interface status, confirms VLANs, traces a failed ping, and writes a short change note. A SOC analyst uses the same skills to decide whether traffic belongs on a given VLAN.
+
+Learning objectives:
 - Connect two routers with OSPF
 - Advertise LAN networks
 - Block guest HTTP to a staff server
 
-## 2. Free tools and prerequisites
+Real-world relevance: junior staff are trusted when they can follow a procedure, prove the result, and explain it in plain English.
+
+Exact free tools:
+- Cisco Packet Tracer: Free student simulator for Cisco routers and switches. Link: https://www.netacad.com
+- Wireshark: Optional free packet viewer. Link: https://www.wireshark.org/download.html
 - Cisco Packet Tracer
 
-## 3. Setup
-1. Create ccna-lab4.pkt with two 2911 routers, two 2960 switches, two PCs, and one server.
-2. Cable R1 G0/0 to R2 G0/0 using a crossover cable or the automatic Packet Tracer serial/copper option that comes up.
-3. Place STAFF PC and Server on R1 LAN 192.168.10.0/24. Place GUEST PC on R2 LAN 192.168.20.0/24.
+## Step 0 - Basic environment and tool setup
+Do these checks before the main procedure. If any check fails, fix it first.
 
-## 4. Scenario and architecture
+1. Open a browser and go to https://www.netacad.com.
+2. Create a free Networking Academy account and confirm the email.
+3. Download Packet Tracer for Windows, macOS, or Linux.
+4. Click File, then New, and confirm a blank workspace opens.
+5. Create a folder named ccna-labs on your computer for saved .pkt files and screenshots.
+6. Create ccna-lab4.pkt with two 2911 routers, two 2960 switches, two PCs, and one server.
+7. Place STAFF PC and Server on R1 LAN 192.168.10.0/24. Place GUEST PC on R2 LAN 192.168.20.0/24.
+
+After setup, confirm you can open the main tool, see a terminal or console if the lab needs one, and save a file in your notes folder.
+
+## Lab scenario and architecture
 R1-R2 link is 10.0.0.0/30. OSPF process 1 area 0 advertises all connected networks. An extended ACL on R2 blocks guest TCP/80 to the staff server while still allowing ping for testing.
 
-## 5. Step-by-step procedure
-1. Address R1 G0/0 as 10.0.0.1/30 and R2 G0/0 as 10.0.0.2/30. Bring both interfaces up.
-2. Address R1 LAN gateway 192.168.10.1 and R2 LAN gateway 192.168.20.1.
-3. On R1 run: router ospf 1
-4. Run: network 10.0.0.0 0.0.0.3 area 0
-5. Run: network 192.168.10.0 0.0.0.255 area 0
-6. On R2 run: router ospf 1
-7. Run: network 10.0.0.0 0.0.0.3 area 0
-8. Run: network 192.168.20.0 0.0.0.255 area 0
-9. Verify with: show ip ospf neighbor
-10. Configure the staff server as 192.168.10.20 with HTTP enabled.
-11. On R2 create ACL: ip access-list extended GUEST-FILTER
-12. Run: deny tcp 192.168.20.0 0.0.0.255 host 192.168.10.20 eq 80
-13. Run: permit ip any any
-14. Apply inbound on the guest LAN interface: ip access-group GUEST-FILTER in
-15. From the guest PC, open the browser to http://192.168.10.20 and confirm it fails.
-16. From the guest PC ping 192.168.10.20 and confirm it still succeeds.
+Draw or write the layout before you start. Include names, addresses, users, or folders used in this lab.
 
-## 6. Expected results
+## Granular step-by-step procedure
+Work through one step at a time. Read the expected output before you continue.
+
+### Step 1
+What you are doing: Address R1 G0/0 as 10.0.0.1/30 and R2 G0/0 as 10.0.0.2/30. Bring both interfaces up.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Address R1 G0/0 as 10.0.0.1/30 and R2 G0/0 as 10.0.0.2/30. Bring both interfaces up.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 2
+What you are doing: Address R1 LAN gateway 192.168.10.1 and R2 LAN gateway 192.168.20.1.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Address R1 LAN gateway 192.168.10.1 and R2 LAN gateway 192.168.20.1.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 3
+What you are doing: On R1 run: router ospf 1
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: On R1 run: router ospf 1
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 4
+What you are doing: Run: network 10.0.0.0 0.0.0.3 area 0
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: network 10.0.0.0 0.0.0.3 area 0
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 5
+What you are doing: Run: network 192.168.10.0 0.0.0.255 area 0
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: network 192.168.10.0 0.0.0.255 area 0
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 6
+What you are doing: On R2 run: router ospf 1
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: On R2 run: router ospf 1
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 7
+What you are doing: Run: network 10.0.0.0 0.0.0.3 area 0
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: network 10.0.0.0 0.0.0.3 area 0
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 8
+What you are doing: Run: network 192.168.20.0 0.0.0.255 area 0
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: network 192.168.20.0 0.0.0.255 area 0
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 9
+What you are doing: Verify with: show ip ospf neighbor
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Verify with: show ip ospf neighbor
+
+Expected output: The device prints the requested table, such as interfaces, VLANs, routes, or neighbours.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 10
+What you are doing: Configure the staff server as 192.168.10.20 with HTTP enabled.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Configure the staff server as 192.168.10.20 with HTTP enabled.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 11
+What you are doing: On R2 create ACL: ip access-list extended GUEST-FILTER
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: On R2 create ACL: ip access-list extended GUEST-FILTER
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 12
+What you are doing: Run: deny tcp 192.168.20.0 0.0.0.255 host 192.168.10.20 eq 80
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: deny tcp 192.168.20.0 0.0.0.255 host 192.168.10.20 eq 80
+
+Expected output: The copy exists beside the original file.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 13
+What you are doing: Run: permit ip any any
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: permit ip any any
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 14
+What you are doing: Apply inbound on the guest LAN interface: ip access-group GUEST-FILTER in
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Apply inbound on the guest LAN interface: ip access-group GUEST-FILTER in
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 15
+What you are doing: From the guest PC, open the browser to http://192.168.10.20 and confirm it fails.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: From the guest PC, open the browser to http://192.168.10.20 and confirm it fails.
+
+Expected output: The requested window, device, or page is visible on screen.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 16
+What you are doing: From the guest PC ping 192.168.10.20 and confirm it still succeeds.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: From the guest PC ping 192.168.10.20 and confirm it still succeeds.
+
+Expected output: The ping output shows replies and 0 percent packet loss, or a clear failure if the lab expects isolation.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+
+## Expected results
 - OSPF neighbour state is FULL.
 - Guest HTTP to the staff server is denied.
 - Guest ICMP to the staff server still works.
 
-## 7. Verification
+## Verification and testing
+Run every check below. Save a screenshot of each successful result.
 1. Run show ip route ospf on both routers.
 2. Run show access-lists and confirm hit counts increase after the HTTP test.
+3. Repeat the main success test from the procedure and save the output.
+4. Confirm every expected result in the previous section is true.
+5. Write pass or fail for each check in your lab journal.
 
-## 8. Troubleshooting
+## Troubleshooting common beginner mistakes
 - **No OSPF neighbour:** Check the /30 addresses, no shutdown, and matching area 0 statements.
 - **HTTP still works:** Confirm the ACL is applied inbound on the guest LAN interface.
+- Wrong folder or device: run pwd or check the selected VM, then repeat the step.
+- Verification fails: stop, compare the screen with the expected output, and fix this step before continuing.
+- A cloud or container resource is still running: stop or delete it before you finish.
 
-## 9. Cleanup
+## Cleanup and portfolio tips
 1. Save the file.
 2. No cloud resources are used.
 
-## 10. Portfolio evidence
-Save screenshots of the verification commands, a short architecture note, and the cleanup confirmation. These artefacts are what a recruiter or assessor can review.
-
-## Appendix A. Free tool installation
-1. Open https://www.netacad.com and create a free Networking Academy account.
-2. Confirm the account email.
-3. Open Resources, then Download Packet Tracer.
-4. Install Packet Tracer with the default options for Windows, macOS, or Linux.
-5. Launch Packet Tracer and sign in.
-6. Create a practice file and confirm you can drag a PC and a 2960 switch onto the workspace.
-7. If the installer is blocked, use the NetAcad web download page again and allow the installer through the OS security prompt.
-
-
-## Appendix B. Expected output checkpoints
-1. After tool installation, the required program launches or the version command prints a version string.
-2. After addressing or account setup, the verification command returns the planned names, IPs, users, or resources.
-3. After the main configuration, the success test in the Verification section passes.
-4. After a deliberate negative test, the blocked action fails in the way the lab describes.
-5. After cleanup, leftover lab resources, containers, or temporary accounts are removed or clearly documented.
-
-Sample journal format:
-- Command or click:
-- Expected result:
-- Actual result:
-- Pass or fail:
-- Screenshot filename:
-
-
-## Appendix C. Extra troubleshooting
-- If a command is not found, install the missing free package and reopen the terminal.
-- If a permission error appears, confirm you are using the lab admin account and sudo where the step requires it.
-- If a web console does not load, confirm the service is running and the URL uses the correct localhost port.
-- If a cloud command fails, run the matching login command again and confirm the free subscription is selected.
-- If a verification step fails, do not continue to the next lab. Recheck the previous milestone first.
-- If you are unsure whether a resource is billable, delete the lab resource group, container, or VM and recreate it later.
+Portfolio tips:
+- Save the verification screenshots in a folder named after this lab.
+- Write three sentences: what you built, how you tested it, and what you would improve.
+- Add the write-up to GitHub or LinkedIn only after secrets and public IPs are removed.
+- Keep cloud, container, and VM resources stopped or deleted when the lab is finished.

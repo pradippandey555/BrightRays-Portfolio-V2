@@ -4,79 +4,150 @@ Level: Intermediate
 Estimated time: 90 minutes
 Cost: free resources only
 Author: Pradip Pandey
+Path: DevOps
 
-## 1. Objectives
+## Overview and why it matters
+This lab is part of the DevOps path. A junior DevOps engineer commits a small change, lets CI run tests, builds a container, and records how to roll the change back.
+
+Learning objectives:
 - Install Terraform
 - Write a Docker provider config
 - Apply and destroy
 
-## 2. Free tools and prerequisites
+Real-world relevance: junior staff are trusted when they can follow a procedure, prove the result, and explain it in plain English.
+
+Exact free tools:
+- Git: Free version control. Link: https://git-scm.com/downloads
+- GitHub: Free repository hosting and Actions. Link: https://github.com
+- Docker: Free container engine. Link: https://docs.docker.com/get-docker/
+- Terraform: Free infrastructure-as-code CLI. Link: https://developer.hashicorp.com/terraform/install
 - Terraform CLI
 - Docker
 
-## 3. Setup
-1. Install Terraform from HashiCorp releases.
-2. Confirm docker works.
+## Step 0 - Basic environment and tool setup
+Do these checks before the main procedure. If any check fails, fix it first.
 
-## 4. Scenario and architecture
+1. Install Git from https://git-scm.com/downloads.
+2. Install Docker from https://docs.docker.com/get-docker/.
+3. Install Python 3 and run: python3 --version
+4. Install Terraform from https://developer.hashicorp.com/terraform/install.
+5. Create a folder named devops-labs for repositories and notes.
+
+After setup, confirm you can open the main tool, see a terminal or console if the lab needs one, and save a file in your notes folder.
+
+## Lab scenario and architecture
 Use the free Terraform Docker provider to run an nginx container locally. No cloud account is required.
 
-## 5. Step-by-step procedure
-1. Create folder devops-lab4.
-2. Create main.tf with terraform required_providers docker and a docker_container resource for nginx.
-3. Run: terraform init
-4. Run: terraform plan
-5. Run: terraform apply -auto-approve
-6. Run: docker ps
-7. Open http://localhost:8080 if you mapped that port.
-8. Run: terraform destroy -auto-approve
+Draw or write the layout before you start. Include names, addresses, users, or folders used in this lab.
 
-## 6. Expected results
+## Granular step-by-step procedure
+Work through one step at a time. Read the expected output before you continue.
+
+### Step 1
+What you are doing: Create folder devops-lab4.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Create folder devops-lab4.
+
+Expected output: The new folder exists. A later ls or file explorer view shows it.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 2
+What you are doing: Create main.tf with terraform required_providers docker and a docker_container resource for nginx.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Create main.tf with terraform required_providers docker and a docker_container resource for nginx.
+
+Expected output: Docker prints the container, image, or hello-world success message.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 3
+What you are doing: Run: terraform init
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: terraform init
+
+Expected output: Terraform prints a plan, apply complete, or destroy complete message.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 4
+What you are doing: Run: terraform plan
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: terraform plan
+
+Expected output: Terraform prints a plan, apply complete, or destroy complete message.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 5
+What you are doing: Run: terraform apply -auto-approve
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: terraform apply -auto-approve
+
+Expected output: Terraform prints a plan, apply complete, or destroy complete message.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 6
+What you are doing: Run: docker ps
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: docker ps
+
+Expected output: Docker prints the container, image, or hello-world success message.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 7
+What you are doing: Open http://localhost:8080 if you mapped that port.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Open http://localhost:8080 if you mapped that port.
+
+Expected output: The requested window, device, or page is visible on screen.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 8
+What you are doing: Run: terraform destroy -auto-approve
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: terraform destroy -auto-approve
+
+Expected output: Terraform prints a plan, apply complete, or destroy complete message.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+
+## Expected results
 - terraform apply creates the container.
 - terraform destroy removes it.
 
-## 7. Verification
+## Verification and testing
+Run every check below. Save a screenshot of each successful result.
 1. Confirm docker ps no longer shows the lab container after destroy.
+2. Repeat the main success test from the procedure and save the output.
+3. Confirm every expected result in the previous section is true.
+4. Write pass or fail for each check in your lab journal.
 
-## 8. Troubleshooting
+## Troubleshooting common beginner mistakes
 - **Provider init fails:** Check internet access and the provider block.
 - **Port in use:** Change the external port.
+- Wrong folder or device: run pwd or check the selected VM, then repeat the step.
+- Verification fails: stop, compare the screen with the expected output, and fix this step before continuing.
+- A cloud or container resource is still running: stop or delete it before you finish.
 
-## 9. Cleanup
+## Cleanup and portfolio tips
 1. Confirm destroy completed.
 2. Delete local terraform.tfstate only after destroy.
 
-## 10. Portfolio evidence
-Save screenshots of the verification commands, a short architecture note, and the cleanup confirmation. These artefacts are what a recruiter or assessor can review.
-
-## Appendix A. Free tool installation
-1. Install Git from https://git-scm.com
-2. Create a free GitHub account.
-3. Install Docker and confirm with: docker run --rm hello-world
-4. Install Python 3 and confirm with: python3 --version
-5. Download the free Terraform CLI from HashiCorp and confirm with: terraform version
-6. Create a GitHub personal access token or SSH key for pushes.
-
-
-## Appendix B. Expected output checkpoints
-1. After tool installation, the required program launches or the version command prints a version string.
-2. After addressing or account setup, the verification command returns the planned names, IPs, users, or resources.
-3. After the main configuration, the success test in the Verification section passes.
-4. After a deliberate negative test, the blocked action fails in the way the lab describes.
-5. After cleanup, leftover lab resources, containers, or temporary accounts are removed or clearly documented.
-
-Sample journal format:
-- Command or click:
-- Expected result:
-- Actual result:
-- Pass or fail:
-- Screenshot filename:
-
-
-## Appendix C. Extra troubleshooting
-- If a command is not found, install the missing free package and reopen the terminal.
-- If a permission error appears, confirm you are using the lab admin account and sudo where the step requires it.
-- If a web console does not load, confirm the service is running and the URL uses the correct localhost port.
-- If a cloud command fails, run the matching login command again and confirm the free subscription is selected.
-- If a verification step fails, do not continue to the next lab. Recheck the previous milestone first.
-- If you are unsure whether a resource is billable, delete the lab resource group, container, or VM and recreate it later.
+Portfolio tips:
+- Save the verification screenshots in a folder named after this lab.
+- Write three sentences: what you built, how you tested it, and what you would improve.
+- Add the write-up to GitHub or LinkedIn only after secrets and public IPs are removed.
+- Keep cloud, container, and VM resources stopped or deleted when the lab is finished.

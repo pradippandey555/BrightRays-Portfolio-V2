@@ -4,79 +4,145 @@ Level: Beginner
 Estimated time: 70 minutes
 Cost: free resources only
 Author: Pradip Pandey
+Path: ICT Analyst
 
-## 1. Objectives
+## Overview and why it matters
+This lab is part of the ICT Analyst path. A junior ICT analyst interviews a stakeholder, writes a testable requirement, checks the data, and presents a recommendation with evidence.
+
+Learning objectives:
 - Identify stakeholders
 - Write functional requirements
 - Define acceptance criteria
 
-## 2. Free tools and prerequisites
+Real-world relevance: junior staff are trusted when they can follow a procedure, prove the result, and explain it in plain English.
+
+Exact free tools:
+- Python 3: Free language for reports. Link: https://www.python.org/downloads/
+- SQLite: Free local database. Link: https://www.sqlite.org/download.html
+- Power BI Desktop: Free Windows dashboard tool. Link: https://www.microsoft.com/download/details.aspx?id=58494
+- LibreOffice: Free spreadsheet alternative. Link: https://www.libreoffice.org/download/download/
 - Text editor
 - Optional voice notes
 
-## 3. Setup
-1. Create folder ict-lab1.
-2. Choose a fictional Adelaide clinic helpdesk scenario.
+## Step 0 - Basic environment and tool setup
+Do these checks before the main procedure. If any check fails, fix it first.
 
-## 4. Scenario and architecture
+1. Install Python 3 from https://www.python.org/downloads/.
+2. Open a terminal and run: python3 --version
+3. Confirm SQLite with: python3 -c "import sqlite3; print(sqlite3.sqlite_version)"
+4. Install a free editor such as VS Code or use a plain text editor.
+5. On Windows, download Power BI Desktop from https://www.microsoft.com/download/details.aspx?id=58494 if you want the desktop dashboard.
+6. If Power BI is unavailable, run: python3 -m pip install matplotlib
+7. Create a folder named ict-labs for briefs, databases, and charts.
+8. Create folder ict-lab1.
+9. Choose a fictional Adelaide clinic helpdesk scenario.
+
+After setup, confirm you can open the main tool, see a terminal or console if the lab needs one, and save a file in your notes folder.
+
+## Lab scenario and architecture
 The clinic wants a simple ticket intake process for password resets and printer faults.
 
-## 5. Step-by-step procedure
-1. List stakeholders: receptionist, nurse, IT support, clinic manager.
-2. Write five interview questions.
-3. Answer them as if you interviewed the manager.
-4. Write five functional requirements, each with an ID such as FR-01.
-5. Write three non-functional requirements such as privacy and response time.
-6. Write acceptance criteria for FR-01.
-7. Save requirements-brief.md
+Draw or write the layout before you start. Include names, addresses, users, or folders used in this lab.
 
-## 6. Expected results
+## Granular step-by-step procedure
+Work through one step at a time. Read the expected output before you continue.
+
+### Step 1
+What you are doing: List stakeholders: receptionist, nurse, IT support, clinic manager.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: List stakeholders: receptionist, nurse, IT support, clinic manager.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 2
+What you are doing: Write five interview questions.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Write five interview questions.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 3
+What you are doing: Answer them as if you interviewed the manager.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Answer them as if you interviewed the manager.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 4
+What you are doing: Write five functional requirements, each with an ID such as FR-01.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Write five functional requirements, each with an ID such as FR-01.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 5
+What you are doing: Write three non-functional requirements such as privacy and response time.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Write three non-functional requirements such as privacy and response time.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 6
+What you are doing: Write acceptance criteria for FR-01.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Write acceptance criteria for FR-01.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 7
+What you are doing: Save requirements-brief.md
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Save requirements-brief.md
+
+Expected output: The file is saved and can be reopened.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+
+## Expected results
 - The brief names stakeholders.
 - Each requirement is testable.
 - Acceptance criteria exist.
 
-## 7. Verification
+## Verification and testing
+Run every check below. Save a screenshot of each successful result.
 1. Review the brief for vague words such as fast or user-friendly.
 2. Confirm every FR has an ID.
+3. Repeat the main success test from the procedure and save the output.
+4. Confirm every expected result in the previous section is true.
+5. Write pass or fail for each check in your lab journal.
 
-## 8. Troubleshooting
+## Troubleshooting common beginner mistakes
 - **Requirements too vague:** Rewrite them as observable outcomes.
 - **Missing stakeholder:** Add anyone who submits or resolves tickets.
+- Wrong folder or device: run pwd or check the selected VM, then repeat the step.
+- Verification fails: stop, compare the screen with the expected output, and fix this step before continuing.
+- A cloud or container resource is still running: stop or delete it before you finish.
 
-## 9. Cleanup
+## Cleanup and portfolio tips
 1. Keep the brief for later labs.
 
-## 10. Portfolio evidence
-Save screenshots of the verification commands, a short architecture note, and the cleanup confirmation. These artefacts are what a recruiter or assessor can review.
-
-## Appendix A. Free tool installation
-1. Install Python 3 and confirm with: python3 --version
-2. Confirm SQLite with: python3 -c "import sqlite3; print(sqlite3.sqlite_version)"
-3. Install a free editor such as VS Code or use a plain text editor.
-4. On Windows, download Power BI Desktop free from Microsoft if you want the desktop dashboard.
-5. If Power BI is unavailable, install matplotlib with: python3 -m pip install matplotlib
-6. LibreOffice Calc can open the CSV exports at no cost.
-
-
-## Appendix B. Expected output checkpoints
-1. After tool installation, the required program launches or the version command prints a version string.
-2. After addressing or account setup, the verification command returns the planned names, IPs, users, or resources.
-3. After the main configuration, the success test in the Verification section passes.
-4. After a deliberate negative test, the blocked action fails in the way the lab describes.
-5. After cleanup, leftover lab resources, containers, or temporary accounts are removed or clearly documented.
-
-Sample journal format:
-- Command or click:
-- Expected result:
-- Actual result:
-- Pass or fail:
-- Screenshot filename:
-
-
-## Appendix C. Extra troubleshooting
-- If a command is not found, install the missing free package and reopen the terminal.
-- If a permission error appears, confirm you are using the lab admin account and sudo where the step requires it.
-- If a web console does not load, confirm the service is running and the URL uses the correct localhost port.
-- If a cloud command fails, run the matching login command again and confirm the free subscription is selected.
-- If a verification step fails, do not continue to the next lab. Recheck the previous milestone first.
-- If you are unsure whether a resource is billable, delete the lab resource group, container, or VM and recreate it later.
+Portfolio tips:
+- Save the verification screenshots in a folder named after this lab.
+- Write three sentences: what you built, how you tested it, and what you would improve.
+- Add the write-up to GitHub or LinkedIn only after secrets and public IPs are removed.
+- Keep cloud, container, and VM resources stopped or deleted when the lab is finished.

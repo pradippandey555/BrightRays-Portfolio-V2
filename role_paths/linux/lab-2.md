@@ -4,85 +4,193 @@ Level: Beginner
 Estimated time: 80 minutes
 Cost: free resources only
 Author: Pradip Pandey
+Path: Linux
 
-## 1. Objectives
+## Overview and why it matters
+This lab is part of the Linux path. A junior Linux admin logs in, checks disk and services, reads logs, and makes one careful change at a time.
+
+Learning objectives:
 - Create a second user
 - Use sudo
 - Set file permissions
 
-## 2. Free tools and prerequisites
+Real-world relevance: junior staff are trusted when they can follow a procedure, prove the result, and explain it in plain English.
+
+Exact free tools:
+- Ubuntu 22.04: Free Linux distribution. Link: https://ubuntu.com/download/desktop
+- VirtualBox: Free VM platform. Link: https://www.virtualbox.org/wiki/Downloads
+- WSL2: Free Ubuntu on Windows. Link: https://learn.microsoft.com/windows/wsl/install
 - Ubuntu VM from Lab 1
 
-## 3. Setup
-1. Boot the Ubuntu VM.
-2. Log in as student.
-3. Open a terminal.
+## Step 0 - Basic environment and tool setup
+Do these checks before the main procedure. If any check fails, fix it first.
 
-## 4. Scenario and architecture
+1. Install VirtualBox from https://www.virtualbox.org/wiki/Downloads or run: wsl --install -d Ubuntu
+2. Create a VM with 2 CPU, 4 GB RAM, and 25 GB disk.
+3. Install Ubuntu with a local user named student.
+4. Open a terminal.
+5. Run: sudo apt update && sudo apt upgrade -y
+6. Create a folder named linux-labs for notes and screenshots.
+7. Boot the Ubuntu VM.
+8. Log in as student.
+
+After setup, confirm you can open the main tool, see a terminal or console if the lab needs one, and save a file in your notes folder.
+
+## Lab scenario and architecture
 Create user analyst, add it to a group, and lock down a reports directory.
 
-## 5. Step-by-step procedure
-1. Run: sudo adduser analyst
-2. Set a local lab password when prompted.
-3. Run: sudo groupadd soclab
-4. Run: sudo usermod -aG soclab analyst
-5. Run: id analyst
-6. Run: sudo mkdir -p /srv/soclab/reports
-7. Run: sudo chown -R analyst:soclab /srv/soclab
-8. Run: sudo chmod 750 /srv/soclab/reports
-9. Run: ls -ld /srv/soclab/reports
-10. Switch user: su - analyst
-11. Run: echo finding > /srv/soclab/reports/lab2.txt
-12. Run: cat /srv/soclab/reports/lab2.txt
+Draw or write the layout before you start. Include names, addresses, users, or folders used in this lab.
 
-## 6. Expected results
+## Granular step-by-step procedure
+Work through one step at a time. Read the expected output before you continue.
+
+### Step 1
+What you are doing: Run: sudo adduser analyst
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: sudo adduser analyst
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 2
+What you are doing: Set a local lab password when prompted.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Set a local lab password when prompted.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 3
+What you are doing: Run: sudo groupadd soclab
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: sudo groupadd soclab
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 4
+What you are doing: Run: sudo usermod -aG soclab analyst
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: sudo usermod -aG soclab analyst
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 5
+What you are doing: Run: id analyst
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: id analyst
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 6
+What you are doing: Run: sudo mkdir -p /srv/soclab/reports
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: sudo mkdir -p /srv/soclab/reports
+
+Expected output: The new folder exists. A later ls or file explorer view shows it.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 7
+What you are doing: Run: sudo chown -R analyst:soclab /srv/soclab
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: sudo chown -R analyst:soclab /srv/soclab
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 8
+What you are doing: Run: sudo chmod 750 /srv/soclab/reports
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: sudo chmod 750 /srv/soclab/reports
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 9
+What you are doing: Run: ls -ld /srv/soclab/reports
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: ls -ld /srv/soclab/reports
+
+Expected output: The terminal lists the files or folders in the current directory.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 10
+What you are doing: Switch user: su - analyst
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Switch user: su - analyst
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 11
+What you are doing: Run: echo finding > /srv/soclab/reports/lab2.txt
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: echo finding > /srv/soclab/reports/lab2.txt
+
+Expected output: The command returns to the prompt. A later cat of the file shows the written text.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 12
+What you are doing: Run: cat /srv/soclab/reports/lab2.txt
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: cat /srv/soclab/reports/lab2.txt
+
+Expected output: The terminal prints the file contents.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+
+## Expected results
 - id analyst shows group soclab.
 - Permissions on reports are drwxr-x---.
 - analyst can write the report file.
 
-## 7. Verification
+## Verification and testing
+Run every check below. Save a screenshot of each successful result.
 1. Run: getent group soclab
 2. Confirm student cannot write the reports directory without sudo.
+3. Repeat the main success test from the procedure and save the output.
+4. Confirm every expected result in the previous section is true.
+5. Write pass or fail for each check in your lab journal.
 
-## 8. Troubleshooting
+## Troubleshooting common beginner mistakes
 - **adduser fails:** Use sudo.
 - **analyst cannot write:** Check owner and group with ls -ld.
+- Wrong folder or device: run pwd or check the selected VM, then repeat the step.
+- Verification fails: stop, compare the screen with the expected output, and fix this step before continuing.
+- A cloud or container resource is still running: stop or delete it before you finish.
 
-## 9. Cleanup
+## Cleanup and portfolio tips
 1. Keep the users for later labs.
 2. Do not delete the VM.
 
-## 10. Portfolio evidence
-Save screenshots of the verification commands, a short architecture note, and the cleanup confirmation. These artefacts are what a recruiter or assessor can review.
-
-## Appendix A. Free tool installation
-1. Install VirtualBox from https://www.virtualbox.org or run wsl --install -d Ubuntu on Windows.
-2. Download Ubuntu 22.04 LTS from https://ubuntu.com/download
-3. Create a VM with 2 CPU, 4 GB RAM, and 25 GB disk if using VirtualBox.
-4. Install Ubuntu with a local user.
-5. Run: sudo apt update && sudo apt upgrade -y
-6. Confirm the release with: lsb_release -a
-
-
-## Appendix B. Expected output checkpoints
-1. After tool installation, the required program launches or the version command prints a version string.
-2. After addressing or account setup, the verification command returns the planned names, IPs, users, or resources.
-3. After the main configuration, the success test in the Verification section passes.
-4. After a deliberate negative test, the blocked action fails in the way the lab describes.
-5. After cleanup, leftover lab resources, containers, or temporary accounts are removed or clearly documented.
-
-Sample journal format:
-- Command or click:
-- Expected result:
-- Actual result:
-- Pass or fail:
-- Screenshot filename:
-
-
-## Appendix C. Extra troubleshooting
-- If a command is not found, install the missing free package and reopen the terminal.
-- If a permission error appears, confirm you are using the lab admin account and sudo where the step requires it.
-- If a web console does not load, confirm the service is running and the URL uses the correct localhost port.
-- If a cloud command fails, run the matching login command again and confirm the free subscription is selected.
-- If a verification step fails, do not continue to the next lab. Recheck the previous milestone first.
-- If you are unsure whether a resource is billable, delete the lab resource group, container, or VM and recreate it later.
+Portfolio tips:
+- Save the verification screenshots in a folder named after this lab.
+- Write three sentences: what you built, how you tested it, and what you would improve.
+- Add the write-up to GitHub or LinkedIn only after secrets and public IPs are removed.
+- Keep cloud, container, and VM resources stopped or deleted when the lab is finished.

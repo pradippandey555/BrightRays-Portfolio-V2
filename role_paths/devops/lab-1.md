@@ -4,79 +4,140 @@ Level: Beginner
 Estimated time: 60 minutes
 Cost: free resources only
 Author: Pradip Pandey
+Path: DevOps
 
-## 1. Objectives
+## Overview and why it matters
+This lab is part of the DevOps path. A junior DevOps engineer commits a small change, lets CI run tests, builds a container, and records how to roll the change back.
+
+Learning objectives:
 - Create a repo
 - Commit files
 - Push to GitHub
 
-## 2. Free tools and prerequisites
+Real-world relevance: junior staff are trusted when they can follow a procedure, prove the result, and explain it in plain English.
+
+Exact free tools:
+- Git: Free version control. Link: https://git-scm.com/downloads
+- GitHub: Free repository hosting and Actions. Link: https://github.com
+- Docker: Free container engine. Link: https://docs.docker.com/get-docker/
+- Terraform: Free infrastructure-as-code CLI. Link: https://developer.hashicorp.com/terraform/install
 - Git
 - GitHub free account
 
-## 3. Setup
-1. Install Git.
-2. Create a free GitHub account.
-3. Configure git user.name and user.email.
+## Step 0 - Basic environment and tool setup
+Do these checks before the main procedure. If any check fails, fix it first.
 
-## 4. Scenario and architecture
+1. Install Git from https://git-scm.com/downloads.
+2. Install Docker from https://docs.docker.com/get-docker/.
+3. Install Python 3 and run: python3 --version
+4. Install Terraform from https://developer.hashicorp.com/terraform/install.
+5. Create a folder named devops-labs for repositories and notes.
+
+After setup, confirm you can open the main tool, see a terminal or console if the lab needs one, and save a file in your notes folder.
+
+## Lab scenario and architecture
 Create a local repo devops-lab1 with a README and push it to GitHub.
 
-## 5. Step-by-step procedure
-1. Run: mkdir devops-lab1 && cd devops-lab1
-2. Run: git init
-3. Create README.md with a project title.
-4. Run: git add README.md
-5. Run: git commit -m "Initial lab commit"
-6. Create an empty GitHub repository named devops-lab1.
-7. Add the remote and run: git push -u origin main
+Draw or write the layout before you start. Include names, addresses, users, or folders used in this lab.
 
-## 6. Expected results
+## Granular step-by-step procedure
+Work through one step at a time. Read the expected output before you continue.
+
+### Step 1
+What you are doing: Run: mkdir devops-lab1 && cd devops-lab1
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: mkdir devops-lab1 && cd devops-lab1
+
+Expected output: The new folder exists. A later ls or file explorer view shows it.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 2
+What you are doing: Run: git init
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: git init
+
+Expected output: Git prints the status, commit, or push result with no error.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 3
+What you are doing: Create README.md with a project title.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Create README.md with a project title.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 4
+What you are doing: Run: git add README.md
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: git add README.md
+
+Expected output: Git prints the status, commit, or push result with no error.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 5
+What you are doing: Run: git commit -m "Initial lab commit"
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Run: git commit -m "Initial lab commit"
+
+Expected output: Git prints the status, commit, or push result with no error.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 6
+What you are doing: Create an empty GitHub repository named devops-lab1.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Create an empty GitHub repository named devops-lab1.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 7
+What you are doing: Add the remote and run: git push -u origin main
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Add the remote and run: git push -u origin main
+
+Expected output: Git prints the status, commit, or push result with no error.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+
+## Expected results
 - The GitHub repo shows the README.
 - git log shows the commit.
 
-## 7. Verification
+## Verification and testing
+Run every check below. Save a screenshot of each successful result.
 1. Open the repo in the browser.
 2. Run: git status
+3. Repeat the main success test from the procedure and save the output.
+4. Confirm every expected result in the previous section is true.
+5. Write pass or fail for each check in your lab journal.
 
-## 8. Troubleshooting
+## Troubleshooting common beginner mistakes
 - **Push rejected:** Pull first or confirm the remote URL.
 - **Auth failed:** Use a GitHub personal access token or SSH key.
+- Wrong folder or device: run pwd or check the selected VM, then repeat the step.
+- Verification fails: stop, compare the screen with the expected output, and fix this step before continuing.
+- A cloud or container resource is still running: stop or delete it before you finish.
 
-## 9. Cleanup
+## Cleanup and portfolio tips
 1. Keep the repo for later labs.
 
-## 10. Portfolio evidence
-Save screenshots of the verification commands, a short architecture note, and the cleanup confirmation. These artefacts are what a recruiter or assessor can review.
-
-## Appendix A. Free tool installation
-1. Install Git from https://git-scm.com
-2. Create a free GitHub account.
-3. Install Docker and confirm with: docker run --rm hello-world
-4. Install Python 3 and confirm with: python3 --version
-5. Download the free Terraform CLI from HashiCorp and confirm with: terraform version
-6. Create a GitHub personal access token or SSH key for pushes.
-
-
-## Appendix B. Expected output checkpoints
-1. After tool installation, the required program launches or the version command prints a version string.
-2. After addressing or account setup, the verification command returns the planned names, IPs, users, or resources.
-3. After the main configuration, the success test in the Verification section passes.
-4. After a deliberate negative test, the blocked action fails in the way the lab describes.
-5. After cleanup, leftover lab resources, containers, or temporary accounts are removed or clearly documented.
-
-Sample journal format:
-- Command or click:
-- Expected result:
-- Actual result:
-- Pass or fail:
-- Screenshot filename:
-
-
-## Appendix C. Extra troubleshooting
-- If a command is not found, install the missing free package and reopen the terminal.
-- If a permission error appears, confirm you are using the lab admin account and sudo where the step requires it.
-- If a web console does not load, confirm the service is running and the URL uses the correct localhost port.
-- If a cloud command fails, run the matching login command again and confirm the free subscription is selected.
-- If a verification step fails, do not continue to the next lab. Recheck the previous milestone first.
-- If you are unsure whether a resource is billable, delete the lab resource group, container, or VM and recreate it later.
+Portfolio tips:
+- Save the verification screenshots in a folder named after this lab.
+- Write three sentences: what you built, how you tested it, and what you would improve.
+- Add the write-up to GitHub or LinkedIn only after secrets and public IPs are removed.
+- Keep cloud, container, and VM resources stopped or deleted when the lab is finished.

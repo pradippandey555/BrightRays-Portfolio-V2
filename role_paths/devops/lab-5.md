@@ -4,79 +4,143 @@ Level: Advanced Capstone
 Estimated time: 120 minutes
 Cost: free resources only
 Author: Pradip Pandey
+Path: DevOps
 
-## 1. Objectives
+## Overview and why it matters
+This lab is part of the DevOps path. A junior DevOps engineer commits a small change, lets CI run tests, builds a container, and records how to roll the change back.
+
+Learning objectives:
 - Build the image in CI
 - Run tests
 - Add a free security check
 - Document the pipeline
 
-## 2. Free tools and prerequisites
+Real-world relevance: junior staff are trusted when they can follow a procedure, prove the result, and explain it in plain English.
+
+Exact free tools:
+- Git: Free version control. Link: https://git-scm.com/downloads
+- GitHub: Free repository hosting and Actions. Link: https://github.com
+- Docker: Free container engine. Link: https://docs.docker.com/get-docker/
+- Terraform: Free infrastructure-as-code CLI. Link: https://developer.hashicorp.com/terraform/install
 - GitHub Actions
 - Docker
 
-## 3. Setup
-1. Use the Lab 2 app and Lab 3 workflow as the starting point.
+## Step 0 - Basic environment and tool setup
+Do these checks before the main procedure. If any check fails, fix it first.
 
-## 4. Scenario and architecture
+1. Install Git from https://git-scm.com/downloads.
+2. Install Docker from https://docs.docker.com/get-docker/.
+3. Install Python 3 and run: python3 --version
+4. Install Terraform from https://developer.hashicorp.com/terraform/install.
+5. Create a folder named devops-labs for repositories and notes.
+6. Use the Lab 2 app and Lab 3 workflow as the starting point.
+
+After setup, confirm you can open the main tool, see a terminal or console if the lab needs one, and save a file in your notes folder.
+
+## Lab scenario and architecture
 Extend CI to install dependencies, run tests, build the Docker image, and run a free check such as pip-audit or a simple Dockerfile lint. Publish the pipeline notes.
 
-## 5. Step-by-step procedure
-1. Add requirements or keep the standard library app.
-2. Update the workflow to run tests first.
-3. Add a docker build step.
-4. Add a free audit step such as python -m pip install pip-audit && pip-audit || true if dependencies exist.
-5. Push and watch the Actions run.
-6. If a step fails, fix it and push again.
-7. Write devops-lab5-pipeline.md describing each stage and the rollback plan.
+Draw or write the layout before you start. Include names, addresses, users, or folders used in this lab.
 
-## 6. Expected results
+## Granular step-by-step procedure
+Work through one step at a time. Read the expected output before you continue.
+
+### Step 1
+What you are doing: Add requirements or keep the standard library app.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Add requirements or keep the standard library app.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 2
+What you are doing: Update the workflow to run tests first.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Update the workflow to run tests first.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 3
+What you are doing: Add a docker build step.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Add a docker build step.
+
+Expected output: Docker prints the container, image, or hello-world success message.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 4
+What you are doing: Add a free audit step such as python -m pip install pip-audit && pip-audit || true if dependencies exist.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Add a free audit step such as python -m pip install pip-audit && pip-audit || true if dependencies exist.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 5
+What you are doing: Push and watch the Actions run.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Push and watch the Actions run.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 6
+What you are doing: If a step fails, fix it and push again.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: If a step fails, fix it and push again.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+### Step 7
+What you are doing: Write devops-lab5-pipeline.md describing each stage and the rollback plan.
+
+Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+
+Do this now: Write devops-lab5-pipeline.md describing each stage and the rollback plan.
+
+Expected output: The screen or command output matches this step, and no error message appears.
+
+Success check: if the expected output is missing, use Troubleshooting before you continue.
+
+## Expected results
 - CI runs test and build stages.
 - The pipeline note explains each stage.
 
-## 7. Verification
+## Verification and testing
+Run every check below. Save a screenshot of each successful result.
 1. Confirm the latest Actions run includes the new steps.
 2. Save the successful run URL.
+3. Repeat the main success test from the procedure and save the output.
+4. Confirm every expected result in the previous section is true.
+5. Write pass or fail for each check in your lab journal.
 
-## 8. Troubleshooting
+## Troubleshooting common beginner mistakes
 - **Docker build fails in CI:** Check Dockerfile paths.
 - **Audit tool missing:** Install it in the workflow before running it.
+- Wrong folder or device: run pwd or check the selected VM, then repeat the step.
+- Verification fails: stop, compare the screen with the expected output, and fix this step before continuing.
+- A cloud or container resource is still running: stop or delete it before you finish.
 
-## 9. Cleanup
+## Cleanup and portfolio tips
 1. Keep the repo public or private as you prefer.
 2. Do not store secrets in the workflow file.
 
-## 10. Portfolio evidence
-Save screenshots of the verification commands, a short architecture note, and the cleanup confirmation. These artefacts are what a recruiter or assessor can review.
-
-## Appendix A. Free tool installation
-1. Install Git from https://git-scm.com
-2. Create a free GitHub account.
-3. Install Docker and confirm with: docker run --rm hello-world
-4. Install Python 3 and confirm with: python3 --version
-5. Download the free Terraform CLI from HashiCorp and confirm with: terraform version
-6. Create a GitHub personal access token or SSH key for pushes.
-
-
-## Appendix B. Expected output checkpoints
-1. After tool installation, the required program launches or the version command prints a version string.
-2. After addressing or account setup, the verification command returns the planned names, IPs, users, or resources.
-3. After the main configuration, the success test in the Verification section passes.
-4. After a deliberate negative test, the blocked action fails in the way the lab describes.
-5. After cleanup, leftover lab resources, containers, or temporary accounts are removed or clearly documented.
-
-Sample journal format:
-- Command or click:
-- Expected result:
-- Actual result:
-- Pass or fail:
-- Screenshot filename:
-
-
-## Appendix C. Extra troubleshooting
-- If a command is not found, install the missing free package and reopen the terminal.
-- If a permission error appears, confirm you are using the lab admin account and sudo where the step requires it.
-- If a web console does not load, confirm the service is running and the URL uses the correct localhost port.
-- If a cloud command fails, run the matching login command again and confirm the free subscription is selected.
-- If a verification step fails, do not continue to the next lab. Recheck the previous milestone first.
-- If you are unsure whether a resource is billable, delete the lab resource group, container, or VM and recreate it later.
+Portfolio tips:
+- Save the verification screenshots in a folder named after this lab.
+- Write three sentences: what you built, how you tested it, and what you would improve.
+- Add the write-up to GitHub or LinkedIn only after secrets and public IPs are removed.
+- Keep cloud, container, and VM resources stopped or deleted when the lab is finished.
