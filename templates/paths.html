@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="wrap section-head">
+        <div class="kicker">Job Role Paths</div>
+        <h1>Nine learning tracks, GRC first</h1>
+        <p>Learning by doing, with free hands-on resources. Each path ramps from Beginner to Intermediate to Advanced. Governance, Risk and Compliance is the priority path, followed by CCNA, Cybersecurity, Cloud, Administration, IAM, DevOps, Linux, and ICT Analyst.</p>
+    </div>
+</section>
+<section class="section" style="padding-top:1rem;">
+    <div class="wrap path-grid">
+        {% for path in role_paths %}
+        <article class="card path-card">
+            <div class="kicker"><i class="fas {{ path.icon }}"></i> {{ path.short }}{% if path.priority %} · Priority{% endif %}</div>
+            <h2>{{ path.title }}</h2>
+            <p>{{ path.audience }}</p>
+            <p>{{ path.summary }}</p>
+            <div class="chip-row">
+                <span class="tag">Beginner</span>
+                <span class="tag">Intermediate</span>
+                <span class="tag">Advanced</span>
+            </div>
+            <div class="project-actions">
+                <a class="btn btn-primary" href="{{ url_for('path_detail', slug=path.slug) }}">Open path</a>
+                <a class="btn btn-secondary" href="{{ url_for('path_reader', slug=path.slug, doc_id='fundamentals') }}">Read fundamentals</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

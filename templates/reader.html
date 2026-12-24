@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="wrap reader-top">
+        <div>
+            <div class="kicker">{{ path.title }} · {{ current.kind if current else "Document" }}</div>
+            <h1>{{ current.title if current else doc_id }}</h1>
+        </div>
+        <div class="project-actions">
+            <a class="btn btn-secondary" href="{{ url_for('path_detail', slug=path.slug) }}">Back to path</a>
+            <a class="btn btn-primary" href="{{ url_for('path_pdf', slug=path.slug, doc_id=doc_id) }}">Download PDF</a>
+        </div>
+    </div>
+</section>
+<section class="section" style="padding-top:0;">
+    <div class="wrap reader-layout">
+        <aside class="card reader-nav">
+            <strong>In this path</strong>
+            {% for doc in documents %}
+            <a href="{{ url_for('path_reader', slug=path.slug, doc_id=doc.id) }}" {% if doc.id == doc_id %}aria-current="page"{% endif %}>{{ doc.title }}</a>
+            {% endfor %}
+        </aside>
+        <article class="card reader-body">
+            {{ html_content|safe }}
+        </article>
+    </div>
+</section>
+{% endblock %}
