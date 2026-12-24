@@ -1,142 +1,111 @@
-# Linux: Learning Fundamentals for Beginners
+# Linux: Learning by Doing
 
 Role path: Linux
-Audience: true beginners and career switchers
+Method: hands-on practice from Beginner to Advanced
 Cost: free tools only
 Author: Pradip Pandey
-Estimated reading time: 35 to 45 minutes
 
-## 1. What is this role and a day in the life
-Linux work is practical. A junior Linux admin logs in, checks disk and services, reads logs, and makes one careful change at a time.
+## Why this matters on the job
+A junior Linux admin runs the command, reads the output, and only then changes the system. Red flags are `chmod -R 777`, disabling the firewall without a reason, and rebooting first.
 
-You do not need to know every tool on day one. You do need to follow a procedure, check the result, and write down what happened.
+## Setup before Tier 1
+1. Install Ubuntu or enable WSL2.
+2. Open a terminal and run `whoami && pwd && ip a`.
+3. Create folder `linux-labs`.
+Expected output: username, home path, and at least one interface appear.
 
-## 2. Plain-English starting point
-The Linux filesystem is a filing cabinet. / is the cabinet, /home is your drawer, and permissions decide who may open each folder.
+## Tier 1: Beginner (Do It First)
 
-Read this guide once before Lab 1. Then keep it open while you work. If a lab step uses a word you do not know, come back to the glossary.
+### Exercise 1: Navigate
+Why it matters: every later ticket starts with "where am I".
+Do this: `pwd`, `ls -la`, `mkdir -p ~/labs/linux-lab1`.
+Expected output: the new folder exists.
 
-## 3. Learning outcomes
-After this guide you should be able to:
-- Explain the role in two or three plain sentences.
-- Install or open the free tools listed below.
-- Use the starter commands or clicks without guessing.
-- Avoid the common beginner mistakes.
-- Answer the entry-level interview questions.
-- Follow the six-week roadmap and tick the readiness checklist.
+### Exercise 2: Permissions
+Why it matters: mode bits are the access control.
+Do this: `chmod 750 ~/labs/linux-lab1` then `ls -ld ~/labs/linux-lab1`.
+Expected output: the mode shows `drwxr-x---`.
 
-## 4. Core concepts from scratch
-The Linux filesystem is a filing cabinet. / is the cabinet, /home is your drawer, and permissions decide who may open each folder.
+### Exercise 3: Processes
+Why it matters: a hung service is a process and a log, not a mystery.
+Do this: `ps aux | head`.
+Expected output: a process list appears.
 
-Work through these ideas slowly:
-- Shell: The program that reads your commands, usually Bash.
-- Terminal: The window where you type shell commands.
-- Path: The location of a file, such as /home/student/labs.
-- Root: The administrator account, or the top of the filesystem at /.
-- sudo: A command that runs another command with admin rights.
-- Permission: Read, write, and execute rights.
+### Exercise 4: Bandit warm-up
+Why it matters: OverTheWire forces you to read files and permissions.
+Do this: complete Bandit levels 0 to 5 at https://overthewire.org/wargames/bandit/.
+Expected output: you can SSH to the next level with the password you found. Do not publish the passwords.
 
-A useful habit is to say the idea out loud, then prove it with one command or one screenshot.
+## Tier 2: Intermediate (Job-Ready Workflows)
 
-## 5. Glossary
-- **Shell:** The program that reads your commands, usually Bash.
-- **Terminal:** The window where you type shell commands.
-- **Path:** The location of a file, such as /home/student/labs.
-- **Root:** The administrator account, or the top of the filesystem at /.
-- **sudo:** A command that runs another command with admin rights.
-- **Permission:** Read, write, and execute rights.
-- **Package:** Installable software from Ubuntu repositories.
-- **Service:** A background program managed by systemd.
-- **SSH:** A secure remote login protocol.
-- **Log:** A record of system activity.
-- **Cron:** A scheduler for repeated jobs.
-- **UFW:** Ubuntu's uncomplicated firewall.
+### Exercise 1: SSH check
+Why it matters: if port 22 is not listening, no other SSH theory matters.
+Do this: install OpenSSH and run `ss -tln | grep 22`.
+Expected output: port 22 is listening.
 
-## 6. Essential tools and free download links
-- **Ubuntu 22.04:** Free Linux distribution. Download or sign up at https://ubuntu.com/download/desktop
-- **VirtualBox:** Free VM platform. Download or sign up at https://www.virtualbox.org/wiki/Downloads
-- **WSL2:** Free Ubuntu on Windows. Download or sign up at https://learn.microsoft.com/windows/wsl/install
+### Exercise 2: Service log
+Why it matters: `journalctl` is the Ubuntu service diary.
+Do this: `journalctl -u ssh -n 20 --no-pager`.
+Expected output: SSH log lines appear.
 
-Create one notes folder before Lab 1. Save screenshots with names such as `linux-lab1-verify.png`.
+### Exercise 3: Disk check
+Why it matters: a full disk looks like a random application failure.
+Do this: `df -h` and `du -sh ~`.
+Expected output: filesystem usage is shown.
 
-## 7. Commands and clicks cheat sheet
-Copy these examples only inside your own lab:
-- `pwd` — Print the current directory.
-- `ls -la` — List files, including hidden files.
-- `sudo apt update` — Refresh package lists.
-- `journalctl -u ssh -n 20 --no-pager` — Read recent SSH logs.
+### Exercise 4: Sudo least privilege
+Why it matters: every user with full sudo is an admin.
+Do this: create user `helpdesk`, add a limited sudo rule or no sudo, and prove `sudo -l` as that user.
+Expected output: the sudo listing matches the intended rights.
 
-If a command fails, read the error, check spelling, and confirm you are in the correct folder or device.
+## Tier 3: Advanced (Senior and Production-Grade Skills)
 
-## 8. Common beginner pitfalls
-- Running every command with sudo.
-- Editing a system file without a backup copy.
-- Enabling the firewall before allowing SSH.
-- Disabling password SSH before key login works.
-- Deleting the VM before later labs are finished.
+### Exercise 1: Hardening
+Why it matters: password SSH on a public host is a finding.
+Do this: confirm key login works, then set `PasswordAuthentication no` and `PermitRootLogin no`. Keep a second session open.
+Expected output: key login works and password login fails.
 
-## 9. Entry-level interview questions and model answers
-**Q: What does pwd show?**
+### Exercise 2: Failed service
+Why it matters: status output explains the failure.
+Do this: stop ssh, read `systemctl status ssh --no-pager`, start it again.
+Expected output: the status output explains the failure, then shows active.
 
-A: The current working directory.
+### Exercise 3: Auth review
+Why it matters: failed logins belong in the ticket.
+Do this: `sudo grep -i fail /var/log/auth.log | tail`.
+Expected output: failed attempts are visible.
 
-**Q: Why use sudo?**
+### Exercise 4: Firewall default deny
+Why it matters: enable UFW only after SSH is allowed, or you lock yourself out.
+Do this: `sudo ufw allow OpenSSH`, `sudo ufw enable`, `sudo ufw status verbose`.
+Expected output: status shows active and OpenSSH allowed.
 
-A: It grants admin rights for one command without staying logged in as root.
+### Exercise 5: Disk-full triage
+Why it matters: this is a common SadServers-style fault.
+Do this: find the largest directories with `sudo du -xh /var | sort -h | tail`. Write a Bash one-liner that lists the top five.
+Expected output: the top directories are listed and the script output matches `du`.
 
-**Q: What do file permissions control?**
+## Job tables you use while doing the work
+| Task | Command |
+|---|---|
+| Identity | `whoami`, `id` |
+| Files | `ls -l`, `chmod`, `chown` |
+| Services | `systemctl status`, `journalctl -u` |
+| Network | `ip a`, `ss -tulpn` |
+| Firewall | `ufw status` |
+| Schedule | `crontab -l` |
 
-A: Who can read, write, or execute a file.
+## Best Free Hands-On Learning Resources (Beginner -> Advanced)
+- [OverTheWire Bandit](https://overthewire.org/wargames/bandit/): free Linux command challenges.
+- [Linux Journey](https://linuxjourney.com/): free Linux lessons.
+- [SadServers](https://sadservers.com/): free troubleshooting labs.
+- [freeCodeCamp Linux](https://www.freecodecamp.org/news/tag/linux/): free Linux lessons.
+- [Killercoda Linux labs](https://killercoda.com/): free interactive Linux labs.
+- [freeCodeCamp Learn](https://www.freecodecamp.org/learn): free structured practice.
+- [roadmap.sh](https://roadmap.sh/): role roadmaps.
 
-**Q: How do you check a service?**
+## Lab ramp
+Labs 1-2 Beginner, Labs 3-4 Intermediate, Lab 5 Advanced.
 
-A: Use systemctl status and journalctl for that service.
-
-**Q: Why use SSH keys?**
-
-A: They avoid sending a reusable password over the network.
-
-**Q: What should you do before a risky change?**
-
-A: Take a snapshot or backup and write the undo step.
-
-## 10. Six-week free-resource study roadmap
-1. Week 1: Install Ubuntu and learn basic navigation.
-2. Week 2: Create users and set permissions.
-3. Week 3: Install SSH and inspect listening ports.
-4. Week 4: Read logs and create a cron job.
-5. Week 5: Complete the hardening capstone.
-6. Week 6: Rebuild the hardened VM from a clean snapshot.
-
-Study in short sessions. Finish one lab completely before starting the next.
-
-## 11. Readiness checklist
-- I can open a terminal and move around the filesystem.
-- I can create a user and set folder permissions.
-- I can install and check SSH.
-- I can read a service log.
-- I can explain each hardening control I applied.
-
-If any box is still unclear, repeat the matching lab before the capstone.
-
-## 12. Safe lab rules
-- Practise only on systems you own or on isolated lab networks.
-- Never scan, exploit, or sign in to systems you do not have written permission to test.
-- Keep cloud labs on free-tier or student credits and delete resources when finished.
-- Store passwords in a local notes file. Do not commit secrets to GitHub.
-
-## 13. First action
-Complete Step 0 of Lab 1 only after you can open the main tool for this path and save a notes file.
-## Employer knowledge: Linux administration
-Must-haves: CLI, permissions, sudo, systemd, journald, logs, DNS, `ss`, ticketing, change windows, Bash.
-
-### Commands
-`ls -l`, `chmod`, `chown`, `useradd`, `usermod -aG`, `systemctl status`, `journalctl -u`, `df -h`, `du -sh`, `ss -tulpn`, `ip a`, `ufw status`, `crontab -l`, `tar`.
-
-### Hardening
-`PermitRootLogin no`, `PasswordAuthentication no`, key auth, default-deny firewall, updates, fail2ban, auditd, CIS awareness.
-
-### Practical exercises
-Disk full triage, service will not start, least-privilege sudo request, Bash script listing the largest directories in `/var`.
-
-Red flags: `chmod -R 777`, disabling the firewall without a reason, rebooting first, no verification.
+## Portfolio rule
+Publish the command, the output, and one sentence on what the result proves. Keep a second SSH session open during hardening. Do not publish keys or passwords.

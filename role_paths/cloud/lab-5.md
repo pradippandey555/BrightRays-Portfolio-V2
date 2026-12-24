@@ -49,7 +49,7 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Run: az vm list --resource-group rg-cloud-lab1 --output table
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: az vm list --resource-group rg-cloud-lab1 --output table
 
@@ -59,7 +59,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 2
 What you are doing: Run: az network nsg rule list --resource-group rg-cloud-lab1 --nsg-name nsg-web --output table
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: az network nsg rule list --resource-group rg-cloud-lab1 --nsg-name nsg-web --output table
 
@@ -69,7 +69,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 3
 What you are doing: Run: az monitor activity-log list --resource-group rg-cloud-lab1 --max-events 10 --output table
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: az monitor activity-log list --resource-group rg-cloud-lab1 --max-events 10 --output table
 
@@ -79,27 +79,27 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 4
 What you are doing: Write findings: public IP exposure, SSH source restriction, and unused resources.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Write findings: public IP exposure, SSH source restriction, and unused resources.
 
-Expected output: The SSH client connects, or the lab records the expected failed login.
+Expected output: The note is saved and contains the points named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Recommend one improvement such as removing the public IP and using Azure Bastion only if it stays in free/student limits, otherwise keep SSH restricted to one IP.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Recommend one improvement such as removing the public IP and using Azure Bastion only if it stays in free/student limits, otherwise keep SSH restricted to one IP.
 
-Expected output: The SSH client connects, or the lab records the expected failed login.
+Expected output: The note is saved and contains the points named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Run: az group delete --name rg-cloud-lab1 --yes
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: az group delete --name rg-cloud-lab1 --yes
 
@@ -109,7 +109,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 7
 What you are doing: Run: az group exists --name rg-cloud-lab1
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: az group exists --name rg-cloud-lab1
 
@@ -119,11 +119,11 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 8
 What you are doing: Confirm the command returns false.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Confirm the command returns false.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -170,3 +170,23 @@ Before-and-after access, allowed test, denied test, and cleanup confirmation.
 - What is the shared responsibility in this lab?
 - How did you prove least privilege?
 - How did you avoid leftover billable resources?
+
+## Practice resource
+Use [Prowler docs](https://docs.prowler.com/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+Activity Log shows a public storage change, and a leftover disk still exists after the VM delete. Close the finding, delete leftovers, and write the cost and exposure note.
+
+Hint: List disks, public IPs, and storage accounts after the VM is gone.
+
+Verification check: No lab resource remains, and the note cites the Activity Log entry.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `activity-log.txt`
+- `leftover-check.txt`
+- `cleanup-proof.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

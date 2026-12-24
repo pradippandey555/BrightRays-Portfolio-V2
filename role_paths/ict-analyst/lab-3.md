@@ -49,71 +49,71 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Create tickets.db with sqlite3.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Create tickets.db with sqlite3.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: Create table tickets(id, category, status, opened_at, closed_at).
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Create table tickets(id, category, status, opened_at, closed_at).
 
-Expected output: The requested window, device, or page is visible on screen.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Insert at least 12 sample rows covering password, printer, and network.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Insert at least 12 sample rows covering password, printer, and network.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The database returns or stores the rows named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: Run: SELECT category, COUNT(*) FROM tickets GROUP BY category;
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: SELECT category, COUNT(*) FROM tickets GROUP BY category;
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: SQLite returns the expected rows or count.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Run: SELECT status, COUNT(*) FROM tickets GROUP BY status;
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: SELECT status, COUNT(*) FROM tickets GROUP BY status;
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: SQLite returns the expected rows or count.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Run a query for open tickets older than two days.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run a query for open tickets older than two days.
 
-Expected output: The requested window, device, or page is visible on screen.
+Expected output: The database returns or stores the rows named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 7
 What you are doing: Export the query results to analysis.txt
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Export the query results to analysis.txt
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The database returns or stores the rows named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -160,3 +160,23 @@ Brief, evidence, recommendation, risk, and next step.
 - What makes this requirement testable?
 - How did you check the dashboard totals?
 - How would Essential Eight and ASD Essentials both appear in a gap note?
+
+## Practice resource
+Use [SQLBolt](https://sqlbolt.com/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+The open-ticket count is inflated by duplicate IDs and a missing status filter. Fix the SQL, show the before and after totals, and export the corrected result.
+
+Hint: Run `SELECT COUNT(*)` and `SELECT id, COUNT(*) ... GROUP BY id HAVING COUNT(*) > 1`.
+
+Verification check: The corrected total matches the unique open tickets.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `tickets.db.sql`
+- `before-after-counts.txt`
+- `open-tickets.csv`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

@@ -47,47 +47,47 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Edit hosts: sudo nano /etc/hosts
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Edit hosts: sudo nano /etc/hosts
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The hosts file opens or contains the new lab name entry.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: Add: 127.0.0.1 intranet.lab.local
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Add: 127.0.0.1 intranet.lab.local
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The hosts file contains the intranet.lab.local entry.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Run: getent hosts intranet.lab.local
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: getent hosts intranet.lab.local
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The name resolves to the intended address.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: Run: curl -I http://intranet.lab.local
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: curl -I http://intranet.lab.local
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The HTTP response headers or body for this step appear.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Optional: sudo apt install -y dnsmasq
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Optional: sudo apt install -y dnsmasq
 
@@ -97,21 +97,21 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 6
 What you are doing: If using dnsmasq, add address=/intranet.lab.local/127.0.0.1 to a config snippet and restart dnsmasq.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: If using dnsmasq, add address=/intranet.lab.local/127.0.0.1 to a config snippet and restart dnsmasq.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 7
 What you are doing: Run: dig intranet.lab.local or getent hosts intranet.lab.local
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: dig intranet.lab.local or getent hosts intranet.lab.local
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The name resolves to the intended address.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -157,3 +157,23 @@ Change note: what changed, verification, and backout step.
 - How do you check a failed service?
 - When did you last test a restore?
 - Why read logs before rebooting?
+
+## Practice resource
+Use [freeCodeCamp Linux](https://www.freecodecamp.org/news/tag/linux/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+`intranet.lab.local` resolves to the wrong address after a hosts-file edit. Fix the entry, prove `getent hosts`, and write the backout line.
+
+Hint: Check `/etc/hosts` for a duplicate or stale line.
+
+Verification check: The name resolves to the intended address, and the backout is documented.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `hosts-snippet.txt`
+- `getent-hosts.txt`
+- `change-note.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

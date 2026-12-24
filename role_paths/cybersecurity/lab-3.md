@@ -50,7 +50,7 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: On Ubuntu run: sudo apt install -y python3
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: On Ubuntu run: sudo apt install -y python3
 
@@ -60,101 +60,101 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 2
 What you are doing: On Ubuntu run: python3 -m http.server 8080
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: On Ubuntu run: python3 -m http.server 8080
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The script prints the expected totals or version.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Start Wireshark and capture on the LabNet interface.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Start Wireshark and capture on the LabNet interface.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: From Kali run: ping -c 4 192.168.56.20
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: From Kali run: ping -c 4 192.168.56.20
 
-Expected output: The ping output shows replies and 0 percent packet loss, or a clear failure if the lab expects isolation.
+Expected output: Ping replies appear with 0 percent loss, unless this step expects isolation.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: From Kali run: curl http://192.168.56.20:8080
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: From Kali run: curl http://192.168.56.20:8080
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The HTTP response headers or body for this step appear.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Stop the capture.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Stop the capture.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 7
 What you are doing: Apply filter: icmp
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Apply filter: icmp
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 8
 What you are doing: Apply filter: http
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Apply filter: http
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 9
 What you are doing: Apply filter: ip.addr == 192.168.56.20
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Apply filter: ip.addr == 192.168.56.20
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 10
 What you are doing: Export the capture as cyber-lab3.pcapng
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Export the capture as cyber-lab3.pcapng
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The file is saved and can be reopened.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 11
 What you are doing: Write the source, destination, and protocol for three packets.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Write the source, destination, and protocol for three packets.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The note is saved and contains the points named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -202,3 +202,23 @@ Write the lab as a ticket: scope, evidence, competing explanations, verdict, and
 - Walk me through a suspicious login.
 - Which Event IDs matter for this case?
 - How did you test that the detection does not fire on benign activity?
+
+## Practice resource
+Use [Wireshark Sample Captures](https://wiki.wireshark.org/SampleCaptures) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+The capture looks noisy. A DNS query to an odd domain is hidden in the traffic. Apply `dns`, follow the stream if needed, and write source, query, and why it is suspicious or benign.
+
+Hint: Start with `dns` and `http.request`, not the full packet list.
+
+Verification check: The note names the DNS query, source host, and verdict.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `pcap-triage.md`
+- `dns-filter.png`
+- `README.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

@@ -1,187 +1,129 @@
-# Governance, Risk and Compliance: Fundamentals and Career Playbook
+# Governance, Risk and Compliance: Learning by Doing
 
-Role path: GRC
-Audience: true beginners targeting entry-level GRC analyst roles
+Role path: Governance, Risk and Compliance
+Method: hands-on practice from Beginner to Advanced
 Cost: free tools only
 Author: Pradip Pandey
-Estimated reading time: 70 to 90 minutes
 
-## 1. Day in the life of an entry-level GRC analyst
-An entry-level GRC analyst in Australia or overseas spends the day collecting evidence, updating a risk register, checking whether a control actually operated, answering a vendor questionnaire, and writing a short note a manager can use. The work is careful, documented, and tied to a framework. It is study and lab work on this path, not a claim of employment.
+## Why this matters on the job
+A GRC analyst is paid to turn evidence into a decision a manager can defend. On a real ticket you collect the artefact, score the risk, name the owner, and write the treatment. Practise the worksheet until another person can repeat your work.
 
-A typical day can include:
-- Opening the risk register and checking overdue treatments.
-- Asking IT for a user-access export and checking it against leavers.
-- Mapping a finding to ISO 27001, Essential Eight, or NIST CSF 2.0.
-- Drafting a policy exception with an expiry date.
-- Preparing a one-page status note for a manager.
+## Setup before Tier 1
+1. Create folder `grc-labs` and file `lab-journal.md`.
+2. Open LibreOffice Calc from https://www.libreoffice.org/download/download/ or Google Sheets at https://sheets.google.com.
+3. Create workbook `grc-fundamentals.xlsx` with sheets `Risk`, `Evidence`, and `Findings`.
+4. Confirm you can save a CSV export. Expected output: the CSV opens and shows the header row.
 
-## 2. Core GRC foundations
-### Governance, risk, and compliance
-- Governance is how the organisation decides, assigns ownership, and oversees security.
-- Risk is the chance and impact of an event that could harm objectives.
-- Compliance is meeting laws, contracts, policies, and chosen frameworks.
+## Tier 1: Beginner (Do It First)
+Do these exercises before Lab 1. Stop only when the expected output appears.
 
-### Three Lines Model
-- First line: operational teams that own and run controls.
-- Second line: risk and compliance functions that advise, challenge, and monitor.
-- Third line: internal audit that provides independent assurance.
+### Exercise 1: Policy header a manager can audit
+Why it matters: a policy with no owner or review date cannot be audited.
+Do this: create `policy-header.md` with Document ID `POL-IS-001`, Owner, Version `0.1`, Review date, and Classification.
+Expected output: all five fields are filled. The owner is a role, not a blank.
 
-### Policy hierarchy
-- Policy: the mandatory intent, approved by leadership.
-- Standard: the required configuration or rule that supports a policy.
-- Procedure: the step-by-step method.
-- Guideline: recommended practice that is not mandatory.
+### Exercise 2: Score inherent risk
+Why it matters: inherent risk is the score before controls. Residual risk comes later.
+Do this: on sheet `Risk`, enter Likelihood `4`, Impact `3`, formula `=B2*C2`.
+Expected output: the score cell shows `12`.
 
-### Risk equations
-- Inherent risk: risk before controls.
-- Residual risk: risk remaining after controls.
-- Risk score: Likelihood x Impact.
-- Risk appetite: the amount of risk leadership is willing to accept.
-- Risk tolerance: the acceptable variation around appetite.
-- Four treatments: mitigate, transfer, avoid, accept.
+### Exercise 3: Label one control two ways
+Why it matters: auditors ask both purpose and nature.
+Do this: label MFA as preventive and technical. Label a quarterly access review as detective and administrative.
+Expected output: each control has both labels.
 
-### Control taxonomy
-- By purpose: preventive, detective, corrective.
-- By nature: administrative, technical, physical.
-- Design effectiveness: is the control designed well enough to meet the objective?
-- Operating effectiveness: did the control actually operate as designed during the period?
+### Exercise 4: Separate the three lines
+Why it matters: the person who runs a control should not be the only person who assures it.
+Do this: write three rows: IT operations owns MFA, GRC monitors MFA evidence, internal audit samples MFA logs.
+Expected output: each row names a different line.
 
-### SOC 2 and continuity basics
-- SOC 2 Type I: design of controls at a point in time.
-- SOC 2 Type II: operating effectiveness over a period.
-- CUECs: complementary user entity controls the customer must operate.
-- BIA: business impact analysis.
-- RTO: recovery time objective.
-- RPO: recovery point objective.
-- MTPD: maximum tolerable period of disruption.
-- BCP/DR: business continuity and disaster recovery plans.
+## Tier 2: Intermediate (Job-Ready Workflows)
+These drills look like real tickets. Record the worksheet, the evidence, and the decision.
 
-## 3. Australian and global frameworks
-### ASD Essentials (October 2026)
-ASD Essentials evolves from the Essential Eight. It uses principles, actions, and domains, three priority phases, and effectiveness ratings: not assessed, not effective, partially effective, fully effective. Deployment is not effectiveness.
+### Exercise 1: Mini risk register
+Why it matters: a risk with no owner or review date is not managed.
+Do this: add five fictional Harbour Lane risks. Columns: ID, Asset, Threat, Vulnerability, Likelihood, Impact, Inherent score, Existing controls, Residual likelihood, Residual impact, Residual score, Treatment, Owner, Review date.
+Expected output: no blank owner. Residual score is less than or equal to inherent score only when a control is named.
 
-### ACSC Essential Eight
-Eight strategies: application control, patch applications, Office macro settings, user application hardening, restrict administrative privileges, patch operating systems, multi-factor authentication, regular backups. Maturity levels ML0 to ML3. PSPF Policy 10 still names Essential Eight Maturity Level Two for non-corporate Commonwealth entities.
+### Exercise 2: Map one finding to two frameworks
+Why it matters: Australian employers still ask for Essential Eight and also for ASD Essentials and ISO 27001.
+Do this: take finding `F-01 MFA missing for remote admin`. Map it to Essential Eight MFA, ASD Essentials effectiveness, and ISO 27001 Annex A access control.
+Expected output: the mapping note names all three sources and does not treat a tool install as proof.
 
-### ASD ISM
-The Information Security Manual is the Australian government control catalogue. Essential Eight and ASD Essentials draw from it.
+### Exercise 3: Write an audit finding
+Why it matters: a finding without criteria is only an opinion.
+Do this: write Criteria, Condition, Cause, Effect, Recommendation for missing leaver disablement.
+Expected output: all five fields are present. The recommendation names an owner and a due date.
 
-### ISO/IEC 27001:2022
-Clauses 4 to 10 cover context, leadership, planning, support, operation, performance evaluation, and improvement. Annex A has 93 controls in four themes: organisational, people, physical, and technological. The Statement of Applicability records which controls apply and why.
+### Exercise 4: Vendor red-flag pass
+Why it matters: a SOC 2 Type I report does not prove the control operated all year.
+Do this: review a fictional SaaS pack. Record report type, period, CUECs, MFA, Australian data location, and breach notice SLA.
+Expected output: the memo says conditional approval or reject, with reasons.
 
-### NIST CSF 2.0
-Functions: Govern, Identify, Protect, Detect, Respond, Recover.
+## Tier 3: Advanced (Senior and Production-Grade Skills)
+These drills add evidence, clocks, and a board-ready artefact.
 
-### NIST RMF and SP 800-53
-The Risk Management Framework selects, implements, assesses, authorises, and monitors controls from SP 800-53.
+### Exercise 1: ASD Essentials effectiveness rating
+Why it matters: deployment is not effectiveness. ASD Essentials uses not assessed, not effective, partially effective, and fully effective.
+Do this: rate one action using a fictional evidence pack. Cite the artefact, not the product name.
+Expected output: the rating uses one of the four allowed values and quotes the evidence.
 
-### CIS Controls v8.1
-A prioritised set of safeguards. Useful as a practical control checklist.
+### Exercise 2: NDB 30-day clock
+Why it matters: a suspected eligible breach starts an assessment clock. Serious harm is the test.
+Do this: assess a fictional lost unencrypted laptop with payroll data. Record awareness date, data types, harm factors, and eligible or not eligible.
+Expected output: the assessment states eligible or not eligible with reasons and a notification decision.
 
-### SOC 2 Trust Services Criteria
-Security is required. Availability, processing integrity, confidentiality, and privacy are optional criteria.
+### Exercise 3: SOCI and CPS 234 clocks
+Why it matters: some entities have 12-hour and 72-hour cyber incident duties, and APRA-regulated entities have CPS 234 notice duties.
+Do this: write a notification matrix with columns Trigger, Clock, Recipient, Owner, Evidence.
+Expected output: OAIC, ASD/SOCI, and APRA rows exist. Non-applicable rows say why.
 
-### APRA CPS 234
-Information security standard for APRA-regulated entities. Covers capability, controls, testing, audit, and notification.
+### Exercise 4: Board note
+Why it matters: a board pack that needs a specialist to decode it will be ignored.
+Do this: write five bullets: top risk, control gap, evidence, decision needed, owner.
+Expected output: a non-specialist can read it in 30 seconds.
 
-### Privacy Act 1988, APPs, and NDB
-The Australian Privacy Principles govern personal information. The Notifiable Data Breaches scheme requires assessment of eligible breaches and notification to the OAIC and affected individuals. Organisations generally have 30 days to complete the assessment after becoming aware of a suspected eligible breach.
+### Exercise 5: Compliance-as-code evidence
+Why it matters: a screenshot of an installed tool is not operating effectiveness.
+Do this: on Ubuntu run `sudo apt install -y lynis` then `sudo lynis audit system --quick`. Export the warning lines into sheet `Evidence`.
+Expected output: each warning has a framework mapping and an owner. If Lynis is unavailable, record the exact install error and use a manual CIS-style checklist instead.
 
-### SOCI Act
-Security of Critical Infrastructure obligations can include 12-hour and 72-hour cyber incident reporting for relevant entities.
+## Job tables you use while doing the work
 
-## 4. GRC tooling cheat sheet
-These tools appear in job ads. This path uses free substitutes: spreadsheets, documents, and open-source checks.
-- ServiceNow GRC, Archer, Vanta, Drata, OneTrust: commercial GRC platforms.
-- Jira and Confluence: tickets and policy pages.
-- Excel or Google Sheets: registers, SoA, and heatmaps.
-- Power BI: risk and audit dashboards.
-- Microsoft Purview and Azure Policy: cloud governance.
-- AWS Audit Manager: AWS evidence collection.
+### Risk and control
+| Term | Do this with it |
+|---|---|
+| Inherent risk | Score before controls |
+| Residual risk | Score after named, evidenced controls |
+| Appetite | Compare residual score with the leadership threshold |
+| Treatments | Mitigate, transfer, avoid, accept |
+| Design effectiveness | Ask whether the control should work |
+| Operating effectiveness | Sample whether it did work in the period |
 
-Free lab tools:
-- LibreOffice Calc or Google Sheets
-- A text editor
-- Ubuntu with Lynis or OpenSCAP if available
-- GitHub for portfolio artefacts
+### Frameworks to open while you work
+| Framework | Hands-on use |
+|---|---|
+| ASD Essentials (Oct 2026) | Rate actions with the four effectiveness values |
+| ACSC Essential Eight | Score ML0 to ML3 with evidence. PSPF Policy 10 still names ML2 for many Commonwealth entities |
+| ISO/IEC 27001:2022 | Build an SoA across Annex A themes and record inclusion reasons |
+| NIST CSF 2.0 | Tag work as Govern, Identify, Protect, Detect, Respond, or Recover |
+| Privacy Act / APPs / NDB | Map personal information flows and run the eligibility test |
+| SOCI Act | Record 12-hour and 72-hour clocks where the entity is in scope |
+| APRA CPS 234 | Record capability, testing, and notification duties |
+| SOC 2 | Separate Type I design from Type II operating effectiveness and list CUECs |
 
-## 5. Twelve-week study and portfolio roadmap
-1. Week 1: Read this playbook and finish Lab 1 policy suite.
-2. Week 2: Build the ISO 27001 SoA in Lab 2.
-3. Week 3: Build the risk register and heatmap in Lab 3.
-4. Week 4: Complete the Essential Eight and ASD Essentials assessment in Lab 4.
-5. Week 5: Review a fictional SaaS vendor in Lab 5.
-6. Week 6: Practise audit evidence and findings in Lab 6.
-7. Week 7: Complete the privacy and NDB playbook in Lab 7.
-8. Week 8: Run the capstone GRC pack in Lab 8.
-9. Week 9: Rewrite every artefact in plain executive language.
-10. Week 10: Practise the interview questions in this playbook.
-11. Week 11: Map each artefact to a job-ad requirement.
-12. Week 12: Publish sanitised artefacts and rehearse a 10-minute walkthrough.
+## Best Free Hands-On Learning Resources (Beginner -> Advanced)
+- [ASD / ACSC Essential Eight and ASD Essentials](https://www.cyber.gov.au/): official Australian source material. Open the Essential Eight and ASD Essentials pages and copy the control names into your worksheet.
+- [NIST CSF 2.0 Reference Tool](https://www.nist.gov/cyberframework): map one finding to Govern through Recover.
+- [CIS Controls and Benchmarks](https://www.cisecurity.org/): use as a practical safeguard checklist.
+- [Cloud Security Alliance CAIQ](https://cloudsecurityalliance.org/): vendor questionnaire context for Lab 5.
+- [OAIC Privacy and NDB guides](https://www.oaic.gov.au/): Privacy Act, APPs, and NDB assessment language.
+- [freeCodeCamp cybersecurity](https://www.freecodecamp.org/news/tag/cybersecurity/): free security reading and labs.
+- [freeCodeCamp Learn](https://www.freecodecamp.org/learn): free structured practice.
+- [roadmap.sh](https://roadmap.sh/): role roadmaps.
 
-Certification pathway to study, not claimed as held: ISC2 CC, Security+, SC-900, ISO 27001 Foundation.
+## Lab ramp
+Complete Labs 1-8 in order. Labs 1-2 Beginner, Labs 3-4 Intermediate, Labs 5-8 Advanced.
 
-## 6. Glossary
-- Asset: something of value, such as data, a system, or a service.
-- Control: a measure that reduces risk.
-- Evidence: proof that a control is designed or operating.
-- Finding: a gap between required and actual practice.
-- Gap assessment: comparison of current state to a framework.
-- Heatmap: a visual of likelihood versus impact.
-- ISMS: information security management system.
-- Likelihood: chance of occurrence.
-- Impact: consequence if the event occurs.
-- Owner: the person accountable for a risk or control.
-- Residual risk: risk left after treatment.
-- SoA: Statement of Applicability.
-- Treatment: the chosen response to a risk.
-- Vendor risk: risk introduced by a supplier or SaaS provider.
-
-## 7. Cheat sheet
-- Write the requirement first, then the control, then the evidence.
-- Score inherent risk before residual risk.
-- Never close a risk without an owner and a review date.
-- A policy without a standard or procedure is hard to audit.
-- Record inclusion and exclusion reasons in the SoA.
-- Keep screenshots and exports sanitised.
-
-## 8. Common pitfalls
-- Copying a policy without naming the organisation, owner, and review date.
-- Scoring residual risk lower without evidence that the control works.
-- Treating a tool install as proof of Essential Eight maturity.
-- Ignoring CUECs when reading a SOC 2 report.
-- Missing the NDB assessment clock.
-- Publishing personal data in a portfolio artefact.
-
-## 9. Entry-level GRC interview questions and model answers
-1. What is the difference between governance, risk, and compliance? Governance sets direction and oversight. Risk identifies and treats uncertainty. Compliance checks that obligations are met.
-2. What is inherent versus residual risk? Inherent risk exists before controls. Residual risk remains after controls.
-3. What are the four risk treatments? Mitigate, transfer, avoid, accept.
-4. What is a Statement of Applicability? The ISO 27001 record of which Annex A controls apply, why, and how they are implemented.
-5. What is the difference between design and operating effectiveness? Design asks whether the control should work. Operating effectiveness asks whether it did work during the period.
-6. What is SOC 2 Type I versus Type II? Type I is design at a point in time. Type II is operating effectiveness over a period.
-7. What is a CUEC? A control the customer must operate for the vendor control to be effective.
-8. What are RTO and RPO? RTO is how quickly a service must return. RPO is how much data loss is tolerable.
-9. What is Essential Eight ML2? A maturity level still named in PSPF Policy 10. It is not the same as ASD Essentials effectiveness ratings.
-10. What changed with ASD Essentials? It uses priority phases and effectiveness ratings rather than only E8 maturity levels.
-11. What is an eligible data breach? Unauthorised access or disclosure of personal information that is likely to result in serious harm.
-12. What is the NDB assessment expectation? Assess a suspected eligible breach and notify if required. The assessment is generally completed within 30 days.
-13. What would you put in a risk register? ID, asset, threat, vulnerability, likelihood, impact, inherent score, controls, residual score, owner, treatment, review date.
-14. How do you review a vendor? Check questionnaire answers, assurance reports, CUECs, MFA, data location, and breach notice terms.
-15. How do you write an audit finding? Criteria, condition, cause, effect, recommendation.
-16. What evidence would you collect for access control? User listing, leaver check, MFA status, and privileged account review.
-
-## 10. Job-readiness checklist
-- I can explain governance, risk, and compliance in plain English.
-- I can build a policy hierarchy and a RACI.
-- I can complete an SoA with inclusion reasons.
-- I can score inherent and residual risk.
-- I can assess Essential Eight and ASD Essentials with evidence.
-- I can review a vendor pack and write a conditional approval memo.
-- I can write an audit finding and a CAPA tracker.
-- I can run an NDB eligibility assessment.
-- I can assemble a short board pack.
-
-## 11. First action
-Open Lab 1 and create the policy suite folder before writing any policy text.
+## Portfolio rule
+Publish the worksheet, the evidence export, and one sentence on what the result proves. Do not publish secrets, real personal data, street addresses, or student IDs.

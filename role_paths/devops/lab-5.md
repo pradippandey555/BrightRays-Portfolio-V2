@@ -48,71 +48,71 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Add requirements or keep the standard library app.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Add requirements or keep the standard library app.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The requirements are written with IDs and can be tested as pass or fail.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: Update the workflow to run tests first.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Update the workflow to run tests first.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Add a docker build step.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Add a docker build step.
 
-Expected output: Docker prints the container, image, or hello-world success message.
+Expected output: Docker completes the build or run and prints the container or image result.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: Add a free audit step such as python -m pip install pip-audit && pip-audit || true if dependencies exist.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Add a free audit step such as python -m pip install pip-audit && pip-audit || true if dependencies exist.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Push and watch the Actions run.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Push and watch the Actions run.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: If a step fails, fix it and push again.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: If a step fails, fix it and push again.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 7
 What you are doing: Write devops-lab5-pipeline.md describing each stage and the rollback plan.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Write devops-lab5-pipeline.md describing each stage and the rollback plan.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The note is saved and contains the points named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -159,3 +159,23 @@ Repository link, successful run note, and rollback step. No secrets in the workf
 - What does CI check on every push?
 - How do you keep secrets out of Git?
 - How would you roll back a bad change?
+
+## Practice resource
+Use [OWASP DevSecOps Guideline](https://owasp.org/www-project-devsecops-guideline/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+The pipeline is green but the image scan was skipped, and a high finding is ignored. Add the scan step, fail on the lab finding or record a waiver with owner, and keep the rollback tag.
+
+Hint: A green build without the scan step is not a DevSecOps pipeline.
+
+Verification check: The scan output is saved, the finding has an owner, and the previous image tag is recorded.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `pipeline.yml`
+- `scan-output.txt`
+- `rollback-note.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

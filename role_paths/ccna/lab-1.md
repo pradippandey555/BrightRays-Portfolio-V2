@@ -46,77 +46,77 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: From the device panel, drag two PCs and one 2960 switch onto the workspace.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: From the device panel, drag two PCs and one 2960 switch onto the workspace.
 
-Expected output: The requested window, device, or page is visible on screen.
+Expected output: The two PCs and the switch appear on the Packet Tracer workspace.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: Choose Connections, then Copper Straight-Through. Connect PC0 FastEthernet0 to Switch FastEthernet0/1.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Choose Connections, then Copper Straight-Through. Connect PC0 FastEthernet0 to Switch FastEthernet0/1.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The cable link lights appear between the PC and the switch.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Connect PC1 FastEthernet0 to Switch FastEthernet0/2.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Connect PC1 FastEthernet0 to Switch FastEthernet0/2.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: PC1 is cabled to the switch.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: Click PC0, open Desktop, then IP Configuration. Set IP 192.168.10.10 and mask 255.255.255.0.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Click PC0, open Desktop, then IP Configuration. Set IP 192.168.10.10 and mask 255.255.255.0.
 
-Expected output: The requested window, device, or page is visible on screen.
+Expected output: The requested window, page, or console is visible.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Click PC1 and set IP 192.168.10.11 and mask 255.255.255.0.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Click PC1 and set IP 192.168.10.11 and mask 255.255.255.0.
 
-Expected output: The requested window, device, or page is visible on screen.
+Expected output: The requested window, page, or console is visible.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: On PC0 Desktop, open Command Prompt and run: ping 192.168.10.11
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: On PC0 Desktop, open Command Prompt and run: ping 192.168.10.11
 
-Expected output: The ping output shows replies and 0 percent packet loss, or a clear failure if the lab expects isolation.
+Expected output: Ping replies appear with 0 percent loss, unless this step expects isolation.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 7
 What you are doing: On the switch CLI run: enable
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: On the switch CLI run: enable
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The prompt changes to privileged EXEC mode, ending with #.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 8
 What you are doing: Then run: show mac address-table
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Then run: show mac address-table
 
@@ -126,7 +126,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 9
 What you are doing: Then run: show interfaces status
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Then run: show interfaces status
 
@@ -136,7 +136,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 10
 What you are doing: Save the file.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Save the file.
 
@@ -189,3 +189,23 @@ Practise reading output, not only typing commands. CCNA v2.0 adds more troublesh
 - How do you verify this VLAN or route?
 - What would `show ip interface brief` show if the interface were down?
 - Where would you place the ACL and why?
+
+## Practice resource
+Use [Cisco Packet Tracer](https://www.netacad.com/cisco-packet-tracer) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+PC1 can ping the switch SVI but not PC2. One host has the wrong mask. Diagnose with `ipconfig` or the PC IP settings and ping only. Fix the mask, then prove both local ping and gateway ping.
+
+Hint: If the mask is /25 on one host and /24 on the other, they may not share a subnet.
+
+Verification check: Both PCs ping each other and the gateway with 0 percent loss.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `ccna-lab1.pkt`
+- `address-table.csv`
+- `ping-success.png`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

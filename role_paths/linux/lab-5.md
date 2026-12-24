@@ -50,7 +50,7 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Run: sudo apt update && sudo apt upgrade -y
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo apt update && sudo apt upgrade -y
 
@@ -60,7 +60,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 2
 What you are doing: Run: sudo apt install -y unattended-upgrades ufw
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo apt install -y unattended-upgrades ufw
 
@@ -70,121 +70,121 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 3
 What you are doing: Confirm key login works: ssh -o PasswordAuthentication=no student@127.0.0.1
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Confirm key login works: ssh -o PasswordAuthentication=no student@127.0.0.1
 
-Expected output: The SSH client connects, or the lab records the expected failed login.
+Expected output: The SSH client connects, or the lab records the exact error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: Edit SSH config: sudo nano /etc/ssh/sshd_config
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Edit SSH config: sudo nano /etc/ssh/sshd_config
 
-Expected output: The SSH client connects, or the lab records the expected failed login.
+Expected output: The SSH config file opens in the editor.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Set: PasswordAuthentication no
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Set: PasswordAuthentication no
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The SSH setting is saved in the config file.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Set: PermitRootLogin no
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Set: PermitRootLogin no
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The SSH setting is saved in the config file.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 7
 What you are doing: Run: sudo sshd -t
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo sshd -t
 
-Expected output: The SSH client connects, or the lab records the expected failed login.
+Expected output: sshd -t returns no output, which means the config syntax is valid.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 8
 What you are doing: Run: sudo systemctl reload ssh
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo systemctl reload ssh
 
-Expected output: The SSH client connects, or the lab records the expected failed login.
+Expected output: The service command completes with no error, and a later status check shows the new state.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 9
 What you are doing: Run: sudo ufw default deny incoming
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo ufw default deny incoming
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The firewall status shows the intended rules.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 10
 What you are doing: Run: sudo ufw default allow outgoing
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo ufw default allow outgoing
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The firewall status shows the intended rules.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 11
 What you are doing: Run: sudo ufw allow OpenSSH
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo ufw allow OpenSSH
 
-Expected output: The SSH client connects, or the lab records the expected failed login.
+Expected output: UFW reports that the OpenSSH or named rule was added.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 12
 What you are doing: Run: sudo ufw enable
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo ufw enable
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The firewall status shows the intended rules.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 13
 What you are doing: Run: sudo ss -tulpn
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo ss -tulpn
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The listening sockets include the expected port.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 14
 What you are doing: Write a one-page hardening note listing each control and the verification command.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Write a one-page hardening note listing each control and the verification command.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The note is saved and contains the points named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -233,3 +233,23 @@ Commands, expected output, verification, and cleanup note.
 - How do you investigate a service that will not start?
 - Why is `chmod -R 777` a red flag?
 - How do you confirm SSH hardening did not lock you out?
+
+## Practice resource
+Use [freeCodeCamp Linux](https://www.freecodecamp.org/news/tag/linux/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+Password authentication was disabled before key login was proven, and UFW was enabled before OpenSSH was allowed. Recover access from the console, restore a safe order, and prove key login plus UFW status.
+
+Hint: Use the VM console if SSH is locked out. Allow OpenSSH before enabling UFW.
+
+Verification check: Key login works, password login fails, and `ufw status` shows OpenSSH allowed.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `sshd-config-snippet.txt`
+- `ufw-status.txt`
+- `key-login-proof.txt`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

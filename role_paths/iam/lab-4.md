@@ -44,27 +44,27 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Create client soc-portal with OpenID Connect.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Create client soc-portal with OpenID Connect.
 
-Expected output: The requested window, device, or page is visible on screen.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: Set valid redirect URI to http://localhost:8000/*
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Set valid redirect URI to http://localhost:8000/*
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The client shows the exact redirect URI from this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Save the client.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Save the client.
 
@@ -74,51 +74,51 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 4
 What you are doing: Copy the realm issuer URL: http://localhost:8080/realms/adelaide-lab
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Copy the realm issuer URL: http://localhost:8080/realms/adelaide-lab
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Open the OpenID configuration: http://localhost:8080/realms/adelaide-lab/.well-known/openid-configuration
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Open the OpenID configuration: http://localhost:8080/realms/adelaide-lab/.well-known/openid-configuration
 
-Expected output: The requested window, device, or page is visible on screen.
+Expected output: The requested window, page, or console is visible.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Record authorization_endpoint and token_endpoint.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Record authorization_endpoint and token_endpoint.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The note is saved and contains the points named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 7
 What you are doing: Build the authorization URL with client_id=soc-portal and redirect_uri=http://localhost:8000/callback
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Build the authorization URL with client_id=soc-portal and redirect_uri=http://localhost:8000/callback
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 8
 What you are doing: Open the URL, log in as pradip.analyst, and observe the redirect.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Open the URL, log in as pradip.analyst, and observe the redirect.
 
-Expected output: The requested window, device, or page is visible on screen.
+Expected output: The requested window, page, or console is visible.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -164,3 +164,23 @@ Access matrix, review note, and disabled unused account evidence.
 - What is the difference between authentication and authorisation?
 - How do you handle a leaver account?
 - Why is least privilege reviewed after a mover change?
+
+## Practice resource
+Use [OAuth 2.0](https://oauth.net/2/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+OIDC login fails because the redirect URI does not match exactly. Fix the client redirect URI, complete one login, and save the discovery document fields.
+
+Hint: Compare the app redirect URI with the client setting character by character.
+
+Verification check: Login succeeds, and the discovery document lists authorization and token endpoints.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `oidc-discovery.json`
+- `login-success.png`
+- `redirect-uri.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

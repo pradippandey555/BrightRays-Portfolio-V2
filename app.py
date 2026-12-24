@@ -608,15 +608,15 @@ def load_role_doc(slug, doc_id):
 
 def path_documents(slug):
     fundamentals_title = (
-        "GRC Fundamentals and Career Playbook"
+        "GRC Fundamentals: Learning by Doing"
         if slug == "grc"
-        else "Learning Fundamentals for Beginners"
+        else "Learning by Doing: Beginner to Advanced"
     )
     docs = [{
         "id": "fundamentals",
         "title": fundamentals_title,
         "kind": "Fundamentals",
-        "level": "Beginner",
+        "level": "Beginner to Advanced",
     }]
     lab_dir = os.path.join(app.root_path, "role_paths", slug)
     lab_files = []

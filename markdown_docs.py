@@ -60,6 +60,11 @@ def render_markdown(markdown_text):
         escaped = html.escape(text)
         escaped = re.sub(r"`([^`]+)`", r"<code>\1</code>", escaped)
         escaped = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", escaped)
+        escaped = re.sub(
+            r"\[([^\]]+)\]\((https?://[^)]+)\)",
+            r'<a href="\2" target="_blank" rel="noopener noreferrer">\1</a>',
+            escaped,
+        )
         return escaped
 
     for raw in lines:
@@ -165,6 +170,7 @@ def markdown_to_pdf(title, markdown_text):
             in_code = not in_code
             continue
         safe = pdf_safe(line)
+        safe = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r"\1 (\2)", safe)
         if in_code:
             pdf.set_font("Courier", size=9)
             pdf.set_fill_color(240, 240, 240)

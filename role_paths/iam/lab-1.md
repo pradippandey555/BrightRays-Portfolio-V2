@@ -48,7 +48,7 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Run: sudo apt install -y docker.io
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo apt install -y docker.io
 
@@ -58,61 +58,61 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 2
 What you are doing: Run: sudo systemctl enable --now docker
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo systemctl enable --now docker
 
-Expected output: Docker prints the container, image, or hello-world success message.
+Expected output: The service command completes with no error, and a later status check shows the new state.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Run: sudo usermod -aG docker $USER
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo usermod -aG docker $USER
 
-Expected output: Docker prints the container, image, or hello-world success message.
+Expected output: Docker completes the command and prints the container or image result.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: Log out and back in.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Log out and back in.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The login or logout completes and the expected page appears.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Run: docker run -d --name keycloak -p 8080:8080 -e KEYCLOAK_ADMIN=admin -e KEYCLOAK_ADMIN_PASSWORD=LabAdmin123! quay.io/keycloak/keycloak:24.0 start-dev
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: docker run -d --name keycloak -p 8080:8080 -e KEYCLOAK_ADMIN=admin -e KEYCLOAK_ADMIN_PASSWORD=LabAdmin123! quay.io/keycloak/keycloak:24.0 start-dev
 
-Expected output: Docker prints the container, image, or hello-world success message.
+Expected output: Docker completes the build or run and prints the container or image result.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Run: docker ps
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: docker ps
 
-Expected output: Docker prints the container, image, or hello-world success message.
+Expected output: docker ps lists the expected container.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 7
 What you are doing: Open http://localhost:8080 and sign in as admin.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Open http://localhost:8080 and sign in as admin.
 
-Expected output: The requested window, device, or page is visible on screen.
+Expected output: The requested window, page, or console is visible.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -159,3 +159,23 @@ Access matrix, review note, and disabled unused account evidence.
 - What is the difference between authentication and authorisation?
 - How do you handle a leaver account?
 - Why is least privilege reviewed after a mover change?
+
+## Practice resource
+Use [Keycloak guides](https://www.keycloak.org/guides) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+Keycloak is published on all interfaces. Bind it to localhost, prove the console still opens locally, and prove the container logs show a clean start.
+
+Hint: Read `docker ps` port mapping. `0.0.0.0:8080` is the fault.
+
+Verification check: The console opens on localhost, and the port is not published to the LAN.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `docker-ps.txt`
+- `keycloak-login.png`
+- `localhost-only.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

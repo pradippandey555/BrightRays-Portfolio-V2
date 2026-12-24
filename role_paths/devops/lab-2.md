@@ -47,61 +47,61 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Create app.py that prints hello from devops lab 2 using http.server or Flask if already installed.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Create app.py that prints hello from devops lab 2 using http.server or Flask if already installed.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: Create Dockerfile with FROM python:3.11-slim, COPY, and CMD.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Create Dockerfile with FROM python:3.11-slim, COPY, and CMD.
 
-Expected output: Docker prints the container, image, or hello-world success message.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Run: docker build -t devops-lab2 .
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: docker build -t devops-lab2 .
 
-Expected output: Docker prints the container, image, or hello-world success message.
+Expected output: Docker completes the build or run and prints the container or image result.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: Run: docker run --rm -p 8000:8000 devops-lab2
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: docker run --rm -p 8000:8000 devops-lab2
 
-Expected output: Docker prints the container, image, or hello-world success message.
+Expected output: Docker completes the build or run and prints the container or image result.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Open http://localhost:8000 or curl it.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Open http://localhost:8000 or curl it.
 
-Expected output: The requested window, device, or page is visible on screen.
+Expected output: The requested window, page, or console is visible.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Run: docker images
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: docker images
 
-Expected output: Docker prints the container, image, or hello-world success message.
+Expected output: Docker completes the command and prints the container or image result.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -148,3 +148,23 @@ Repository link, successful run note, and rollback step. No secrets in the workf
 - What does CI check on every push?
 - How do you keep secrets out of Git?
 - How would you roll back a bad change?
+
+## Practice resource
+Use [Play with Docker](https://labs.play-with-docker.com/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+The container exits immediately. `docker logs` shows the app bound to localhost inside the container. Fix the bind address or port publish, rebuild, and prove the page loads.
+
+Hint: Read `docker logs` and `docker ps -a` before rewriting the app.
+
+Verification check: The container stays up and the published port returns the app text.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `Dockerfile`
+- `docker-logs.txt`
+- `curl-success.txt`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

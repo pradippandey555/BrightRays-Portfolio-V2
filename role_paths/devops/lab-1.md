@@ -46,71 +46,71 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Run: mkdir devops-lab1 && cd devops-lab1
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: mkdir devops-lab1 && cd devops-lab1
 
-Expected output: The new folder exists. A later ls or file explorer view shows it.
+Expected output: The new folder exists.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: Run: git init
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: git init
 
-Expected output: Git prints the status, commit, or push result with no error.
+Expected output: Git reports the status, commit, or push result with no error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Create README.md with a project title.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Create README.md with a project title.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: Run: git add README.md
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: git add README.md
 
-Expected output: Git prints the status, commit, or push result with no error.
+Expected output: Git reports the status, commit, or push result with no error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Run: git commit -m "Initial lab commit"
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: git commit -m "Initial lab commit"
 
-Expected output: Git prints the status, commit, or push result with no error.
+Expected output: Git reports the status, commit, or push result with no error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Create an empty GitHub repository named devops-lab1.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Create an empty GitHub repository named devops-lab1.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 7
 What you are doing: Add the remote and run: git push -u origin main
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Add the remote and run: git push -u origin main
 
-Expected output: Git prints the status, commit, or push result with no error.
+Expected output: Git reports the status, commit, or push result with no error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -156,3 +156,23 @@ Repository link, successful run note, and rollback step. No secrets in the workf
 - What does CI check on every push?
 - How do you keep secrets out of Git?
 - How would you roll back a bad change?
+
+## Practice resource
+Use [GitHub Skills](https://skills.github.com/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+A `.env` file with a fake token was committed. Remove it from the latest tree, add `.gitignore`, rotate the fake token, and prove `git log` no longer needs the secret to build.
+
+Hint: Deleting the file now does not remove it from history. For this lab, remove it from the tree and document that a real incident would need history rewrite and rotation.
+
+Verification check: `.env` is ignored, the fake token is rotated in the note, and the repo builds.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `gitignore.png`
+- `git-log.txt`
+- `secret-incident-note.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

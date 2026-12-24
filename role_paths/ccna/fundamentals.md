@@ -1,165 +1,122 @@
-# CCNA Networking: Learning Fundamentals for Beginners
+# CCNA Networking: Learning by Doing
 
 Role path: CCNA Networking
-Audience: true beginners and career switchers
+Method: hands-on practice from Beginner to Advanced
 Cost: free tools only
 Author: Pradip Pandey
-Estimated reading time: 35 to 45 minutes
 
-## 1. What is this role and a day in the life
-CCNA Networking work is practical. A junior network engineer checks interface status, confirms VLANs, traces a failed ping, and writes a short change note. A SOC analyst uses the same skills to decide whether traffic belongs on a given VLAN.
+## Why this matters on the job
+A junior network engineer proves connectivity with show commands and fixes the first broken layer. CCNA 200-301 v1.1 remains available until 2 February 2027. v2.0 starts 3 February 2027 and adds a 10 percent AI, Network Operations and Management domain with heavier output reading. This path does not claim a CCNA certificate.
 
-You do not need to know every tool on day one. You do need to follow a procedure, check the result, and write down what happened.
+## Setup before Tier 1
+1. Create a free account and download Packet Tracer from https://www.netacad.com/cisco-packet-tracer or https://skillsforall.com/.
+2. Create folder `ccna-labs`.
+3. Open a switch CLI and run `enable` then `show version`.
+Expected output: the switch prompt shows `#` after enable, and version text appears.
 
-## 2. Plain-English starting point
-Think of a network as a city. IP addresses are street addresses, switches are local intersections, routers are highways between suburbs, and ACLs are locked gates.
+## Tier 1: Beginner (Do It First)
 
-Read this guide once before Lab 1. Then keep it open while you work. If a lab step uses a word you do not know, come back to the glossary.
+### Exercise 1: Address two PCs
+Why it matters: most "network down" tickets are addressing mistakes.
+Do this: set PC0 to `192.168.10.10/24` and PC1 to `192.168.10.11/24`. From PC0 run `ping 192.168.10.11`.
+Expected output: replies with 0 percent loss.
 
-## 3. Learning outcomes
-After this guide you should be able to:
-- Explain the role in two or three plain sentences.
-- Install or open the free tools listed below.
-- Use the starter commands or clicks without guessing.
-- Avoid the common beginner mistakes.
-- Answer the entry-level interview questions.
-- Follow the six-week roadmap and tick the readiness checklist.
+### Exercise 2: Read interfaces
+Why it matters: `show` output is the job.
+Do this: on the switch run `show interfaces status` and `show ip interface brief` if the device has an SVI.
+Expected output: connected ports show connected.
 
-## 4. Core concepts from scratch
-Think of a network as a city. IP addresses are street addresses, switches are local intersections, routers are highways between suburbs, and ACLs are locked gates.
+### Exercise 3: Subnet drill
+Why it matters: ACL and VLAN tickets fail when the mask is wrong.
+Do this: calculate network, broadcast, and usable hosts for `192.168.10.0/26`. Then do five drills at https://subnettingpractice.com/.
+Expected output: network `192.168.10.0`, broadcast `192.168.10.63`, 62 usable hosts.
 
-Work through these ideas slowly:
-- IP address: A numeric label for a host, such as 192.168.10.10.
-- Subnet mask: The value that tells a host which part of the address is the network.
-- Default gateway: The router address a host uses to leave its local network.
-- Switch: A Layer 2 device that forwards frames using MAC addresses.
-- Router: A Layer 3 device that forwards packets between networks.
-- VLAN: A logical separation of switch ports into isolated broadcast domains.
+### Exercise 4: Capture a ping
+Why it matters: Wireshark shows whether the packet left the host.
+Do this: open a sample capture from https://wiki.wireshark.org/SampleCaptures or capture your own ping. Apply `icmp`.
+Expected output: echo request and echo reply are visible.
 
-A useful habit is to say the idea out loud, then prove it with one command or one screenshot.
+## Tier 2: Intermediate (Job-Ready Workflows)
 
-## 5. Glossary
-- **IP address:** A numeric label for a host, such as 192.168.10.10.
-- **Subnet mask:** The value that tells a host which part of the address is the network.
-- **Default gateway:** The router address a host uses to leave its local network.
-- **Switch:** A Layer 2 device that forwards frames using MAC addresses.
-- **Router:** A Layer 3 device that forwards packets between networks.
-- **VLAN:** A logical separation of switch ports into isolated broadcast domains.
-- **Trunk:** A link that carries more than one VLAN, usually with 802.1Q tags.
-- **ACL:** An access control list that permits or denies traffic.
-- **OSPF:** A routing protocol that lets routers learn remote networks.
-- **NAT:** Network Address Translation, often used to share one public address.
-- **DHCP:** A service that automatically assigns IP settings to hosts.
-- **Packet Tracer:** Cisco's free simulator used in every lab on this path.
+### Exercise 1: Two VLANs
+Why it matters: access ports left in VLAN 1 are a common finding.
+Do this: create VLAN 10 and 20, assign access ports, run `show vlan brief`.
+Expected output: ports sit in the intended VLAN.
 
-## 6. Essential tools and free download links
-- **Cisco Packet Tracer:** Free student simulator for Cisco routers and switches. Download or sign up at https://www.netacad.com
-- **Wireshark:** Optional free packet viewer. Download or sign up at https://www.wireshark.org/download.html
+### Exercise 2: Inter-VLAN routing
+Why it matters: hosts in different VLANs need a gateway.
+Do this: configure router-on-a-stick subinterfaces and ping across VLANs.
+Expected output: cross-VLAN ping succeeds.
 
-Create one notes folder before Lab 1. Save screenshots with names such as `ccna-lab1-verify.png`.
+### Exercise 3: Broken gateway ticket
+Why it matters: the method is identify, gather facts, hypothesise, test, fix, verify, document.
+Do this: remove the PC gateway, record the failed ping, restore the gateway.
+Expected output: ping fails, then succeeds after the fix.
 
-## 7. Commands and clicks cheat sheet
-Copy these examples only inside your own lab:
-- `enable` — Enter privileged EXEC mode on a Cisco device.
-- `show ip interface brief` — List interfaces and IP addresses.
-- `show vlan brief` — List VLANs and access ports.
-- `ping 192.168.10.11` — Test reachability to another host.
+### Exercise 4: DHCP failure
+Why it matters: a missing helper address looks like "the PC has no internet".
+Do this: in Packet Tracer, give a PC DHCP, then break the pool or helper and record the APIPA or blank address.
+Expected output: the note names pool, relay, or VLAN as the fault.
 
-If a command fails, read the error, check spelling, and confirm you are in the correct folder or device.
+## Tier 3: Advanced (Senior and Production-Grade Skills)
 
-## 8. Common beginner pitfalls
-- Using the wrong cable type or connecting the wrong interfaces.
-- Giving two PCs addresses from different subnets and expecting a local ping to work.
-- Forgetting the default gateway when traffic must leave the VLAN.
-- Leaving a switch port in VLAN 1 after creating STAFF and GUEST VLANs.
-- Moving to OSPF before VLAN and inter-VLAN labs verify cleanly.
+### Exercise 1: OSPF neighbour
+Why it matters: OSPF stuck in ExStart is often MTU mismatch.
+Do this: bring up two routers in area 0 and run `show ip ospf neighbor`.
+Expected output: state is FULL. If it is not, check area, subnet, hello/dead, auth, and MTU.
 
-## 9. Entry-level interview questions and model answers
-**Q: What is the difference between a switch and a router?**
+### Exercise 2: ACL placement
+Why it matters: standard ACLs go near the destination. Extended ACLs go near the source. Every ACL ends with implicit deny.
+Do this: place an extended ACL near the source. Test allowed and denied traffic. Run `show access-lists`.
+Expected output: denied traffic fails, allowed traffic works, hit counts increase.
 
-A: A switch forwards frames inside a LAN using MAC addresses. A router forwards packets between networks using IP addresses.
+### Exercise 3: Output reading
+Why it matters: v2.0 asks you to read output, not recite definitions.
+Do this: explain every line of `show ip interface brief` and `show ip route` for one router.
+Expected output: each interface state and route source is named correctly.
 
-**Q: What does a /24 mask mean?**
+### Exercise 4: Administrative distance check
+Why it matters: the router prefers the lowest AD when two sources exist.
+Do this: write a table: connected 0, static 1, eBGP 20, EIGRP 90, OSPF 110, RIP 120, iBGP 200. Then add a static route and confirm `show ip route` prefers it over OSPF.
+Expected output: the static route appears with AD 1.
 
-A: 255.255.255.0. The first 24 bits are the network, and the last 8 bits are host addresses.
+### Exercise 5: Campus break-fix
+Why it matters: production faults are stacked: VLAN, trunk, gateway, ACL, NAT.
+Do this: build a three-VLAN lab, then break one item on purpose. Diagnose with show commands only before changing config.
+Expected output: the change note names the broken layer and the verifying command.
 
-**Q: Why use VLANs?**
-
-A: They separate broadcast domains so staff and guest traffic do not share the same Layer 2 network.
-
-**Q: What is a default gateway?**
-
-A: The router interface address a host uses to reach destinations outside its local subnet.
-
-**Q: How do you verify a new VLAN?**
-
-A: Use show vlan brief, confirm access ports, then ping hosts in the same VLAN and a host in another VLAN.
-
-**Q: What does an ACL do?**
-
-A: It matches traffic and then permits or denies it according to the rule order.
-
-## 10. Six-week free-resource study roadmap
-1. Week 1: Install Packet Tracer, learn IPv4 addressing, and finish Lab 1.
-2. Week 2: Build VLANs and prove isolation in Lab 2.
-3. Week 3: Add router-on-a-stick inter-VLAN routing in Lab 3.
-4. Week 4: Configure OSPF and a guest ACL in Lab 4.
-5. Week 5: Complete the campus capstone in Lab 5 and write a one-page design note.
-6. Week 6: Rebuild Lab 5 from memory and explain every show command out loud.
-
-Study in short sessions. Finish one lab completely before starting the next.
-
-## 11. Readiness checklist
-- I can install Packet Tracer and save a .pkt file.
-- I can assign an IP, mask, and gateway without guessing.
-- I can create VLANs and prove isolation.
-- I can read show vlan brief and show ip interface brief.
-- I can explain one ACL rule in plain English.
-
-If any box is still unclear, repeat the matching lab before the capstone.
-
-## 12. Safe lab rules
-- Practise only on systems you own or on isolated lab networks.
-- Never scan, exploit, or sign in to systems you do not have written permission to test.
-- Keep cloud labs on free-tier or student credits and delete resources when finished.
-- Store passwords in a local notes file. Do not commit secrets to GitHub.
-
-## 13. First action
-Complete Step 0 of Lab 1 only after you can open the main tool for this path and save a notes file.
-## Employer knowledge: CCNA 200-301 v1.1 and v2.0
-CCNA 200-301 v1.1 remains available until 2 February 2027. v2.0 starts 3 February 2027. v1.1 domains: Network Fundamentals 20%, Network Access 20%, IP Connectivity 25%, IP Services 10%, Security Fundamentals 15%, Automation and Programmability 10%.
-
-v2.0 regroups into Network Infrastructure and Connectivity, Switching and Network Access, IP Routing, Network Services and Security, and a new AI, Network Operations and Management domain at 10%. Expect more troubleshooting and output-reading questions. This path does not claim a CCNA certificate.
+## Job tables you use while doing the work
 
 ### Command reference
 | Task | Commands |
 |---|---|
-| Health | `show ip interface brief`, `show interfaces status`, `show version`, `show running-config` |
+| Health | `show ip interface brief`, `show interfaces status`, `show running-config` |
 | VLANs | `show vlan brief`, `show interfaces trunk` |
 | Routing | `show ip route`, `show ip route ospf` |
 | OSPF | `show ip ospf neighbor`, `show ip ospf interface brief` |
 | ACLs | `show access-lists` |
 | NAT | `show ip nat translations` |
-| Client | `ipconfig /all`, `ping`, `tracert`, `nslookup` |
-
-### Administrative distances
-Connected 0, static 1, eBGP 20, EIGRP 90, OSPF 110, RIP 120, iBGP 200.
 
 ### OSPF neighbour states
-Down, Init, 2-Way, ExStart, Exchange, Loading, Full. Neighbours must match area, subnet, hello/dead timers, authentication, and MTU. ExStart often means MTU mismatch.
+Down, Init, 2-Way, ExStart, Exchange, Loading, Full.
 
-### ACL placement
-Standard ACLs, numbered 1-99 or 1300-1999, go near the destination. Extended ACLs, numbered 100-199 or 2000-2699, go near the source. Every ACL ends with an implicit deny.
+### Junior troubleshooting order
+1. PC cannot reach another VLAN: IP, mask, gateway, VLAN, trunk, SVI, routing, ACL.
+2. OSPF stuck: timers, area, subnet, auth, passive interface, MTU.
+3. ACL blocks legitimate traffic: order, implicit deny, wrong direction.
+4. NAT not translating: missing inside/outside or ACL mismatch.
 
-### Junior troubleshooting scenarios
-1. PC cannot reach another VLAN: check IP, mask, gateway, VLAN, trunk, SVI, routing, then ACL.
-2. DHCP failure: pool, relay `ip helper-address`, or VLAN.
-3. OSPF stuck: timers, area, subnet, auth, passive interface, MTU.
-4. Err-disabled port: port security or BPDU Guard.
-5. ACL blocks legitimate traffic: order, implicit deny, wrong direction.
-6. NAT not translating: missing inside/outside or ACL mismatch.
+## Best Free Hands-On Learning Resources (Beginner -> Advanced)
+- [Cisco Skills for All / Packet Tracer](https://skillsforall.com/): free Packet Tracer access. Direct download page: https://www.netacad.com/cisco-packet-tracer
+- [Jeremy's IT Lab](https://www.youtube.com/@JeremysITLab): free CCNA course and Packet Tracer labs.
+- [freeCodeCamp networking](https://www.freecodecamp.org/news/tag/networking/): free networking lessons.
+- [Wireshark Sample Captures](https://wiki.wireshark.org/SampleCaptures): practice PCAPs.
+- [SubnettingPractice](https://subnettingpractice.com/): subnetting drills.
+- [freeCodeCamp Learn](https://www.freecodecamp.org/learn): free structured practice.
+- [roadmap.sh](https://roadmap.sh/): role roadmaps.
 
-Use the method: identify, gather facts, hypothesise, test, fix, verify, document.
+## Lab ramp
+Labs 1-2 Beginner, Lab 3 Intermediate, Labs 4-5 Advanced.
 
-### AI and network operations
-v2.0 adds AI and network operations. At entry level, know that telemetry, baselines, and automation can assist troubleshooting, and that an analyst still verifies the device output.
+## Portfolio rule
+Save the `.pkt` file, the show-command screenshots, and one sentence on what the result proves. Do not publish real public IPs or secrets.

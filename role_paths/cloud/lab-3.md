@@ -50,7 +50,7 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Run: az vm create --resource-group rg-cloud-lab1 --name vm-lab3 --image Ubuntu2204 --vnet-name vnet-lab2 --subnet snet-web --admin-username azureuser --generate-ssh-keys --public-ip-sku Standard --size Standard_B1s
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: az vm create --resource-group rg-cloud-lab1 --name vm-lab3 --image Ubuntu2204 --vnet-name vnet-lab2 --subnet snet-web --admin-username azureuser --generate-ssh-keys --public-ip-sku Standard --size Standard_B1s
 
@@ -60,51 +60,51 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 2
 What you are doing: Record the public IP from the command output.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Record the public IP from the command output.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The note is saved and contains the points named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Run: ssh azureuser@PUBLIC_IP
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: ssh azureuser@PUBLIC_IP
 
-Expected output: The SSH client connects, or the lab records the expected failed login.
+Expected output: The SSH client connects, or the lab records the exact error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: On the VM run: hostname && ip addr
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: On the VM run: hostname && ip addr
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The VM hostname and IP addresses print.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Run: exit
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: exit
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: If SSH times out, confirm the NSG source IP still matches your current public IP.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: If SSH times out, confirm the NSG source IP still matches your current public IP.
 
-Expected output: The SSH client connects, or the lab records the expected failed login.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -150,3 +150,23 @@ Before-and-after access, allowed test, denied test, and cleanup confirmation.
 - What is the shared responsibility in this lab?
 - How did you prove least privilege?
 - How did you avoid leftover billable resources?
+
+## Practice resource
+Use [AWS Skill Builder](https://skillbuilder.aws/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+The VM is running but SSH times out. The NSG or public IP association is wrong. Diagnose with Azure CLI or portal, fix one setting, and stop the VM after the test.
+
+Hint: Check public IP, NSG, and `az vm get-instance-view` before rebuilding the VM.
+
+Verification check: SSH works, then the VM is stopped or deleted.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `vm-diagnose.txt`
+- `ssh-session.png`
+- `cleanup.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

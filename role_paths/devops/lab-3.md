@@ -48,61 +48,61 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Create tests/test_sample.py with a simple assertion.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Create tests/test_sample.py with a simple assertion.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: Create the workflow file with on: push and a ubuntu-latest job.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Create the workflow file with on: push and a ubuntu-latest job.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Commit and push.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Commit and push.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: Open the Actions tab.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Open the Actions tab.
 
-Expected output: The requested window, device, or page is visible on screen.
+Expected output: The requested window, page, or console is visible.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Wait for the workflow to finish.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Wait for the workflow to finish.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Open the job log and confirm the test ran.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Open the job log and confirm the test ran.
 
-Expected output: The requested window, device, or page is visible on screen.
+Expected output: The requested window, page, or console is visible.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -148,3 +148,23 @@ Repository link, successful run note, and rollback step. No secrets in the workf
 - What does CI check on every push?
 - How do you keep secrets out of Git?
 - How would you roll back a bad change?
+
+## Practice resource
+Use [GitHub Skills](https://skills.github.com/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+CI is red because the workflow runs from the wrong path and the test command is misspelled. Read the Actions log, fix the workflow, and get a green run.
+
+Hint: Open the failed job log. The first error is usually the path or command.
+
+Verification check: The next Actions run is green.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `ci.yml`
+- `red-run.png`
+- `green-run.png`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

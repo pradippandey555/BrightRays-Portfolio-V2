@@ -42,7 +42,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Add one row for each Essential Eight strategy.
 
-Expected output: Each mapped or scored item has a value and a short reason.
+Expected output: The named object exists and matches this step.
 
 ### Step 3
 What you are doing: Score current maturity ML0 to ML3 using fictional evidence.
@@ -51,7 +51,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Score current maturity ML0 to ML3 using fictional evidence.
 
-Expected output: Each mapped or scored item has a value and a short reason.
+Expected output: The note is saved and contains the points named in this step.
 
 ### Step 4
 What you are doing: Rate ASD Essentials effectiveness as not assessed, not effective, partially effective, or fully effective.
@@ -60,7 +60,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Rate ASD Essentials effectiveness as not assessed, not effective, partially effective, or fully effective.
 
-Expected output: Each mapped or scored item has a value and a short reason.
+Expected output: The listing shows the expected files or mode.
 
 ### Step 5
 What you are doing: Note that PSPF Policy 10 still names Essential Eight ML2 for non-corporate Commonwealth entities.
@@ -69,7 +69,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Note that PSPF Policy 10 still names Essential Eight ML2 for non-corporate Commonwealth entities.
 
-Expected output: Each mapped or scored item has a value and a short reason.
+Expected output: The note is saved and contains the points named in this step.
 
 ### Step 6
 What you are doing: Write a 90-day roadmap with three phases.
@@ -78,7 +78,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Write a 90-day roadmap with three phases.
 
-Expected output: The document is saved and contains the sections named in this step.
+Expected output: The named file, setting, or worksheet row exists and matches this step.
 
 ### Step 7
 What you are doing: Write a short executive note that E8 maturity does not automatically convert to ASD Essentials ratings.
@@ -87,7 +87,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Write a short executive note that E8 maturity does not automatically convert to ASD Essentials ratings.
 
-Expected output: The document is saved and contains the sections named in this step.
+Expected output: The named file, setting, or worksheet row exists and matches this step.
 
 ## Expected results
 - All eight strategies are scored.
@@ -109,3 +109,23 @@ Expected output: The document is saved and contains the sections named in this s
 2. Keep the assessment fictional and sanitised.
 
 Save sanitised copies only. Remove real names, emails, and secrets before publishing.
+
+## Practice resource
+Use [ASD / ACSC](https://www.cyber.gov.au/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+Two Essential Eight strategies are scored ML2 because a tool was installed, and ASD Essentials is marked fully effective with no evidence. Rescore both frameworks from the fictional evidence pack.
+
+Hint: Deployment is not effectiveness. Use the four ASD Essentials ratings only.
+
+Verification check: Every ML2 claim cites evidence, and every ASD Essentials rating uses an allowed value.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `e8-assessment.csv`
+- `asd-essentials-ratings.csv`
+- `90-day-roadmap.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

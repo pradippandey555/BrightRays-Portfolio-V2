@@ -1,139 +1,108 @@
-# ICT Analyst: Learning Fundamentals for Beginners
+# ICT Analyst: Learning by Doing
 
 Role path: ICT Analyst
-Audience: true beginners and career switchers
+Method: hands-on practice from Beginner to Advanced
 Cost: free tools only
 Author: Pradip Pandey
-Estimated reading time: 35 to 45 minutes
 
-## 1. What is this role and a day in the life
-ICT Analyst work is practical. A junior ICT analyst interviews a stakeholder, writes a testable requirement, checks the data, and presents a recommendation with evidence.
+## Why this matters on the job
+An ICT analyst turns a messy request into a testable requirement and a number that can be defended. Write the query, then check the total. Priority is impact times urgency.
 
-You do not need to know every tool on day one. You do need to follow a procedure, check the result, and write down what happened.
+## Setup before Tier 1
+1. Install Python 3 and confirm `python3 --version`.
+2. Confirm SQLite with `python3 -c "import sqlite3; print(sqlite3.sqlite_version)"`.
+3. Create folder `ict-labs`.
+Expected output: Python and SQLite versions print.
 
-## 2. Plain-English starting point
-An analyst is a translator. Stakeholders describe a problem in everyday language. The analyst turns that into requirements, process steps, and numbers a manager can act on.
+## Tier 1: Beginner (Do It First)
 
-Read this guide once before Lab 1. Then keep it open while you work. If a lab step uses a word you do not know, come back to the glossary.
+### Exercise 1: Write a requirement
+Why it matters: "make it faster" cannot be tested.
+Do this: write FR-01 as a pass/fail statement, for example "A ticket export completes in under 10 seconds for 1,000 rows."
+Expected output: a reviewer can test it.
 
-## 3. Learning outcomes
-After this guide you should be able to:
-- Explain the role in two or three plain sentences.
-- Install or open the free tools listed below.
-- Use the starter commands or clicks without guessing.
-- Avoid the common beginner mistakes.
-- Answer the entry-level interview questions.
-- Follow the six-week roadmap and tick the readiness checklist.
+### Exercise 2: Create a table
+Why it matters: analyst work starts with a known row count.
+Do this: create SQLite table `tickets` with columns `id`, `category`, `status`, `opened_at`. Insert three rows.
+Expected output: `SELECT COUNT(*) FROM tickets;` returns `3`.
 
-## 4. Core concepts from scratch
-An analyst is a translator. Stakeholders describe a problem in everyday language. The analyst turns that into requirements, process steps, and numbers a manager can act on.
+### Exercise 3: Group counts
+Why it matters: managers ask "how many of each".
+Do this: `SELECT category, COUNT(*) FROM tickets GROUP BY category;`
+Expected output: each category has a count.
 
-Work through these ideas slowly:
-- Stakeholder: A person who uses, funds, or is affected by a system.
-- Requirement: A testable statement of what the system must do.
-- Acceptance criteria: The checks that prove a requirement is met.
-- Process map: A drawing of how work moves from start to finish.
-- Current state: How the work happens today.
-- Future state: How the work should happen after the change.
+### Exercise 4: SQLBolt warm-up
+Why it matters: joins and filters are interview basics.
+Do this: complete SQLBolt lessons 1 to 6 at https://sqlbolt.com/.
+Expected output: each lesson query returns the expected rows.
 
-A useful habit is to say the idea out loud, then prove it with one command or one screenshot.
+## Tier 2: Intermediate (Job-Ready Workflows)
 
-## 5. Glossary
-- **Stakeholder:** A person who uses, funds, or is affected by a system.
-- **Requirement:** A testable statement of what the system must do.
-- **Acceptance criteria:** The checks that prove a requirement is met.
-- **Process map:** A drawing of how work moves from start to finish.
-- **Current state:** How the work happens today.
-- **Future state:** How the work should happen after the change.
-- **CSV:** A simple table file of comma-separated values.
-- **SQL:** The language used to query a database.
-- **Dashboard:** A visual summary of the numbers.
-- **Recommendation:** A proposed action supported by evidence.
-- **Risk:** Something that could stop the change from succeeding.
-- **Scope:** What is included and excluded from the work.
+### Exercise 1: Filter open tickets
+Why it matters: closed tickets inflate the backlog.
+Do this: `SELECT * FROM tickets WHERE status = 'open';`
+Expected output: closed tickets are excluded.
 
-## 6. Essential tools and free download links
-- **Python 3:** Free language for reports. Download or sign up at https://www.python.org/downloads/
-- **SQLite:** Free local database. Download or sign up at https://www.sqlite.org/download.html
-- **Power BI Desktop:** Free Windows dashboard tool. Download or sign up at https://www.microsoft.com/download/details.aspx?id=58494
-- **LibreOffice:** Free spreadsheet alternative. Download or sign up at https://www.libreoffice.org/download/download/
+### Exercise 2: Python report
+Why it matters: the script total must match SQL.
+Do this: write `report.py` that prints total and open counts.
+Expected output: the numbers match SQL.
 
-Create one notes folder before Lab 1. Save screenshots with names such as `ict-analyst-lab1-verify.png`.
+### Exercise 3: Process map
+Why it matters: a step with no owner will stall.
+Do this: list each step of ticket intake and one owner.
+Expected output: no step has a blank owner.
 
-## 7. Commands and clicks cheat sheet
-Copy these examples only inside your own lab:
-- `python3 --version` — Confirm Python is installed.
-- `sqlite3 tickets.db` — Open the lab database.
-- `python3 report.py` — Run the reporting script.
+### Exercise 4: Incident versus request
+Why it matters: ITIL language appears in analyst ads.
+Do this: classify four fictional items as incident, problem, change, or request, with impact and urgency.
+Expected output: each item has a type and a priority.
 
-If a command fails, read the error, check spelling, and confirm you are in the correct folder or device.
+## Tier 3: Advanced (Senior and Production-Grade Skills)
 
-## 8. Common beginner pitfalls
-- Writing vague requirements such as make it faster.
-- Drawing a process map with no named owner for each step.
-- Charting data before checking the row counts.
-- Presenting a chart with no recommendation.
-- Using a paid BI tool when a free option is required.
+### Exercise 1: Dashboard check
+Why it matters: a chart that does not match SQL is a false report.
+Do this: build a Power BI or spreadsheet chart of ticket counts. Compare chart totals with the SQL count.
+Expected output: the totals match.
 
-## 9. Entry-level interview questions and model answers
-**Q: What makes a requirement testable?**
+### Exercise 2: Recommendation memo
+Why it matters: a chart without a decision is unfinished.
+Do this: write problem, evidence, option, risk, next step.
+Expected output: the memo cites the query result.
 
-A: A reviewer can observe a pass or fail result.
+### Exercise 3: API check
+Why it matters: analysts often verify a service with a request, not a screenshot of a homepage.
+Do this: in Postman or with `curl -i https://httpbin.org/get`, record status code and one JSON field.
+Expected output: status `200` and the field are recorded.
 
-**Q: Why map the current process first?**
+### Exercise 4: Gap note
+Why it matters: security-flavoured analyst work maps evidence to a framework.
+Do this: map one control gap to Essential Eight or ASD Essentials.
+Expected output: the note names the framework and the evidence gap.
 
-A: You cannot improve a flow you have not described accurately.
+### Exercise 5: Broken total break-fix
+Why it matters: duplicate rows and wrong filters are common analyst faults.
+Do this: insert a duplicate ticket, show the inflated count, then fix the query or the data.
+Expected output: the corrected total matches the unique ticket list.
 
-**Q: Why use SQLite in this path?**
+## Job tables you use while doing the work
+| Workflow | Do this |
+|---|---|
+| BA | Elicit, analyse, document, communicate, validate |
+| ITIL | Separate incident, problem, change, request |
+| SQL | Filter, group, join, then check the total |
+| Evidence | Requirement, query, chart, recommendation |
 
-A: It is free, local, and enough for small analysis labs.
+## Best Free Hands-On Learning Resources (Beginner -> Advanced)
+- [freeCodeCamp Learn](https://www.freecodecamp.org/learn): Python, SQL, and data analysis practice.
+- [SQLBolt](https://sqlbolt.com/): interactive SQL lessons.
+- [Microsoft Learn Power BI](https://learn.microsoft.com/en-us/training/powerplatform/power-bi): free Power BI modules.
+- [Postman Learning Center](https://learning.postman.com/): API testing lessons.
+- [roadmap.sh](https://roadmap.sh/): data and business analyst roadmaps.
+- [freeCodeCamp News](https://www.freecodecamp.org/news/): free tutorials.
 
-**Q: What belongs in a recommendation pack?**
+## Lab ramp
+Labs 1-2 Beginner, Labs 3-4 Intermediate, Lab 5 Advanced.
 
-A: Problem, evidence, options, preferred option, risks, and next steps.
-
-**Q: What is a stakeholder?**
-
-A: Anyone who uses, funds, supports, or is affected by the system.
-
-**Q: How do you check a dashboard?**
-
-A: Compare the chart totals with the source query.
-
-## 10. Six-week free-resource study roadmap
-1. Week 1: Write the stakeholder brief and requirements.
-2. Week 2: Map the current and future process.
-3. Week 3: Load ticket data into SQLite and run counts.
-4. Week 4: Build the Python report and findings note.
-5. Week 5: Create the dashboard and recommendation pack.
-6. Week 6: Present the pack in five minutes and answer questions.
-
-Study in short sessions. Finish one lab completely before starting the next.
-
-## 11. Readiness checklist
-- I can write a testable requirement.
-- I can map a simple process with owners.
-- I can query SQLite and explain the counts.
-- I can produce a free chart or dashboard.
-- I can recommend one action and name one risk.
-
-If any box is still unclear, repeat the matching lab before the capstone.
-
-## 12. Safe lab rules
-- Practise only on systems you own or on isolated lab networks.
-- Never scan, exploit, or sign in to systems you do not have written permission to test.
-- Keep cloud labs on free-tier or student credits and delete resources when finished.
-- Store passwords in a local notes file. Do not commit secrets to GitHub.
-
-## 13. First action
-Complete Step 0 of Lab 1 only after you can open the main tool for this path and save a notes file.
-## Employer knowledge: ICT and cybersecurity analyst
-Freshers are often asked for SQL joins and aggregates, spreadsheet analysis, Power BI, requirements, user stories, and process mapping.
-
-BA workflow: Elicit, Analyse, Document, Communicate, Validate.
-
-ITIL 4: incident versus problem versus change versus request. Priority is impact times urgency.
-
-Security-flavoured analyst work: risk register, gap analysis against Essential Eight, ASD Essentials, or ISO 27001 Annex A, and control evidence.
-
-Portfolio evidence: requirements for a fictional SOC ticket improvement, SQL of incident data, dashboard of trends, and an Essential Eight to ASD Essentials gap note.
+## Portfolio rule
+Publish the requirement, the SQL, the matching total, and the recommendation. Use fictional ticket data only.

@@ -51,7 +51,7 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: On Kali run: nmap -sn 192.168.56.0/24
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: On Kali run: nmap -sn 192.168.56.0/24
 
@@ -61,17 +61,17 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 2
 What you are doing: Confirm 192.168.56.20 is up.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Confirm 192.168.56.20 is up.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Run: nmap -sV -p- 192.168.56.20
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: nmap -sV -p- 192.168.56.20
 
@@ -81,7 +81,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 4
 What you are doing: Save output: nmap -sV -p- 192.168.56.20 -oN ~/ubuntu-scan.txt
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Save output: nmap -sV -p- 192.168.56.20 -oN ~/ubuntu-scan.txt
 
@@ -91,17 +91,17 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 5
 What you are doing: On Ubuntu run: sudo ss -tulpn
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: On Ubuntu run: sudo ss -tulpn
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The listening sockets include the expected port.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Compare open ports from ss with the Nmap result.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Compare open ports from ss with the Nmap result.
 
@@ -111,11 +111,11 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 7
 What you are doing: Write three sentences describing the exposed services.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Write three sentences describing the exposed services.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The note is saved and contains the points named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -163,3 +163,23 @@ Write the lab as a ticket: scope, evidence, competing explanations, verdict, and
 - Walk me through a suspicious login.
 - Which Event IDs matter for this case?
 - How did you test that the detection does not fire on benign activity?
+
+## Practice resource
+Use [freeCodeCamp cybersecurity](https://www.freecodecamp.org/news/tag/cybersecurity/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+The scan output lists a host outside LabNet because the range was too wide. Repeat an authorised scan of the lab range only, and write the open ports with service names.
+
+Hint: Confirm the target CIDR before you scan. Never scan public ranges.
+
+Verification check: The report lists only lab hosts and their open ports.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `nmap-lab-scan.txt`
+- `authorised-scope.md`
+- `README.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

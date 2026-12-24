@@ -35,7 +35,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Write pia.md using the PIA fields.
 
-Expected output: The document is saved and contains the sections named in this step.
+Expected output: The named file, setting, or worksheet row exists and matches this step.
 
 ### Step 2
 What you are doing: Draw or list the data flow: collection, storage, use, disclosure, retention.
@@ -80,7 +80,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Write a short customer notice draft with no real personal data.
 
-Expected output: The document is saved and contains the sections named in this step.
+Expected output: The named file, setting, or worksheet row exists and matches this step.
 
 ## Expected results
 - The PIA names the personal information and residual risk.
@@ -102,3 +102,23 @@ Expected output: The document is saved and contains the sections named in this s
 2. Keep all personal information fictional.
 
 Save sanitised copies only. Remove real names, emails, and secrets before publishing.
+
+## Practice resource
+Use [OAIC](https://www.oaic.gov.au/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+A fictional mailbox export of payroll data was sent to the wrong recipient. Run the NDB eligibility test, start the 30-day assessment clock, and complete the notification matrix for OAIC, SOCI, and APRA where in scope.
+
+Hint: Serious harm is the eligibility test. Record awareness date first.
+
+Verification check: The assessment states eligible or not eligible, and the matrix has clocks and owners.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `pia.md`
+- `ndb-assessment.md`
+- `notification-matrix.csv`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

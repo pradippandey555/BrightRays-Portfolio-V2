@@ -45,87 +45,87 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Address R1 G0/0 as 10.0.0.1/30 and R2 G0/0 as 10.0.0.2/30. Bring both interfaces up.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Address R1 G0/0 as 10.0.0.1/30 and R2 G0/0 as 10.0.0.2/30. Bring both interfaces up.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The interface or host shows the address from this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: Address R1 LAN gateway 192.168.10.1 and R2 LAN gateway 192.168.20.1.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Address R1 LAN gateway 192.168.10.1 and R2 LAN gateway 192.168.20.1.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The interface or host shows the address from this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: On R1 run: router ospf 1
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: On R1 run: router ospf 1
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The router accepts the OSPF command and returns to the config prompt.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: Run: network 10.0.0.0 0.0.0.3 area 0
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: network 10.0.0.0 0.0.0.3 area 0
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The router accepts the OSPF command and returns to the config prompt.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Run: network 192.168.10.0 0.0.0.255 area 0
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: network 192.168.10.0 0.0.0.255 area 0
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The router accepts the OSPF command and returns to the config prompt.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: On R2 run: router ospf 1
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: On R2 run: router ospf 1
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The router accepts the OSPF command and returns to the config prompt.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 7
 What you are doing: Run: network 10.0.0.0 0.0.0.3 area 0
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: network 10.0.0.0 0.0.0.3 area 0
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The router accepts the OSPF command and returns to the config prompt.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 8
 What you are doing: Run: network 192.168.20.0 0.0.0.255 area 0
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: network 192.168.20.0 0.0.0.255 area 0
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The router accepts the OSPF command and returns to the config prompt.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 9
 What you are doing: Verify with: show ip ospf neighbor
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Verify with: show ip ospf neighbor
 
@@ -135,27 +135,27 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 10
 What you are doing: Configure the staff server as 192.168.10.20 with HTTP enabled.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Configure the staff server as 192.168.10.20 with HTTP enabled.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object or setting exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 11
 What you are doing: On R2 create ACL: ip access-list extended GUEST-FILTER
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: On R2 create ACL: ip access-list extended GUEST-FILTER
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 12
 What you are doing: Run: deny tcp 192.168.20.0 0.0.0.255 host 192.168.10.20 eq 80
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: deny tcp 192.168.20.0 0.0.0.255 host 192.168.10.20 eq 80
 
@@ -165,41 +165,41 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 13
 What you are doing: Run: permit ip any any
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: permit ip any any
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The ACL command is accepted, and a later show access-lists includes it.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 14
 What you are doing: Apply inbound on the guest LAN interface: ip access-group GUEST-FILTER in
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Apply inbound on the guest LAN interface: ip access-group GUEST-FILTER in
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The ACL command is accepted, and a later show access-lists includes it.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 15
 What you are doing: From the guest PC, open the browser to http://192.168.10.20 and confirm it fails.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: From the guest PC, open the browser to http://192.168.10.20 and confirm it fails.
 
-Expected output: The requested window, device, or page is visible on screen.
+Expected output: The test fails, which is the expected result for this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 16
 What you are doing: From the guest PC ping 192.168.10.20 and confirm it still succeeds.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: From the guest PC ping 192.168.10.20 and confirm it still succeeds.
 
-Expected output: The ping output shows replies and 0 percent packet loss, or a clear failure if the lab expects isolation.
+Expected output: Ping replies appear with 0 percent loss, unless this step expects isolation.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -247,3 +247,23 @@ Practise reading output, not only typing commands. CCNA v2.0 adds more troublesh
 - How do you verify this VLAN or route?
 - What would `show ip interface brief` show if the interface were down?
 - Where would you place the ACL and why?
+
+## Practice resource
+Use [Wireshark Sample Captures](https://wiki.wireshark.org/SampleCaptures) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+OSPF neighbours stay in ExStart, and later an extended ACL blocks legitimate DNS. Fix MTU or hello mismatch first, then repair ACL order so DNS works and the denied test still fails.
+
+Hint: ExStart often means MTU mismatch. An ACL with deny before permit can black-hole allowed traffic.
+
+Verification check: `show ip ospf neighbor` shows FULL, DNS succeeds, and the denied flow still fails.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `ccna-lab4.pkt`
+- `ospf-neighbor.png`
+- `show-access-lists.png`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

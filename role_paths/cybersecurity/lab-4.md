@@ -50,101 +50,101 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Download the installer: curl -sO https://packages.wazuh.com/4.7/wazuh-install.sh
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Download the installer: curl -sO https://packages.wazuh.com/4.7/wazuh-install.sh
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The HTTP response headers or body for this step appear.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: Run: sudo bash wazuh-install.sh -a
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo bash wazuh-install.sh -a
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The installer or container command completes, and the lab journal records the result.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Record the admin password printed at the end.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Record the admin password printed at the end.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The note is saved and contains the points named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: Open https://localhost or the VM IP in a browser and accept the local certificate warning.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Open https://localhost or the VM IP in a browser and accept the local certificate warning.
 
-Expected output: The requested window, device, or page is visible on screen.
+Expected output: The requested window, page, or console is visible.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Log in with the printed admin credentials.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Log in with the printed admin credentials.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The login or logout completes and the expected page appears.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Generate failed logins: ssh baduser@127.0.0.1 and enter a wrong password three times.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Generate failed logins: ssh baduser@127.0.0.1 and enter a wrong password three times.
 
-Expected output: The SSH client connects, or the lab records the expected failed login.
+Expected output: The SSH login fails, and the failure is recorded in the lab notes.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 7
 What you are doing: In Wazuh, open Security events or Threat hunting.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: In Wazuh, open Security events or Threat hunting.
 
-Expected output: The requested window, device, or page is visible on screen.
+Expected output: The search or events view shows the matching lab alerts or an explicit empty result.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 8
 What you are doing: Search for ssh or authentication failed.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Search for ssh or authentication failed.
 
-Expected output: The SSH client connects, or the lab records the expected failed login.
+Expected output: The search or events view shows the matching lab alerts or an explicit empty result.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 9
 What you are doing: Open one alert and record rule id, timestamp, and username.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Open one alert and record rule id, timestamp, and username.
 
-Expected output: The requested window, device, or page is visible on screen.
+Expected output: The requested window, page, or console is visible.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 10
 What you are doing: Export or screenshot the alert.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Export or screenshot the alert.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The file or screenshot is saved in the lab folder.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -192,3 +192,23 @@ Write the lab as a ticket: scope, evidence, competing explanations, verdict, and
 - Walk me through a suspicious login.
 - Which Event IDs matter for this case?
 - How did you test that the detection does not fire on benign activity?
+
+## Practice resource
+Use [LetsDefend](https://letsdefend.io/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+The Wazuh rule fires on a planned admin SSH login as well as the attack burst. Tune the rule or add a documented exception, then retest malicious and benign cases.
+
+Hint: A detection is unfinished until the benign look-alike is tested.
+
+Verification check: The malicious case alerts. The benign admin case does not, or the exception is written down.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `wazuh-rule.xml`
+- `true-positive.png`
+- `benign-test.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

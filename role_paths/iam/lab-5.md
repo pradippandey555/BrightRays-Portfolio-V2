@@ -43,77 +43,77 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: List every user in adelaide-lab.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: List every user in adelaide-lab.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: Every realm user is visible in the list or export.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: List every role mapping.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: List every role mapping.
 
-Expected output: The ping output shows replies and 0 percent packet loss, or a clear failure if the lab expects isolation.
+Expected output: The role mapping list or screenshot shows the assigned roles.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Disable a test unused user if one exists, or create temp.user and then disable it.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Disable a test unused user if one exists, or create temp.user and then disable it.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: Create user breakglass.admin with a long password stored only in your offline notes.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Create user breakglass.admin with a long password stored only in your offline notes.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Confirm day-to-day admin work still uses the named admin account.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Confirm day-to-day admin work still uses the named admin account.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Write findings: who has access, what changed, and residual risk.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Write findings: who has access, what changed, and residual risk.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The note is saved and contains the points named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 7
 What you are doing: Recommend MFA for admin accounts as a next control.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Recommend MFA for admin accounts as a next control.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The note is saved and contains the points named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 8
 What you are doing: Save iam-lab5-review.md
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Save iam-lab5-review.md
 
@@ -165,3 +165,23 @@ Access matrix, review note, and disabled unused account evidence.
 - What is the difference between authentication and authorisation?
 - How do you handle a leaver account?
 - Why is least privilege reviewed after a mover change?
+
+## Practice resource
+Use [freeCodeCamp authentication](https://www.freecodecamp.org/news/tag/authentication/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+The access review missed a break-glass account that was used for daily admin. Remove daily use, document offline storage and review, and re-export the review.
+
+Hint: Search for admin roles first. Break-glass must be unused and reviewed.
+
+Verification check: The second export shows no daily break-glass use, and the emergency note is complete.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `access-review-before.csv`
+- `access-review-after.csv`
+- `break-glass-note.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

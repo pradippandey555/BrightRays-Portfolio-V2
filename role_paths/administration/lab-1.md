@@ -48,71 +48,71 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Run: sudo adduser helpdesk
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo adduser helpdesk
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The new user exists.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: Run: sudo adduser sysadmin
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo adduser sysadmin
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The new user exists.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Run: sudo groupadd itops
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo groupadd itops
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: Run: sudo usermod -aG itops helpdesk sysadmin
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo usermod -aG itops helpdesk sysadmin
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The command completes, and a later id check shows the new group membership.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Run: sudo usermod -aG sudo sysadmin
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo usermod -aG sudo sysadmin
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The command completes, and a later id check shows the new group membership.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Run: id helpdesk && id sysadmin
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: id helpdesk && id sysadmin
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The user and group IDs print for the named account.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 7
 What you are doing: Create checklist.txt with daily checks: disk, users, updates, backups.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Create checklist.txt with daily checks: disk, users, updates, backups.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -159,3 +159,23 @@ Change note: what changed, verification, and backout step.
 - How do you check a failed service?
 - When did you last test a restore?
 - Why read logs before rebooting?
+
+## Practice resource
+Use [Microsoft Learn](https://learn.microsoft.com/en-us/training/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+The helpdesk user can run every sudo command. Remove full sudo, keep only the intended rights, and prove `id` and `sudo -l` match the checklist.
+
+Hint: Read `sudo -l` as the helpdesk user, not as root.
+
+Verification check: The user exists, group membership is correct, and sudo is least privilege.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `id-helpdesk.txt`
+- `sudo-l.txt`
+- `admin-checklist.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

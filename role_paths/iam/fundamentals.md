@@ -1,144 +1,110 @@
-# Identity and Access Management: Learning Fundamentals for Beginners
+# Identity and Access Management: Learning by Doing
 
 Role path: Identity and Access Management
-Audience: true beginners and career switchers
+Method: hands-on practice from Beginner to Advanced
 Cost: free tools only
 Author: Pradip Pandey
-Estimated reading time: 35 to 45 minutes
 
-## 1. What is this role and a day in the life
-Identity and Access Management work is practical. A junior IAM analyst creates accounts, assigns the smallest useful role, reviews who still has access, and records every change.
+## Why this matters on the job
+An IAM analyst proves who signed in and what they can do. Create the user, assign one role, then test the denied action. SC-300 is a common study target. This path does not claim that certification.
 
-You do not need to know every tool on day one. You do need to follow a procedure, check the result, and write down what happened.
+## Setup before Tier 1
+1. Install Docker and run `docker run --rm hello-world`.
+2. Start Keycloak on localhost only. Follow https://www.keycloak.org/guides.
+3. Open the admin console on localhost.
+Expected output: hello-world prints, and the Keycloak login page loads on localhost.
 
-## 2. Plain-English starting point
-Identity is a building pass. Authentication checks the pass is real. Authorisation decides which doors that pass can open.
+## Tier 1: Beginner (Do It First)
 
-Read this guide once before Lab 1. Then keep it open while you work. If a lab step uses a word you do not know, come back to the glossary.
+### Exercise 1: Create a realm
+Why it matters: a realm is the tenant boundary.
+Do this: create realm `adelaide-lab`.
+Expected output: the realm appears in the console.
 
-## 3. Learning outcomes
-After this guide you should be able to:
-- Explain the role in two or three plain sentences.
-- Install or open the free tools listed below.
-- Use the starter commands or clicks without guessing.
-- Avoid the common beginner mistakes.
-- Answer the entry-level interview questions.
-- Follow the six-week roadmap and tick the readiness checklist.
+### Exercise 2: Create a user
+Why it matters: a user with no password test is unfinished.
+Do this: create user `analyst1`, set a password, sign in.
+Expected output: the user can sign in.
 
-## 4. Core concepts from scratch
-Identity is a building pass. Authentication checks the pass is real. Authorisation decides which doors that pass can open.
+### Exercise 3: Create a group
+Why it matters: access is usually granted to groups, not one-off users.
+Do this: create group `soc-team` and add `analyst1`.
+Expected output: group membership shows the user.
 
-Work through these ideas slowly:
-- Identity: A person or workload that can sign in.
-- Authentication: Proof that the identity is genuine.
-- Authorisation: The actions an identity is allowed to perform.
-- Realm: A Keycloak tenant that holds users, roles, and clients.
-- Role: A named set of permissions.
-- Group: A collection of users that can share roles.
+### Exercise 4: Separate authentication and authorisation
+Why it matters: a successful login is not permission to administer.
+Do this: sign in as `analyst1` and try to open realm admin settings.
+Expected output: login works and admin settings are denied.
 
-A useful habit is to say the idea out loud, then prove it with one command or one screenshot.
+## Tier 2: Intermediate (Job-Ready Workflows)
 
-## 5. Glossary
-- **Identity:** A person or workload that can sign in.
-- **Authentication:** Proof that the identity is genuine.
-- **Authorisation:** The actions an identity is allowed to perform.
-- **Realm:** A Keycloak tenant that holds users, roles, and clients.
-- **Role:** A named set of permissions.
-- **Group:** A collection of users that can share roles.
-- **Least privilege:** The minimum access needed.
-- **OIDC:** OpenID Connect, a login protocol used by web apps.
-- **Client:** An application registered with the identity server.
-- **MFA:** Multi-factor authentication.
-- **Access review:** A check of who still needs which access.
-- **Break-glass account:** An emergency admin account stored offline.
+### Exercise 1: Assign one role
+Why it matters: least privilege is a denied test, not a slogan.
+Do this: give `analyst1` role `soc-analyst` only.
+Expected output: the user does not have admin roles.
 
-## 6. Essential tools and free download links
-- **Docker:** Free container engine. Download or sign up at https://docs.docker.com/get-docker/
-- **Keycloak:** Free identity server run as a container. Download or sign up at https://www.keycloak.org/downloads
+### Exercise 2: Access review
+Why it matters: auditors ask for the current list, not the intended list.
+Do this: export or screenshot every user, group, and role.
+Expected output: the review lists every account, including disabled ones.
 
-Create one notes folder before Lab 1. Save screenshots with names such as `iam-lab1-verify.png`.
+### Exercise 3: Disable a leaver
+Why it matters: joiner-mover-leaver fails when leavers can still sign in.
+Do this: disable a test user and try to sign in.
+Expected output: sign-in fails.
 
-## 7. Commands and clicks cheat sheet
-Copy these examples only inside your own lab:
-- `docker ps` — List running containers.
-- `docker logs keycloak` — Read Keycloak startup logs.
-- `docker stop keycloak` — Stop the lab identity server.
+### Exercise 4: Mover keeps old access
+Why it matters: movers often collect roles.
+Do this: add a second role, then remove the old role after a fictional team change.
+Expected output: only the new role remains.
 
-If a command fails, read the error, check spelling, and confirm you are in the correct folder or device.
+## Tier 3: Advanced (Senior and Production-Grade Skills)
 
-## 8. Common beginner pitfalls
-- Giving every lab user the admin role.
-- Leaving the Keycloak console open to the internet.
-- Using a temporary password and then being unable to log in.
-- Creating a client with a redirect URI that does not match exactly.
-- Skipping the access review after adding roles.
+### Exercise 1: OIDC discovery
+Why it matters: apps break when the issuer or redirect URI is wrong.
+Do this: open `http://localhost:8080/realms/adelaide-lab/.well-known/openid-configuration`.
+Expected output: JSON lists `authorization_endpoint` and `token_endpoint`.
 
-## 9. Entry-level interview questions and model answers
-**Q: What is the difference between authentication and authorisation?**
+### Exercise 2: Break-glass note
+Why it matters: emergency admin must exist and must not be used for daily work.
+Do this: create a disabled or offline-documented emergency admin. Write storage, approval, and review steps.
+Expected output: the note says it is not used for daily work.
 
-A: Authentication proves who you are. Authorisation decides what you may do.
+### Exercise 3: Separation of duties
+Why it matters: the person who requests access should not be the only approver.
+Do this: write a request, approve, and review path for intern admin rights. Reject standing admin for the intern.
+Expected output: the decision denies standing admin and names a time-bound alternative.
 
-**Q: What is RBAC?**
+### Exercise 4: OAuth and OIDC playground
+Why it matters: PKCE and redirect URI mismatches are common app faults.
+Do this: read https://oauth.net/2/ and complete one authorization-code walkthrough on paper or in a public playground linked from that site.
+Expected output: the note names client, redirect URI, code, and token, with no real secret published.
 
-A: Role-based access control assigns permissions through roles instead of one-off user rights.
+### Exercise 5: Access review finding
+Why it matters: a review with no finding and no close-out is incomplete.
+Do this: plant one leftover admin role, find it in the review, remove it, and re-export.
+Expected output: the second export no longer shows the leftover role.
 
-**Q: Why review access?**
+## Job tables you use while doing the work
+| Control | Hands-on test |
+|---|---|
+| Least privilege | Denied action fails |
+| MFA | Second factor is required for admin |
+| Joiner-mover-leaver | Leaver cannot sign in |
+| Break-glass | Emergency account is unused and reviewed |
+| OIDC | Discovery document matches the client config |
 
-A: People change jobs, and leftover access becomes risk.
+## Best Free Hands-On Learning Resources (Beginner -> Advanced)
+- [Microsoft Learn Entra ID / SC-300](https://learn.microsoft.com/en-us/training/): identity modules. This path does not claim SC-300.
+- [AWS Skill Builder](https://skillbuilder.aws/): AWS IAM learning.
+- [Keycloak guides](https://www.keycloak.org/guides): getting started and server guides.
+- [OAuth 2.0](https://oauth.net/2/): OAuth and OpenID Connect reference.
+- [freeCodeCamp authentication](https://www.freecodecamp.org/news/tag/authentication/): free auth lessons.
+- [freeCodeCamp Learn](https://www.freecodecamp.org/learn): free structured practice.
+- [roadmap.sh](https://roadmap.sh/): role roadmaps.
 
-**Q: What is a realm?**
+## Lab ramp
+Labs 1-2 Beginner, Labs 3-4 Intermediate, Lab 5 Advanced.
 
-A: A Keycloak container for one set of users, roles, and clients.
-
-**Q: Why use a break-glass account?**
-
-A: It provides emergency admin access if the normal admin path fails.
-
-**Q: What is least privilege?**
-
-A: Give only the access required for the current task.
-
-## 10. Six-week free-resource study roadmap
-1. Week 1: Install Docker and start Keycloak.
-2. Week 2: Create a realm, users, and a group.
-3. Week 3: Assign roles and write an access matrix.
-4. Week 4: Register an OIDC client and test login.
-5. Week 5: Complete the access-review capstone.
-6. Week 6: Repeat the review and explain every role mapping.
-
-Study in short sessions. Finish one lab completely before starting the next.
-
-## 11. Readiness checklist
-- I can start Keycloak with Docker.
-- I can create a user and group.
-- I can assign one role and prove another user does not have it.
-- I can read an OIDC discovery document.
-- I can write a short access-review report.
-
-If any box is still unclear, repeat the matching lab before the capstone.
-
-## 12. Safe lab rules
-- Practise only on systems you own or on isolated lab networks.
-- Never scan, exploit, or sign in to systems you do not have written permission to test.
-- Keep cloud labs on free-tier or student credits and delete resources when finished.
-- Store passwords in a local notes file. Do not commit secrets to GitHub.
-
-## 13. First action
-Complete Step 0 of Lab 1 only after you can open the main tool for this path and save a notes file.
-## Employer knowledge: identity and access management
-IAM analyst work includes access requests, joiner-mover-leaver, access reviews, and audit reporting.
-
-### Core controls
-Least privilege, RBAC, separation of duties, MFA, phishing-resistant MFA, Conditional Access signals and controls, SAML, OAuth 2.0 with PKCE, OIDC.
-
-### Privileged access
-PIM eligible versus active roles, just-in-time access, break-glass accounts.
-
-### Free labs
-Keycloak, FreeIPA, Entra ID free tier.
-
-### SC-300 alignment
-SC-300 covers user identities, authentication and access management, workload identities, and identity governance. This path does not claim the certification.
-
-### Interview scenarios
-A manager approved admin rights for an intern. How do you find accounts of people who left? A mover kept old access.
+## Portfolio rule
+Publish realm screenshots with secrets blurred, the denied test, and the access review export. Bind Keycloak to localhost. Do not publish passwords or client secrets.

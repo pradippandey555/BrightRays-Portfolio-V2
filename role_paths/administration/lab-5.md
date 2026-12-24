@@ -48,7 +48,7 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Run: sudo apt install -y samba
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo apt install -y samba
 
@@ -58,101 +58,101 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 2
 What you are doing: Run: sudo mkdir -p /srv/files/hr /srv/files/it
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo mkdir -p /srv/files/hr /srv/files/it
 
-Expected output: The new folder exists. A later ls or file explorer view shows it.
+Expected output: The new folder exists.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Run: sudo groupadd hrteam || true
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo groupadd hrteam || true
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: Run: sudo chown -R sysadmin:itops /srv/files/it
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo chown -R sysadmin:itops /srv/files/it
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: ls -l shows the intended owner and group.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Run: sudo chmod 770 /srv/files/it
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo chmod 770 /srv/files/it
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: ls -ld shows the intended mode.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Run: sudo chown -R root:hrteam /srv/files/hr
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo chown -R root:hrteam /srv/files/hr
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: ls -l shows the intended owner and group.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 7
 What you are doing: Run: sudo chmod 770 /srv/files/hr
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo chmod 770 /srv/files/hr
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: ls -ld shows the intended mode.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 8
 What you are doing: Create a Samba share definition for /srv/files/it in /etc/samba/smb.conf if you want SMB access.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Create a Samba share definition for /srv/files/it in /etc/samba/smb.conf if you want SMB access.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 9
 What you are doing: Run: sudo testparm
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo testparm
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: testparm reports the Samba config as valid, or prints the exact error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 10
 What you are doing: Create a backup of /srv/files with tar.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Create a backup of /srv/files with tar.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 11
 What you are doing: Write an access matrix showing who can read each folder.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Write an access matrix showing who can read each folder.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The note is saved and contains the points named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -200,3 +200,23 @@ Change note: what changed, verification, and backout step.
 - How do you check a failed service?
 - When did you last test a restore?
 - Why read logs before rebooting?
+
+## Practice resource
+Use [PowerShell docs](https://learn.microsoft.com/en-us/powershell/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+The departmental share is mode 777, a non-member can write, and there is no restore test. Harden to 770, prove the denied write, and restore one file from backup.
+
+Hint: Test as the non-member. Do not test only as the owner.
+
+Verification check: Non-member write fails, member write works, and restore hashes match.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `ls-ld-share.txt`
+- `denied-write.txt`
+- `restore-hash.txt`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

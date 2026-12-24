@@ -49,27 +49,27 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Run: ip addr
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: ip addr
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: Run: ip route
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: ip route
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Run: sudo apt install -y openssh-server
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo apt install -y openssh-server
 
@@ -79,81 +79,81 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 4
 What you are doing: Run: sudo systemctl enable --now ssh
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo systemctl enable --now ssh
 
-Expected output: The SSH client connects, or the lab records the expected failed login.
+Expected output: The service command completes with no error, and a later status check shows the new state.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Run: sudo systemctl status ssh --no-pager
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo systemctl status ssh --no-pager
 
-Expected output: The SSH client connects, or the lab records the expected failed login.
+Expected output: systemctl prints the service state, including active or the failure reason.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Run: ss -tlnp | grep 22
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: ss -tlnp | grep 22
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The listening sockets include the expected port.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 7
 What you are doing: Run: ssh student@127.0.0.1
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: ssh student@127.0.0.1
 
-Expected output: The SSH client connects, or the lab records the expected failed login.
+Expected output: The SSH client connects, or the lab records the exact error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 8
 What you are doing: Accept the host key, log in, then run: exit
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Accept the host key, log in, then run: exit
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The login or logout completes and the expected page appears.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 9
 What you are doing: Run: sudo ufw allow OpenSSH
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo ufw allow OpenSSH
 
-Expected output: The SSH client connects, or the lab records the expected failed login.
+Expected output: UFW reports that the OpenSSH or named rule was added.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 10
 What you are doing: Run: sudo ufw enable
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo ufw enable
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The firewall status shows the intended rules.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 11
 What you are doing: Run: sudo ufw status
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo ufw status
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The firewall status shows the intended rules.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -202,3 +202,23 @@ Commands, expected output, verification, and cleanup note.
 - How do you investigate a service that will not start?
 - Why is `chmod -R 777` a red flag?
 - How do you confirm SSH hardening did not lock you out?
+
+## Practice resource
+Use [Killercoda](https://killercoda.com/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+SSH is installed but key login fails and password login still works. Fix permissions on `~/.ssh` and `authorized_keys`, then prove key login.
+
+Hint: OpenSSH ignores keys if the home or `.ssh` directory is group-writable.
+
+Verification check: Key login works. Record `ss -tln | grep 22` as well.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `ssh-key-login.txt`
+- `ssh-dir-perms.txt`
+- `ss-listen.txt`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

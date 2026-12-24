@@ -52,7 +52,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Write ISP-001 with purpose, scope, roles, and review cycle.
 
-Expected output: The document is saved and contains the sections named in this step.
+Expected output: The named file, setting, or worksheet row exists and matches this step.
 
 ### Step 4
 What you are doing: Write AUP-001 covering acceptable use, prohibited use, and monitoring notice.
@@ -61,7 +61,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Write AUP-001 covering acceptable use, prohibited use, and monitoring notice.
 
-Expected output: The document is saved and contains the sections named in this step.
+Expected output: The named file, setting, or worksheet row exists and matches this step.
 
 ### Step 5
 What you are doing: Write ACP-001 covering unique IDs, least privilege, and leavers.
@@ -70,7 +70,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Write ACP-001 covering unique IDs, least privilege, and leavers.
 
-Expected output: The document is saved and contains the sections named in this step.
+Expected output: The named file, setting, or worksheet row exists and matches this step.
 
 ### Step 6
 What you are doing: Write MFA-001 requiring MFA for email, VPN, and admin access.
@@ -79,7 +79,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Write MFA-001 requiring MFA for email, VPN, and admin access.
 
-Expected output: The document is saved and contains the sections named in this step.
+Expected output: The named file, setting, or worksheet row exists and matches this step.
 
 ### Step 7
 What you are doing: Create raci.csv and assign Responsible, Accountable, Consulted, and Informed for policy approval, access review, and incident notice.
@@ -97,7 +97,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Map each document to NIST CSF 2.0 GV and ISO 27001 Clause 5 leadership.
 
-Expected output: Each mapped or scored item has a value and a short reason.
+Expected output: The note is saved and contains the points named in this step.
 
 ### Step 9
 What you are doing: Save all files in the lab folder and record the filenames in the journal.
@@ -130,3 +130,24 @@ Expected output: The files are saved in the lab folder and can be reopened.
 3. Do not publish real employee names.
 
 Save sanitised copies only. Remove real names, emails, and secrets before publishing.
+
+## Practice resource
+Use [ASD / ACSC](https://www.cyber.gov.au/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+A reviewer finds the Acceptable Use Policy has no owner and the MFA standard is labelled as a guideline. Restore the policy hierarchy so policy, standard, procedure, and guideline are distinct, and every document has ID, owner, version, and review date.
+
+Hint: Start with the document control table. A guideline cannot carry a mandatory MFA rule.
+
+Verification check: Every document has the four control fields, and MFA is a standard under the access control policy.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `policy-suite/`
+- `document-control.csv`
+- `raci.csv`
+- `README.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

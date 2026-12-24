@@ -47,57 +47,57 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Run: systemctl status ssh --no-pager
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: systemctl status ssh --no-pager
 
-Expected output: The SSH client connects, or the lab records the expected failed login.
+Expected output: systemctl prints the service state, including active or the failure reason.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: Run: journalctl -u ssh -n 20 --no-pager
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: journalctl -u ssh -n 20 --no-pager
 
-Expected output: The SSH client connects, or the lab records the expected failed login.
+Expected output: Recent journal lines appear, including the service named in the command.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Run: sudo mkdir -p /var/log/lab-snapshots
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo mkdir -p /var/log/lab-snapshots
 
-Expected output: The new folder exists. A later ls or file explorer view shows it.
+Expected output: The new folder exists.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: Run: crontab -e and choose nano if asked.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: crontab -e and choose nano if asked.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The scheduled job is listed.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Add: */15 * * * * journalctl -u ssh -n 5 --no-pager > /tmp/ssh-snapshot.txt
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Add: */15 * * * * journalctl -u ssh -n 5 --no-pager > /tmp/ssh-snapshot.txt
 
-Expected output: The SSH client connects, or the lab records the expected failed login.
+Expected output: The snapshot file is created and contains the requested SSH log lines.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Save and exit.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Save and exit.
 
@@ -107,31 +107,31 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 7
 What you are doing: Run: crontab -l
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: crontab -l
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The scheduled job is listed.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 8
 What you are doing: Run: sudo journalctl -n 10 --no-pager
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo journalctl -n 10 --no-pager
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: Recent service log lines appear.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 9
 What you are doing: Create a manual snapshot: journalctl -u ssh -n 5 --no-pager > ~/labs/ssh-snapshot.txt
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Create a manual snapshot: journalctl -u ssh -n 5 --no-pager > ~/labs/ssh-snapshot.txt
 
-Expected output: The SSH client connects, or the lab records the expected failed login.
+Expected output: The snapshot file is created and contains the requested SSH log lines.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -179,3 +179,23 @@ Commands, expected output, verification, and cleanup note.
 - How do you investigate a service that will not start?
 - Why is `chmod -R 777` a red flag?
 - How do you confirm SSH hardening did not lock you out?
+
+## Practice resource
+Use [SadServers](https://sadservers.com/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+The cron job never writes the snapshot because the script path is wrong, and ssh.service was stopped during testing. Repair the cron line, start ssh, and prove `crontab -l` plus the snapshot file.
+
+Hint: Use absolute paths in cron. Then check `systemctl status ssh`.
+
+Verification check: The snapshot file updates, and ssh is active.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `crontab-l.txt`
+- `ssh-snapshot.txt`
+- `systemctl-ssh.txt`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

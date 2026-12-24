@@ -49,27 +49,27 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: If using Windows, install Power BI Desktop from Microsoft and import tickets.csv.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: If using Windows, install Power BI Desktop from Microsoft and import tickets.csv.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The dashboard tool opens and the ticket data loads.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: Create a bar chart of tickets by category and a card for open tickets.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Create a bar chart of tickets by category and a card for open tickets.
 
-Expected output: The requested window, device, or page is visible on screen.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: If Power BI is unavailable, create the same charts with Python matplotlib and save PNG files.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: If Power BI is unavailable, create the same charts with Python matplotlib and save PNG files.
 
@@ -79,41 +79,41 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 4
 What you are doing: Write recommendation-pack.md with problem, evidence, options, and preferred option.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Write recommendation-pack.md with problem, evidence, options, and preferred option.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The note is saved and contains the points named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Include the future-state process and the closure-rate number.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Include the future-state process and the closure-rate number.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The note is saved and contains the points named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Add implementation next steps and a simple risk.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Add implementation next steps and a simple risk.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 7
 What you are doing: Save dashboard screenshots with the pack.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Save dashboard screenshots with the pack.
 
-Expected output: The file is saved and can be reopened.
+Expected output: The screenshot is saved in the lab folder.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -161,3 +161,23 @@ Brief, evidence, recommendation, risk, and next step.
 - What makes this requirement testable?
 - How did you check the dashboard totals?
 - How would Essential Eight and ASD Essentials both appear in a gap note?
+
+## Practice resource
+Use [Microsoft Learn Power BI](https://learn.microsoft.com/en-us/training/powerplatform/power-bi) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+The dashboard chart total does not match the SQL total, and the recommendation cites no number. Repair the data source, match the totals, and rewrite the memo with evidence.
+
+Hint: Check filters on the chart and the query. Then cite the matched total in the memo.
+
+Verification check: Chart total equals SQL total, and the memo cites that number.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `dashboard.png`
+- `sql-total.txt`
+- `recommendation-memo.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

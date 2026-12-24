@@ -52,7 +52,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Enter the inherent score formula in the spreadsheet.
 
-Expected output: Each mapped or scored item has a value and a short reason.
+Expected output: The note is saved and contains the points named in this step.
 
 ### Step 4
 What you are doing: Enter the residual score formula.
@@ -61,7 +61,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Enter the residual score formula.
 
-Expected output: Each mapped or scored item has a value and a short reason.
+Expected output: The note is saved and contains the points named in this step.
 
 ### Step 5
 What you are doing: Set appetite: residual score 10 or higher needs treatment this quarter.
@@ -70,7 +70,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Set appetite: residual score 10 or higher needs treatment this quarter.
 
-Expected output: Each mapped or scored item has a value and a short reason.
+Expected output: The note is saved and contains the points named in this step.
 
 ### Step 6
 What you are doing: Create a 5x5 heatmap using the residual scores.
@@ -79,7 +79,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Create a 5x5 heatmap using the residual scores.
 
-Expected output: Each mapped or scored item has a value and a short reason.
+Expected output: The named object exists and matches this step.
 
 ### Step 7
 What you are doing: Write exception-form.md for one accepted risk, with expiry date.
@@ -88,7 +88,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Write exception-form.md for one accepted risk, with expiry date.
 
-Expected output: The document is saved and contains the sections named in this step.
+Expected output: The named file, setting, or worksheet row exists and matches this step.
 
 ### Step 8
 What you are doing: Write executive-risk-memo.md in one page.
@@ -97,7 +97,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Write executive-risk-memo.md in one page.
 
-Expected output: The document is saved and contains the sections named in this step.
+Expected output: The named file, setting, or worksheet row exists and matches this step.
 
 ## Expected results
 - Every risk has an owner and review date.
@@ -119,3 +119,23 @@ Expected output: The document is saved and contains the sections named in this s
 2. Do not include real incident data.
 
 Save sanitised copies only. Remove real names, emails, and secrets before publishing.
+
+## Practice resource
+Use [NIST CSF 2.0](https://www.nist.gov/cyberframework) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+Residual scores were lowered with no named control, and one risk above appetite has treatment Accept and no owner. Recalculate inherent and residual scores and write a one-page exception or treatment note.
+
+Hint: Compare residual score with inherent score. If residual is lower, a control must be named.
+
+Verification check: No residual reduction lacks a control, and every above-appetite risk has an owner and treatment.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `risk-register.csv`
+- `heatmap.png`
+- `executive-risk-memo.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

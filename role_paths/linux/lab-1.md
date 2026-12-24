@@ -49,7 +49,7 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Open a terminal.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Open a terminal.
 
@@ -59,7 +59,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 2
 What you are doing: Run: pwd
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: pwd
 
@@ -69,7 +69,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 3
 What you are doing: Run: ls -la
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: ls -la
 
@@ -79,17 +79,17 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 4
 What you are doing: Run: mkdir -p ~/labs/linux-lab1
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: mkdir -p ~/labs/linux-lab1
 
-Expected output: The new folder exists. A later ls or file explorer view shows it.
+Expected output: The new folder exists.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Run: cd ~/labs/linux-lab1
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: cd ~/labs/linux-lab1
 
@@ -99,7 +99,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 6
 What you are doing: Run: echo 'linux lab 1' > notes.txt
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: echo 'linux lab 1' > notes.txt
 
@@ -109,7 +109,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 7
 What you are doing: Run: cat notes.txt
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: cat notes.txt
 
@@ -119,7 +119,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 8
 What you are doing: Run: cp notes.txt notes-copy.txt
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: cp notes.txt notes-copy.txt
 
@@ -129,7 +129,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 9
 What you are doing: Run: mv notes-copy.txt archive.txt
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: mv notes-copy.txt archive.txt
 
@@ -139,7 +139,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 10
 What you are doing: Run: man ls and quit with q.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: man ls and quit with q.
 
@@ -149,7 +149,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 11
 What you are doing: Run: history | tail
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: history | tail
 
@@ -201,3 +201,23 @@ Commands, expected output, verification, and cleanup note.
 - How do you investigate a service that will not start?
 - Why is `chmod -R 777` a red flag?
 - How do you confirm SSH hardening did not lock you out?
+
+## Practice resource
+Use [OverTheWire Bandit](https://overthewire.org/wargames/bandit/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+You are in the wrong directory and the lab folder was created under `/tmp`. Move or recreate `~/labs/linux-lab1`, prove `pwd` and `ls -la`, and write the path in the journal.
+
+Hint: Run `pwd` before `mkdir`. Relative paths follow the current directory.
+
+Verification check: `ls -ld ~/labs/linux-lab1` shows the folder in the home tree.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `pwd-ls.txt`
+- `lab-folder.png`
+- `README.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

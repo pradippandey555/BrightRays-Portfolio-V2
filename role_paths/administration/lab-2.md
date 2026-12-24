@@ -47,7 +47,7 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Run: sudo apt install -y nginx
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo apt install -y nginx
 
@@ -57,7 +57,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 2
 What you are doing: Run: sudo systemctl enable --now nginx
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo systemctl enable --now nginx
 
@@ -67,7 +67,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 3
 What you are doing: Run: systemctl status nginx --no-pager
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: systemctl status nginx --no-pager
 
@@ -77,31 +77,31 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 4
 What you are doing: Run: curl -I http://127.0.0.1
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: curl -I http://127.0.0.1
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The HTTP response headers or body for this step appear.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Run: sudo journalctl -u nginx -n 20 --no-pager
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo journalctl -u nginx -n 20 --no-pager
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: Recent service log lines appear.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Open http://127.0.0.1 in a browser if the VM has a desktop.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Open http://127.0.0.1 in a browser if the VM has a desktop.
 
-Expected output: The requested window, device, or page is visible on screen.
+Expected output: The requested window, page, or console is visible.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -148,3 +148,23 @@ Change note: what changed, verification, and backout step.
 - How do you check a failed service?
 - When did you last test a restore?
 - Why read logs before rebooting?
+
+## Practice resource
+Use [SadServers](https://sadservers.com/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+nginx is installed but the health check fails. The service is stopped or the port is wrong. Read `systemctl status` and `journalctl` before restarting, then restore the service.
+
+Hint: Do not reinstall first. Read status and the last 20 log lines.
+
+Verification check: Status is active and the local HTTP check succeeds.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `systemctl-status.txt`
+- `journalctl-nginx.txt`
+- `health-check.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

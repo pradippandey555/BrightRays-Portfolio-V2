@@ -48,17 +48,17 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Create a unique name: STG=stlab$RANDOM
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Create a unique name: STG=stlab$RANDOM
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: Run: az storage account create --name UNIQUE_NAME --resource-group rg-cloud-lab1 --location australiaeast --sku Standard_LRS
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: az storage account create --name UNIQUE_NAME --resource-group rg-cloud-lab1 --location australiaeast --sku Standard_LRS
 
@@ -68,7 +68,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 3
 What you are doing: Run: az storage account list --resource-group rg-cloud-lab1 --output table
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: az storage account list --resource-group rg-cloud-lab1 --output table
 
@@ -78,7 +78,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 4
 What you are doing: Run: az role assignment list --resource-group rg-cloud-lab1 --output table
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: az role assignment list --resource-group rg-cloud-lab1 --output table
 
@@ -88,21 +88,21 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 5
 What you are doing: If you have a second user or service principal, assign Reader on the resource group and confirm they cannot create a VM.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: If you have a second user or service principal, assign Reader on the resource group and confirm they cannot create a VM.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Record the difference between Owner, Contributor, and Reader.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Record the difference between Owner, Contributor, and Reader.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The note is saved and contains the points named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -149,3 +149,23 @@ Before-and-after access, allowed test, denied test, and cleanup confirmation.
 - What is the shared responsibility in this lab?
 - How did you prove least privilege?
 - How did you avoid leftover billable resources?
+
+## Practice resource
+Use [Microsoft Learn](https://learn.microsoft.com/en-us/training/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+A lab user has Contributor on the subscription. Reduce the assignment to the smallest scope that still allows the required storage read, then prove a denied write.
+
+Hint: List role assignments first. Scope is as important as the role name.
+
+Verification check: The allowed read works, the write fails, and the assignment is not subscription-wide Contributor.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `role-assignment.txt`
+- `denied-write.png`
+- `least-privilege.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

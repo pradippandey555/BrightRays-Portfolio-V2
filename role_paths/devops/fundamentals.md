@@ -1,142 +1,109 @@
-# DevOps: Learning Fundamentals for Beginners
+# DevOps: Learning by Doing
 
 Role path: DevOps
-Audience: true beginners and career switchers
+Method: hands-on practice from Beginner to Advanced
 Cost: free tools only
 Author: Pradip Pandey
-Estimated reading time: 35 to 45 minutes
 
-## 1. What is this role and a day in the life
-DevOps work is practical. A junior DevOps engineer commits a small change, lets CI run tests, builds a container, and records how to roll the change back.
+## Why this matters on the job
+A junior DevOps engineer commits, lets CI run, and reads the failing log. If the pipeline is red, fix the log line. Shift-left means the secret, dependency, and image checks run before merge.
 
-You do not need to know every tool on day one. You do need to follow a procedure, check the result, and write down what happened.
+## Setup before Tier 1
+1. Install Git, Docker, and Python 3.
+2. Run `git --version && docker --version && python3 --version`.
+3. Create a GitHub repository for lab notes.
+Expected output: all three version commands print a version.
 
-## 2. Plain-English starting point
-DevOps is a kitchen line. Git is the recipe book, CI is the taste test, and the container is the packed meal that should taste the same everywhere.
+## Tier 1: Beginner (Do It First)
 
-Read this guide once before Lab 1. Then keep it open while you work. If a lab step uses a word you do not know, come back to the glossary.
+### Exercise 1: First commit
+Why it matters: if it is not in Git, it is not a change record.
+Do this: create `README.md`, commit, and push.
+Expected output: the file appears on GitHub.
 
-## 3. Learning outcomes
-After this guide you should be able to:
-- Explain the role in two or three plain sentences.
-- Install or open the free tools listed below.
-- Use the starter commands or clicks without guessing.
-- Avoid the common beginner mistakes.
-- Answer the entry-level interview questions.
-- Follow the six-week roadmap and tick the readiness checklist.
+### Exercise 2: Run a container
+Why it matters: image and container are different objects.
+Do this: write a tiny Dockerfile, `docker build -t lab-app .`, `docker run -d --name lab-app -p 8080:8080 lab-app`.
+Expected output: `docker ps` shows the container.
 
-## 4. Core concepts from scratch
-DevOps is a kitchen line. Git is the recipe book, CI is the taste test, and the container is the packed meal that should taste the same everywhere.
+### Exercise 3: Read a log
+Why it matters: the container log is the first ticket artefact.
+Do this: `docker logs lab-app`.
+Expected output: the app output appears.
 
-Work through these ideas slowly:
-- Repository: A project folder tracked by Git.
-- Commit: A saved snapshot of changes.
-- Remote: The GitHub copy of the repository.
-- CI: Continuous integration, usually automated tests on push.
-- Workflow: A GitHub Actions file that defines jobs.
-- Image: A packaged container filesystem.
+### Exercise 4: Ignore secrets
+Why it matters: a committed token is an incident.
+Do this: add `.env` to `.gitignore` and confirm `git status` does not list it.
+Expected output: `.env` is untracked.
 
-A useful habit is to say the idea out loud, then prove it with one command or one screenshot.
+## Tier 2: Intermediate (Job-Ready Workflows)
 
-## 5. Glossary
-- **Repository:** A project folder tracked by Git.
-- **Commit:** A saved snapshot of changes.
-- **Remote:** The GitHub copy of the repository.
-- **CI:** Continuous integration, usually automated tests on push.
-- **Workflow:** A GitHub Actions file that defines jobs.
-- **Image:** A packaged container filesystem.
-- **Container:** A running instance of an image.
-- **Dockerfile:** The recipe used to build an image.
-- **IaC:** Infrastructure as code.
-- **Plan:** A Terraform preview of changes.
-- **Secret:** A password or token that must not be committed.
-- **Rollback:** The steps used to undo a bad change.
+### Exercise 1: Add CI
+Why it matters: a test that only runs on your laptop is not CI.
+Do this: create `.github/workflows/ci.yml` that runs a unit test on push.
+Expected output: the Actions run is green.
 
-## 6. Essential tools and free download links
-- **Git:** Free version control. Download or sign up at https://git-scm.com/downloads
-- **GitHub:** Free repository hosting and Actions. Download or sign up at https://github.com
-- **Docker:** Free container engine. Download or sign up at https://docs.docker.com/get-docker/
-- **Terraform:** Free infrastructure-as-code CLI. Download or sign up at https://developer.hashicorp.com/terraform/install
+### Exercise 2: Break the test
+Why it matters: you must be able to read a red pipeline.
+Do this: make the assertion fail, read the log, then fix it.
+Expected output: the next run is green.
 
-Create one notes folder before Lab 1. Save screenshots with names such as `devops-lab1-verify.png`.
+### Exercise 3: Terraform plan
+Why it matters: `plan` is the review. `apply` is the change.
+Do this: run `terraform init` and `terraform plan` for a local Docker resource.
+Expected output: the plan lists the resource and does not apply until you say so.
 
-## 7. Commands and clicks cheat sheet
-Copy these examples only inside your own lab:
-- `git status` — Show changed files.
-- `git commit -m "message"` — Save a snapshot.
-- `docker build -t lab .` — Build an image from a Dockerfile.
-- `terraform plan` — Preview infrastructure changes.
+### Exercise 4: Pull request review
+Why it matters: protected branches exist so one person cannot silently ship.
+Do this: open a pull request from a branch and write one review comment.
+Expected output: the PR shows the diff and the comment.
 
-If a command fails, read the error, check spelling, and confirm you are in the correct folder or device.
+## Tier 3: Advanced (Senior and Production-Grade Skills)
 
-## 8. Common beginner pitfalls
-- Committing passwords or tokens.
-- Pushing to the wrong branch.
-- Building a container without checking the port mapping.
-- Running terraform apply without reading the plan.
-- Leaving test containers running after the lab.
+### Exercise 1: Secret check
+Why it matters: workflows must use secrets storage, not plaintext.
+Do this: confirm no token is in the workflow file. If a secret is needed, reference `${{ secrets.NAME }}`.
+Expected output: the workflow file contains no live token.
 
-## 9. Entry-level interview questions and model answers
-**Q: What is a commit?**
+### Exercise 2: Image rebuild
+Why it matters: a running container can hide an old image.
+Do this: change the app, rebuild, recreate the container, confirm the new output.
+Expected output: the container serves the new text.
 
-A: A saved snapshot of repository changes with a message.
+### Exercise 3: Shift-left scan
+Why it matters: dependency and image findings should fail the pipeline, not the customer.
+Do this: run `pip-audit` or Trivy against the lab app. Record one finding or a clean result.
+Expected output: the scan output is saved. A high finding has an owner.
 
-**Q: Why use CI?**
+### Exercise 4: Rollback note
+Why it matters: production needs a known last-good commit.
+Do this: write the command that returns to the last good commit, such as `git revert` or a redeploy of the previous image tag.
+Expected output: the note names the commit or tag and the command.
 
-A: It runs the same checks every time code is pushed.
+### Exercise 5: Pipeline break-fix
+Why it matters: CI faults are usually path, secret, or dependency issues.
+Do this: break the workflow path on purpose, read the Actions log, restore the path.
+Expected output: the log names the missing file, and the next run is green.
 
-**Q: What is a container?**
+## Job tables you use while doing the work
+| Tool | Commands |
+|---|---|
+| Git | `clone`, `checkout -b`, `commit`, `push`, pull request |
+| Docker | `build`, `run`, `ps`, `logs`, `stop` |
+| Terraform | `init`, `plan`, `apply`, `destroy` |
+| CI | workflow, job, step, secret, artefact |
 
-A: A running package of an app and its runtime.
+## Best Free Hands-On Learning Resources (Beginner -> Advanced)
+- [Killercoda](https://killercoda.com/): free Linux, Docker, and Kubernetes labs.
+- [freeCodeCamp DevOps](https://www.freecodecamp.org/news/tag/devops/): free DevOps lessons.
+- [GitHub Skills](https://skills.github.com/): interactive GitHub courses.
+- [Play with Docker](https://labs.play-with-docker.com/): free browser Docker labs.
+- [OWASP DevSecOps Guideline](https://owasp.org/www-project-devsecops-guideline/): shift-left guidance.
+- [freeCodeCamp Learn](https://www.freecodecamp.org/learn): free structured practice.
+- [roadmap.sh](https://roadmap.sh/): role roadmaps.
 
-**Q: What does terraform plan show?**
+## Lab ramp
+Labs 1-2 Beginner, Labs 3-4 Intermediate, Lab 5 Advanced.
 
-A: The resources Terraform intends to create, change, or destroy.
-
-**Q: Where should secrets live?**
-
-A: In a secret store or local environment file, never in Git.
-
-**Q: What is a rollback?**
-
-A: A planned way to return to the last known good version.
-
-## 10. Six-week free-resource study roadmap
-1. Week 1: Install Git and push the first repository.
-2. Week 2: Dockerise a tiny Python app.
-3. Week 3: Add a GitHub Actions test workflow.
-4. Week 4: Use Terraform with the local Docker provider.
-5. Week 5: Complete the build, test, and scan pipeline.
-6. Week 6: Break the pipeline on purpose, then restore it.
-
-Study in short sessions. Finish one lab completely before starting the next.
-
-## 11. Readiness checklist
-- I can commit and push a repository.
-- I can build and run a container.
-- I can read a GitHub Actions log.
-- I can run terraform plan, apply, and destroy.
-- I can explain how I would roll back a bad change.
-
-If any box is still unclear, repeat the matching lab before the capstone.
-
-## 12. Safe lab rules
-- Practise only on systems you own or on isolated lab networks.
-- Never scan, exploit, or sign in to systems you do not have written permission to test.
-- Keep cloud labs on free-tier or student credits and delete resources when finished.
-- Store passwords in a local notes file. Do not commit secrets to GitHub.
-
-## 13. First action
-Complete Step 0 of Lab 1 only after you can open the main tool for this path and save a notes file.
-## Employer knowledge: DevOps and DevSecOps
-Git clone, branch, commit, pull request, protected branches, `.gitignore`.
-
-GitHub Actions: workflows, jobs, steps, secrets, environments.
-
-Docker: image versus container, Dockerfile, `docker run`, `docker ps`, `docker logs`.
-
-Terraform: `init`, `plan`, `apply`, state.
-
-Shift-left tools: Gitleaks, Dependabot, `pip-audit`, Trivy, Semgrep awareness, SBOM awareness, OWASP Top 10, STRIDE.
-
-Australian junior ads often ask for Linux CLI, Python or Bash, networking basics, CI troubleshooting, and runbooks. AWS Cloud Practitioner is sometimes listed as desirable. This path does not claim that certification.
+## Portfolio rule
+Publish the green and red pipeline screenshots, the Dockerfile, and the rollback note. Do not publish tokens.

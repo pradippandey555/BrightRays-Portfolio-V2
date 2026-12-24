@@ -50,71 +50,71 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: List stakeholders: receptionist, nurse, IT support, clinic manager.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: List stakeholders: receptionist, nurse, IT support, clinic manager.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: Write five interview questions.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Write five interview questions.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The note is saved and contains the points named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Answer them as if you interviewed the manager.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Answer them as if you interviewed the manager.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: Write five functional requirements, each with an ID such as FR-01.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Write five functional requirements, each with an ID such as FR-01.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: Five requirements are written, each with an ID such as FR-01, and each can be tested as pass or fail.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Write three non-functional requirements such as privacy and response time.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Write three non-functional requirements such as privacy and response time.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The requirements are written with IDs and can be tested as pass or fail.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Write acceptance criteria for FR-01.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Write acceptance criteria for FR-01.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The note is saved and contains the points named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 7
 What you are doing: Save requirements-brief.md
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Save requirements-brief.md
 
-Expected output: The file is saved and can be reopened.
+Expected output: The requirements are written with IDs and can be tested as pass or fail.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -161,3 +161,23 @@ Brief, evidence, recommendation, risk, and next step.
 - What makes this requirement testable?
 - How did you check the dashboard totals?
 - How would Essential Eight and ASD Essentials both appear in a gap note?
+
+## Practice resource
+Use [freeCodeCamp Learn](https://www.freecodecamp.org/learn) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+The requirements brief says 'improve the dashboard' with no acceptance test. Rewrite three requirements as pass/fail statements and add one out-of-scope item.
+
+Hint: If a reviewer cannot test it, it is not a requirement.
+
+Verification check: Each requirement has a pass/fail check, and scope is explicit.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `requirements-brief.md`
+- `acceptance-criteria.csv`
+- `README.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

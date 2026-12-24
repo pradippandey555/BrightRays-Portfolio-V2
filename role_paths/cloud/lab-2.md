@@ -48,17 +48,17 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Find your public IP: curl -4 ifconfig.me
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Find your public IP: curl -4 ifconfig.me
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The HTTP response headers or body for this step appear.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: Run: az network vnet create --resource-group rg-cloud-lab1 --name vnet-lab2 --address-prefix 10.10.0.0/16 --subnet-name snet-web --subnet-prefix 10.10.1.0/24
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: az network vnet create --resource-group rg-cloud-lab1 --name vnet-lab2 --address-prefix 10.10.0.0/16 --subnet-name snet-web --subnet-prefix 10.10.1.0/24
 
@@ -68,7 +68,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 3
 What you are doing: Run: az network nsg create --resource-group rg-cloud-lab1 --name nsg-web
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: az network nsg create --resource-group rg-cloud-lab1 --name nsg-web
 
@@ -78,7 +78,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 4
 What you are doing: Run: az network nsg rule create --resource-group rg-cloud-lab1 --nsg-name nsg-web --name allow-ssh --priority 100 --source-address-prefixes YOUR_IP/32 --destination-port-ranges 22 --access Allow --protocol Tcp
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: az network nsg rule create --resource-group rg-cloud-lab1 --nsg-name nsg-web --name allow-ssh --priority 100 --source-address-prefixes YOUR_IP/32 --destination-port-ranges 22 --access Allow --protocol Tcp
 
@@ -88,7 +88,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 5
 What you are doing: Run: az network vnet subnet update --resource-group rg-cloud-lab1 --vnet-name vnet-lab2 --name snet-web --network-security-group nsg-web
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: az network vnet subnet update --resource-group rg-cloud-lab1 --vnet-name vnet-lab2 --name snet-web --network-security-group nsg-web
 
@@ -98,7 +98,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 6
 What you are doing: Run: az network vnet subnet show --resource-group rg-cloud-lab1 --vnet-name vnet-lab2 --name snet-web --query networkSecurityGroup.id
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: az network vnet subnet show --resource-group rg-cloud-lab1 --vnet-name vnet-lab2 --name snet-web --query networkSecurityGroup.id
 
@@ -148,3 +148,23 @@ Before-and-after access, allowed test, denied test, and cleanup confirmation.
 - What is the shared responsibility in this lab?
 - How did you prove least privilege?
 - How did you avoid leftover billable resources?
+
+## Practice resource
+Use [Microsoft Learn Azure](https://learn.microsoft.com/en-us/training/azure/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+SSH is allowed from `0.0.0.0/0`. Restrict the NSG to your public IP, prove SSH from your IP, and prove a wrong source would be denied.
+
+Hint: Read the NSG rule source before you test SSH.
+
+Verification check: The rule source is your IP, and the open-to-world rule is gone.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `nsg-rule.png`
+- `ssh-success.png`
+- `README.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

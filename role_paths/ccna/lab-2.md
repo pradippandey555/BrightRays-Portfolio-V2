@@ -46,147 +46,147 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Configure PC IPs as listed in the scenario.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Configure PC IPs as listed in the scenario.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object or setting exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: On the switch run: enable
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: On the switch run: enable
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The prompt changes to privileged EXEC mode, ending with #.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Run: configure terminal
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: configure terminal
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The prompt changes to global configuration mode.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: Run: vlan 10
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: vlan 10
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: VLAN 10 is created or selected.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Run: name STAFF
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: name STAFF
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: VLAN 10 is named STAFF.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Run: vlan 20
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: vlan 20
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: VLAN 20 is created or selected.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 7
 What you are doing: Run: name GUEST
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: name GUEST
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: VLAN 20 is named GUEST.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 8
 What you are doing: Run: interface range fa0/1-2
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: interface range fa0/1-2
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The interface range is selected for configuration.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 9
 What you are doing: Run: switchport mode access
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: switchport mode access
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The interface is set as an access port.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 10
 What you are doing: Run: switchport access vlan 10
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: switchport access vlan 10
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: VLAN 10 is created or selected.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 11
 What you are doing: Run: interface range fa0/3-4
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: interface range fa0/3-4
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The interface range is selected for configuration.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 12
 What you are doing: Run: switchport mode access
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: switchport mode access
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The interface is set as an access port.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 13
 What you are doing: Run: switchport access vlan 20
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: switchport access vlan 20
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: VLAN 20 is created or selected.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 14
 What you are doing: Run: end
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: end
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 15
 What you are doing: Run: show vlan brief
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: show vlan brief
 
@@ -196,21 +196,21 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 16
 What you are doing: From PC0 ping 192.168.10.11. This should succeed.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: From PC0 ping 192.168.10.11. This should succeed.
 
-Expected output: The ping output shows replies and 0 percent packet loss, or a clear failure if the lab expects isolation.
+Expected output: Ping replies appear with 0 percent loss, unless this step expects isolation.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 17
 What you are doing: From PC0 ping 192.168.20.10. This should fail.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: From PC0 ping 192.168.20.10. This should fail.
 
-Expected output: The ping output shows replies and 0 percent packet loss, or a clear failure if the lab expects isolation.
+Expected output: The ping fails, which is the expected result for this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -257,3 +257,23 @@ Practise reading output, not only typing commands. CCNA v2.0 adds more troublesh
 - How do you verify this VLAN or route?
 - What would `show ip interface brief` show if the interface were down?
 - Where would you place the ACL and why?
+
+## Practice resource
+Use [Jeremy's IT Lab](https://www.youtube.com/@JeremysITLab) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+VLAN 20 hosts cannot talk to each other. One access port is still in VLAN 1, and the other is in VLAN 20. Use `show vlan brief` only, then fix the port.
+
+Hint: Do not start with the router. Read the VLAN table first.
+
+Verification check: `show vlan brief` shows both ports in VLAN 20, and the hosts ping.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `ccna-lab2.pkt`
+- `show-vlan-brief.png`
+- `README.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

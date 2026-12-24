@@ -52,47 +52,47 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Record the current time as detection time.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Record the current time as detection time.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The note is saved and contains the points named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: From Kali, generate five failed SSH attempts against Ubuntu.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: From Kali, generate five failed SSH attempts against Ubuntu.
 
-Expected output: The SSH client connects, or the lab records the expected failed login.
+Expected output: The failed login attempts complete, and the later log search can find them.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: On Ubuntu collect: sudo journalctl -u ssh -n 50 --no-pager
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: On Ubuntu collect: sudo journalctl -u ssh -n 50 --no-pager
 
-Expected output: The SSH client connects, or the lab records the expected failed login.
+Expected output: Recent journal lines appear, including the service named in the command.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: Capture the traffic in Wireshark during the failed logins.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Capture the traffic in Wireshark during the failed logins.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The failed login attempts complete, and the later log search can find them.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Run a local Nmap scan of the Ubuntu host and save the output.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run a local Nmap scan of the Ubuntu host and save the output.
 
@@ -102,47 +102,47 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 6
 What you are doing: Identify source IP, target account, and timestamps.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Identify source IP, target account, and timestamps.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 7
 What you are doing: Write containment: disable the targeted account or block the source on the lab firewall.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Write containment: disable the targeted account or block the source on the lab firewall.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The note is saved and contains the points named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 8
 What you are doing: Write eradication and recovery notes.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Write eradication and recovery notes.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The note is saved and contains the points named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 9
 What you are doing: Write lessons learned and one detection improvement.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Write lessons learned and one detection improvement.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The note is saved and contains the points named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 10
 What you are doing: Save the report as cyber-lab5-incident.md
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Save the report as cyber-lab5-incident.md
 
@@ -194,3 +194,23 @@ Write the lab as a ticket: scope, evidence, competing explanations, verdict, and
 - Walk me through a suspicious login.
 - Which Event IDs matter for this case?
 - How did you test that the detection does not fire on benign activity?
+
+## Practice resource
+Use [Blue Team Labs Online](https://blueteamlabs.online/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+The incident note says 'possible brute force' with no Event ID, logon type, or timeline. Rebuild the case with evidence, competing explanations, and a Tier 2 handover.
+
+Hint: Use the handover template: alert ID, time, user, host, IP, evidence, verdict, next action.
+
+Verification check: A reviewer can accept or reject the verdict from the handover alone.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `timeline.csv`
+- `evidence/`
+- `handover.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

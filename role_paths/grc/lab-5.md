@@ -61,7 +61,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Review a simulated SOC 2 Type II summary and list CUECs the customer must operate.
 
-Expected output: Each mapped or scored item has a value and a short reason.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 ### Step 5
 What you are doing: Flag missing MFA, unclear data location, or a weak breach SLA.
@@ -79,7 +79,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Write conditional-approval-memo.md with approve, conditional approve, or reject.
 
-Expected output: The document is saved and contains the sections named in this step.
+Expected output: The named file, setting, or worksheet row exists and matches this step.
 
 ## Expected results
 - The questionnaire has evidence or a follow-up for every high-risk answer.
@@ -101,3 +101,23 @@ Expected output: The document is saved and contains the sections named in this s
 2. Do not upload real SOC 2 reports.
 
 Save sanitised copies only. Remove real names, emails, and secrets before publishing.
+
+## Practice resource
+Use [Cloud Security Alliance](https://cloudsecurityalliance.org/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+The vendor pack contains a SOC 2 Type I report, no CUEC list, MFA optional, and a 10-day breach notice. Write a conditional approval or reject memo that a procurement manager can use.
+
+Hint: Type I is design at a point in time. Missing CUECs means the customer does not know what it must operate.
+
+Verification check: The memo names report type, CUECs, MFA, data location, breach SLA, and the decision.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `vendor-review.md`
+- `caiq-notes.csv`
+- `decision-memo.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

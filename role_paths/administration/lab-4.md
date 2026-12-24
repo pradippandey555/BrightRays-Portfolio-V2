@@ -48,7 +48,7 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Run: mkdir -p ~/ops-data && echo alpha > ~/ops-data/a.txt && echo beta > ~/ops-data/b.txt
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: mkdir -p ~/ops-data && echo alpha > ~/ops-data/a.txt && echo beta > ~/ops-data/b.txt
 
@@ -58,7 +58,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 2
 What you are doing: Run: sudo apt update && sudo apt upgrade -y
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo apt update && sudo apt upgrade -y
 
@@ -68,37 +68,37 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 3
 What you are doing: Run: tar -czvf ~/ops-data-backup.tgz -C ~ ops-data
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: tar -czvf ~/ops-data-backup.tgz -C ~ ops-data
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The archive is created or listed without error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: Run: rm ~/ops-data/a.txt
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: rm ~/ops-data/a.txt
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Run: tar -xzvf ~/ops-data-backup.tgz -C ~
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: tar -xzvf ~/ops-data-backup.tgz -C ~
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The archive is created or listed without error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Run: cat ~/ops-data/a.txt
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: cat ~/ops-data/a.txt
 
@@ -108,11 +108,11 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 7
 What you are doing: Record the backup filename and restore result.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Record the backup filename and restore result.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The note is saved and contains the points named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -159,3 +159,23 @@ Change note: what changed, verification, and backout step.
 - How do you check a failed service?
 - When did you last test a restore?
 - Why read logs before rebooting?
+
+## Practice resource
+Use [SadServers](https://sadservers.com/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+The backup archive exists, but restore fails because the archive was created from the wrong folder. Recreate the backup, restore to a second path, and compare hashes.
+
+Hint: List the archive with `tar -tzf` before you trust it.
+
+Verification check: Restored file hashes match the originals.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `backup.tgz.listing.txt`
+- `sha256-compare.txt`
+- `restore-note.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

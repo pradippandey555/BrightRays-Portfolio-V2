@@ -49,61 +49,61 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Create report.py using sqlite3.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Create report.py using sqlite3.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: Print total tickets, open tickets, and closed tickets.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Print total tickets, open tickets, and closed tickets.
 
-Expected output: The requested window, device, or page is visible on screen.
+Expected output: The script prints the expected totals.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Calculate closure rate as closed / total.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Calculate closure rate as closed / total.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The script prints the expected totals.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: Print the top category.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Print the top category.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The script prints the expected totals.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Run: python3 report.py > report-output.txt
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: python3 report.py > report-output.txt
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The script prints the expected totals or version.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Write findings.md with three observations and two recommendations.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Write findings.md with three observations and two recommendations.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The note is saved and contains the points named in this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -149,3 +149,23 @@ Brief, evidence, recommendation, risk, and next step.
 - What makes this requirement testable?
 - How did you check the dashboard totals?
 - How would Essential Eight and ASD Essentials both appear in a gap note?
+
+## Practice resource
+Use [freeCodeCamp Learn](https://www.freecodecamp.org/learn) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+The Python report total does not match SQL because it counts closed tickets. Fix the script, rerun it, and save both outputs.
+
+Hint: Print the SQL count and the script count in the same note.
+
+Verification check: Python totals match SQL totals.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `report.py`
+- `sql-count.txt`
+- `python-count.txt`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

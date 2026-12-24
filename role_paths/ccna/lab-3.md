@@ -47,167 +47,167 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Configure switch VLAN 10 and VLAN 20 as in Lab 2.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Configure switch VLAN 10 and VLAN 20 as in Lab 2.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object or setting exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: Set Fa0/1 to access VLAN 10 and Fa0/2 to access VLAN 20.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Set Fa0/1 to access VLAN 10 and Fa0/2 to access VLAN 20.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: VLAN 10 is created or selected.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Run: interface fa0/24
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: interface fa0/24
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: Run: switchport mode trunk
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: switchport mode trunk
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: On the router run: enable
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: On the router run: enable
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The prompt changes to privileged EXEC mode, ending with #.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Run: configure terminal
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: configure terminal
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The prompt changes to global configuration mode.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 7
 What you are doing: Run: interface g0/0.10
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: interface g0/0.10
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 8
 What you are doing: Run: encapsulation dot1Q 10
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: encapsulation dot1Q 10
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 9
 What you are doing: Run: ip address 192.168.10.1 255.255.255.0
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: ip address 192.168.10.1 255.255.255.0
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The interface or host shows the address from this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 10
 What you are doing: Run: interface g0/0.20
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: interface g0/0.20
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 11
 What you are doing: Run: encapsulation dot1Q 20
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: encapsulation dot1Q 20
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 12
 What you are doing: Run: ip address 192.168.20.1 255.255.255.0
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: ip address 192.168.20.1 255.255.255.0
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The interface or host shows the address from this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 13
 What you are doing: Run: interface g0/0
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: interface g0/0
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 14
 What you are doing: Run: no shutdown
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: no shutdown
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 15
 What you are doing: Configure PC0 gateway 192.168.10.1 and PC1 gateway 192.168.20.1.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Configure PC0 gateway 192.168.10.1 and PC1 gateway 192.168.20.1.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The interface or host shows the address from this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 16
 What you are doing: From PC0 ping 192.168.20.10.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: From PC0 ping 192.168.20.10.
 
-Expected output: The ping output shows replies and 0 percent packet loss, or a clear failure if the lab expects isolation.
+Expected output: Ping replies appear with 0 percent loss, unless this step expects isolation.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 17
 What you are doing: On the router run: show ip interface brief
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: On the router run: show ip interface brief
 
@@ -258,3 +258,23 @@ Practise reading output, not only typing commands. CCNA v2.0 adds more troublesh
 - How do you verify this VLAN or route?
 - What would `show ip interface brief` show if the interface were down?
 - Where would you place the ACL and why?
+
+## Practice resource
+Use [SubnettingPractice](https://subnettingpractice.com/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+Inter-VLAN ping fails. The subinterface is up, but the PC gateway points at the physical router IP instead of the VLAN gateway. Diagnose with `show ip interface brief` and the PC gateway setting.
+
+Hint: The PC must use the subinterface IP for its own VLAN.
+
+Verification check: Cross-VLAN ping succeeds after the gateway is corrected.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `ccna-lab3.pkt`
+- `show-ip-int-brief.png`
+- `gateway-fix.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

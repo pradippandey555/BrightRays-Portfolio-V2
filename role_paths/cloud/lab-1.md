@@ -49,7 +49,7 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Run: az account show
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: az account show
 
@@ -59,7 +59,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 2
 What you are doing: Run: az group create --name rg-cloud-lab1 --location australiaeast
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: az group create --name rg-cloud-lab1 --location australiaeast
 
@@ -69,7 +69,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 3
 What you are doing: Run: az group list --output table
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: az group list --output table
 
@@ -79,7 +79,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 4
 What you are doing: Run: az group show --name rg-cloud-lab1
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: az group show --name rg-cloud-lab1
 
@@ -89,11 +89,11 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 5
 What you are doing: Optional AWS path: aws configure, then aws sts get-caller-identity
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Optional AWS path: aws configure, then aws sts get-caller-identity
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The AWS account and caller identity print, with no secret shown.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -139,3 +139,23 @@ Before-and-after access, allowed test, denied test, and cleanup confirmation.
 - What is the shared responsibility in this lab?
 - How did you prove least privilege?
 - How did you avoid leftover billable resources?
+
+## Practice resource
+Use [Microsoft Learn Azure](https://learn.microsoft.com/en-us/training/azure/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+The resource group was created in the wrong region and has no owner tag. Move or recreate it in `australiaeast`, add the tag, then delete it and prove cleanup.
+
+Hint: Azure resource groups cannot change region in place. Recreate, then delete.
+
+Verification check: `az group exists` is false after cleanup, and the screenshot shows the tag before delete.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `az-group-create.txt`
+- `cleanup-proof.txt`
+- `README.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

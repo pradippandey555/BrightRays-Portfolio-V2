@@ -80,7 +80,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Write one finding using Criteria, Condition, Cause, Effect, Recommendation.
 
-Expected output: The document is saved and contains the sections named in this step.
+Expected output: The named file, setting, or worksheet row exists and matches this step.
 
 ### Step 7
 What you are doing: Create capa-tracker.csv and add the corrective action.
@@ -111,3 +111,24 @@ Expected output: The spreadsheet opens and shows the required columns or rows fo
 2. Use fictional user names only.
 
 Save sanitised copies only. Remove real names, emails, and secrets before publishing.
+
+## Practice resource
+Use [CIS Controls](https://www.cisecurity.org/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+The PBC tracker marks MFA as operating-effective from a policy screenshot only. Collect or simulate a user listing, MFA status export, and one failed sample, then rewrite the finding as Criteria, Condition, Cause, Effect, Recommendation.
+
+Hint: A policy screenshot is design evidence at best. Operating effectiveness needs a sample.
+
+Verification check: The finding uses all five fields, and the CAPA tracker has owner and due date.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `pbc-tracker.csv`
+- `evidence/`
+- `audit-finding.md`
+- `capa-tracker.csv`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

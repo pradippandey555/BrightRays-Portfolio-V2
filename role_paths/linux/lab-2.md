@@ -47,87 +47,87 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: Run: sudo adduser analyst
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo adduser analyst
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The new user exists.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: Set a local lab password when prompted.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Set a local lab password when prompted.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Run: sudo groupadd soclab
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo groupadd soclab
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The named object exists and matches this step.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 4
 What you are doing: Run: sudo usermod -aG soclab analyst
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo usermod -aG soclab analyst
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The command completes, and a later id check shows the new group membership.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: Run: id analyst
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: id analyst
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The user and group IDs print for the named account.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: Run: sudo mkdir -p /srv/soclab/reports
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo mkdir -p /srv/soclab/reports
 
-Expected output: The new folder exists. A later ls or file explorer view shows it.
+Expected output: The new folder exists.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 7
 What you are doing: Run: sudo chown -R analyst:soclab /srv/soclab
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo chown -R analyst:soclab /srv/soclab
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: ls -l shows the intended owner and group.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 8
 What you are doing: Run: sudo chmod 750 /srv/soclab/reports
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: sudo chmod 750 /srv/soclab/reports
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: ls -ld shows the intended mode.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 9
 What you are doing: Run: ls -ld /srv/soclab/reports
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: ls -ld /srv/soclab/reports
 
@@ -137,17 +137,17 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 10
 What you are doing: Switch user: su - analyst
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Switch user: su - analyst
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 11
 What you are doing: Run: echo finding > /srv/soclab/reports/lab2.txt
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: echo finding > /srv/soclab/reports/lab2.txt
 
@@ -157,7 +157,7 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 12
 What you are doing: Run: cat /srv/soclab/reports/lab2.txt
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Run: cat /srv/soclab/reports/lab2.txt
 
@@ -209,3 +209,23 @@ Commands, expected output, verification, and cleanup note.
 - How do you investigate a service that will not start?
 - Why is `chmod -R 777` a red flag?
 - How do you confirm SSH hardening did not lock you out?
+
+## Practice resource
+Use [Linux Journey](https://linuxjourney.com/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+A shared folder is mode 777 and `helpdesk` has full sudo. Set least privilege, prove the denied write, and save `ls -ld` plus `sudo -l`.
+
+Hint: Test as the unprivileged user. Root can write to 777 and 750 alike.
+
+Verification check: Mode is no longer 777, and helpdesk cannot write where it should not.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `ls-ld.txt`
+- `sudo-l.txt`
+- `denied-write.txt`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

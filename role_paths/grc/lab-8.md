@@ -71,7 +71,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Write a short BCP note for the highest-priority service.
 
-Expected output: The document is saved and contains the sections named in this step.
+Expected output: The named file, setting, or worksheet row exists and matches this step.
 
 ### Step 6
 What you are doing: Assemble board-pack.md with the five required sections.
@@ -80,7 +80,7 @@ Why this step matters: GRC work is only useful if another person can repeat it a
 
 Do this now: Assemble board-pack.md with the five required sections.
 
-Expected output: The document is saved and contains the sections named in this step.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 ### Step 7
 What you are doing: Add a decisions-needed list for leadership.
@@ -112,3 +112,24 @@ Expected output: The artefact named in this step exists and can be checked by an
 3. This capstone is a lab artefact, not a claim of production compliance.
 
 Save sanitised copies only. Remove real names, emails, and secrets before publishing.
+
+## Practice resource
+Use [NIST CSF 2.0](https://www.nist.gov/cyberframework) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+The board pack claims Essential Eight ML2 from a Lynis install, and the BIA has RTO but no RPO or MTPD. Repair the pack so technical findings map to ISO 27001, Essential Eight, and NIST CSF 2.0, and the BIA is complete.
+
+Hint: A tool install is not maturity. RTO without RPO is an incomplete BIA.
+
+Verification check: The pack has mapped findings, RTO, RPO, MTPD, and a decision the board can take.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `posture-findings.csv`
+- `bia.md`
+- `board-pack.md`
+- `README.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.

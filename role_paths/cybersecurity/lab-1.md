@@ -53,27 +53,27 @@ Work through one step at a time. Read the expected output before you continue.
 ### Step 1
 What you are doing: On Ubuntu run: ip addr
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: On Ubuntu run: ip addr
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 2
 What you are doing: On Kali run: ip addr
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: On Kali run: ip addr
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 3
 What you are doing: Set Ubuntu to 192.168.56.20/24 if DHCP is unavailable.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Set Ubuntu to 192.168.56.20/24 if DHCP is unavailable.
 
@@ -83,41 +83,41 @@ Success check: if the expected output is missing, use Troubleshooting before you
 ### Step 4
 What you are doing: Set Kali to 192.168.56.10/24 if needed.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Set Kali to 192.168.56.10/24 if needed.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 5
 What you are doing: From Kali ping -c 3 192.168.56.20
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: From Kali ping -c 3 192.168.56.20
 
-Expected output: The ping output shows replies and 0 percent packet loss, or a clear failure if the lab expects isolation.
+Expected output: Ping replies appear with 0 percent loss, unless this step expects isolation.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 6
 What you are doing: From Ubuntu ping -c 3 192.168.56.10
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: From Ubuntu ping -c 3 192.168.56.10
 
-Expected output: The ping output shows replies and 0 percent packet loss, or a clear failure if the lab expects isolation.
+Expected output: Ping replies appear with 0 percent loss, unless this step expects isolation.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 ### Step 7
 What you are doing: Take snapshots named lab1-clean on both VMs.
 
-Why this step matters: this action creates or checks one piece of the lab. Finish it before the next step.
+Why this step matters: complete this action and check the expected output before the next step.
 
 Do this now: Take snapshots named lab1-clean on both VMs.
 
-Expected output: The screen or command output matches this step, and no error message appears.
+Expected output: The action completes, and the lab journal records the actual output and any error.
 
 Success check: if the expected output is missing, use Troubleshooting before you continue.
 
@@ -165,3 +165,23 @@ Write the lab as a ticket: scope, evidence, competing explanations, verdict, and
 - Walk me through a suspicious login.
 - Which Event IDs matter for this case?
 - How did you test that the detection does not fire on benign activity?
+
+## Practice resource
+Use [TryHackMe](https://tryhackme.com/) for extra hands-on practice that matches this lab.
+
+## Advanced Challenge (Break-Fix / Automation / Hardening Drill)
+The Ubuntu VM can ping the internet because the adapter is bridged. Isolate both VMs on LabNet only, prove they can ping each other, and prove they cannot reach a public IP.
+
+Hint: Check adapter 1 in VirtualBox. Bridged mode is the fault.
+
+Verification check: LabNet ping works. Public ping fails.
+
+## GitHub Portfolio Proof Artefact
+Publish a folder a hiring manager can check in 30 seconds:
+- `labnet-diagram.png`
+- `ip-a-ubuntu.png`
+- `isolation-test.md`
+- One screenshot or export of the successful verification.
+- One note showing the advanced challenge failure and the fix.
+- A README summary: goal, commands or worksheet steps, result, and cleanup.
+Do not publish secrets, real personal data, street addresses, or student IDs.
