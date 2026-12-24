@@ -7,7 +7,7 @@ import shodan
 from dotenv import load_dotenv
 
 from markdown_docs import markdown_to_pdf, pdf_safe, render_markdown
-from recruiter_data import FLAGSHIP_CASES, FRAMEWORKS, RECRUITER_QUICK_VIEW, ROLE_MATRIX
+from recruiter_data import FLAGSHIP_CASES, FRAMEWORKS, GRC_ALIGNMENT, RECRUITER_QUICK_VIEW, ROLE_MATRIX
 from role_paths_catalog import CURRENTLY_LEARNING, FUTURE_LEARNING, ROLE_PATHS
 
 load_dotenv()
@@ -39,8 +39,8 @@ GRADE_LABELS = {
 
 PERSONAL_INFO = {
     "name": "Pradip Pandey",
-    "title": "SOC Analyst · Cloud Security · Cybersecurity Analyst",
-    "tagline": "Final-year Bachelor of Information Technology student targeting SOC, cloud security, and analyst roles.",
+    "title": "GRC Analyst · SOC Analyst · Cloud Security · Cybersecurity Analyst",
+    "tagline": "Bachelor of Information Technology student targeting GRC, SOC, cloud security, and analyst roles.",
     "summary": (
         "I am a Bachelor of Information Technology student at Charles Sturt University "
         "with a Diploma of Information Technology (Networking) from TAFE NSW. My current academic record "
@@ -49,15 +49,16 @@ PERSONAL_INFO = {
         "and Introduction to the Web, and Distinctions in Ethical Hacking, Ethics and Professional Practice, "
         "Cyber Security, Network Security, Cyber Security Management, Computer Systems, ICT Project Management, "
         "and Programming Principles. Coursework is nearly complete, with IT Work Placement remaining in 2027. "
-        "I build hands-on labs in SIEM detection, AWS and Azure security, network defence, and incident "
-        "investigation, and I am seeking SOC Analyst, Cloud Security, and Cybersecurity/IT Analyst "
-        "opportunities in Adelaide and remotely."
+        "I build hands-on labs in governance, risk and compliance, SIEM detection, AWS and Azure security, "
+        "network defence, and incident investigation, and I am seeking GRC Analyst, SOC Analyst, Cloud Security, "
+        "and Cybersecurity/IT Analyst opportunities in Adelaide and remotely."
     ),
     "email": "pradippandey555@gmail.com",
     "github": "pradippandey555",
     "linkedin": "pradip-pandey-317997195",
     "location": "Adelaide, SA, Australia",
-    "photo": "images/Pradip pandey.jfif",
+    "photo": "images/pradip-headshot.png",
+    "banner": "images/pradip-banner.jpg",
 }
 
 SKILLS_DATA = [
@@ -544,6 +545,7 @@ def template_context(**extra):
         "future_learning": FUTURE_LEARNING,
         "recruiter": RECRUITER_QUICK_VIEW,
         "role_matrix": ROLE_MATRIX,
+        "grc_alignment": GRC_ALIGNMENT,
         "frameworks": FRAMEWORKS,
         "flagship_cases": FLAGSHIP_CASES,
     }
@@ -605,31 +607,50 @@ def load_role_doc(slug, doc_id):
 
 
 def path_documents(slug):
+    fundamentals_title = (
+        "GRC Fundamentals and Career Playbook"
+        if slug == "grc"
+        else "Learning Fundamentals for Beginners"
+    )
     docs = [{
         "id": "fundamentals",
-        "title": "Learning Fundamentals for Beginners",
+        "title": fundamentals_title,
         "kind": "Fundamentals",
         "level": "Beginner",
     }]
-    levels = {
+    lab_dir = os.path.join(app.root_path, "role_paths", slug)
+    lab_files = []
+    if os.path.isdir(lab_dir):
+        for name in os.listdir(lab_dir):
+            if name.startswith("lab-") and name.endswith(".md"):
+                try:
+                    lab_files.append(int(name[4:-3]))
+                except ValueError:
+                    continue
+    default_levels = {
         1: "Beginner",
         2: "Beginner",
         3: "Intermediate",
-        4: "Advanced",
-        5: "Advanced Capstone",
+        4: "Intermediate",
+        5: "Advanced",
+        6: "Advanced",
+        7: "Advanced",
+        8: "Capstone",
     }
-    for index in range(1, 6):
+    for index in sorted(lab_files):
         markdown = load_role_doc(slug, f"lab-{index}") or ""
         title = f"Lab {index}"
+        level = default_levels.get(index, "Lab")
         for line in markdown.splitlines():
             if line.startswith("# "):
                 title = line[2:].strip()
-                break
+            elif line.startswith("Level:"):
+                level = line.split(":", 1)[1].strip()
         docs.append({
             "id": f"lab-{index}",
             "title": title,
             "kind": "Hands-on lab",
-            "level": levels[index],
+            "level": level,
         })
     return docs
 

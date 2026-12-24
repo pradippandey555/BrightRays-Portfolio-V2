@@ -3,8 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Pradip Pandey — Adelaide-based Bachelor of Information Technology student targeting SOC Analyst, Cloud Security, and Cybersecurity/IT Analyst roles.">
-    <title>{{ title if title else "Pradip Pandey · SOC, Cloud & Analyst Portfolio" }}</title>
+    <meta name="description" content="Pradip Pandey — Adelaide-based Bachelor of Information Technology student targeting GRC Analyst, SOC Analyst, Cloud Security, and Cybersecurity/IT Analyst roles.">
+    <meta property="og:title" content="{{ title if title else 'Pradip Pandey · GRC, SOC, Cloud & Analyst Portfolio' }}">
+    <meta property="og:description" content="Adelaide-based GRC, SOC, cloud security, and analyst portfolio with verified coursework and hands-on labs.">
+    <meta property="og:image" content="{{ url_for('static', filename='images/pradip-banner.jpg', _external=True) }}">
+    <meta property="og:type" content="website">
+    <title>{{ title if title else "Pradip Pandey · GRC, SOC, Cloud & Analyst Portfolio" }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -44,7 +48,7 @@
         <div class="wrap footer-row">
             <div>
                 <strong>Pradip Pandey</strong><br>
-                {{ personal_info.location }} · Open to SOC, cloud, and analyst roles
+                {{ personal_info.location }} · Open to GRC, SOC, cloud, and analyst roles
             </div>
             <div>
                 <a href="https://github.com/{{ personal_info.github }}" target="_blank" rel="noopener noreferrer">GitHub</a> ·

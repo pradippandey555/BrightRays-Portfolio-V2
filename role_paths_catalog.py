@@ -1,5 +1,14 @@
 ROLE_PATHS = [
     {
+        "slug": "grc",
+        "title": "Governance, Risk & Compliance (GRC)",
+        "short": "GRC",
+        "icon": "fa-scale-balanced",
+        "audience": "Entry-level GRC analyst, junior cyber risk, and compliance roles.",
+        "summary": "Priority path: policy hierarchy, ISO 27001 SoA, risk registers, Essential Eight and ASD Essentials assessments, vendor risk, audit evidence, Australian privacy playbooks, and a board-ready GRC pack.",
+        "priority": True,
+    },
+    {
         "slug": "ccna",
         "title": "CCNA Networking",
         "short": "CCNA",
@@ -67,6 +76,11 @@ ROLE_PATHS = [
 
 
 CURRENTLY_LEARNING = [
+    {
+        "title": "GRC analyst foundations",
+        "status": "Active lab practice",
+        "detail": "Policy hierarchy, ISO 27001 SoA, risk registers, Essential Eight and ASD Essentials assessments, vendor risk, and Australian privacy playbooks.",
+    },
     {
         "title": "IT Work Placement (ITC396)",
         "status": "Upcoming · Session 202760 · 2027",

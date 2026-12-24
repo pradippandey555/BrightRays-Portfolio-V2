@@ -216,12 +216,32 @@ h1 {
 
 .portrait-card { padding: 1rem; }
 
-.portrait-card img {
+.portrait-card img,
+.headshot {
     width: 100%;
-    aspect-ratio: 1;
+    height: auto;
+    max-height: 420px;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
-    border-radius: 14px;
+    object-position: center 18%;
+    border-radius: 18px;
 }
+
+.showcase-banner {
+    margin-top: 1.6rem;
+}
+
+.showcase-banner img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1400 / 349;
+    object-fit: contain;
+    border-radius: 16px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.12), 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+.grc-card { margin: 1.2rem 0 1.6rem; }
 
 .portrait-meta { padding: 1rem 0.3rem 0.3rem; }
 .portrait-meta strong { display: block; font-size: 1.1rem; }
@@ -447,9 +467,11 @@ h1 {
 .doc-row { display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
 .reader-top, .reader-layout { display: grid; gap: 1rem; }
 .reader-top { grid-template-columns: 1fr auto; align-items: end; }
-.reader-layout { grid-template-columns: 260px 1fr; align-items: start; }
+.reader-layout { grid-template-columns: 260px minmax(0, 1fr); align-items: start; }
+.reader-nav, .reader-body { min-width: 0; max-width: 100%; }
 .reader-nav { display: grid; gap: 0.55rem; position: sticky; top: 90px; }
-.reader-nav a { color: var(--muted); text-decoration: none; }
+.reader-nav a { color: var(--muted); text-decoration: none; overflow-wrap: anywhere; }
+.reader-body { overflow-wrap: anywhere; }
 .reader-nav a[aria-current="page"], .reader-nav a:hover { color: var(--accent); }
 .reader-body h1, .reader-body h2, .reader-body h3 { margin-top: 1.3rem; }
 .reader-body p, .reader-body li { color: #d5e2ec; }

@@ -1,6 +1,7 @@
 RECRUITER_QUICK_VIEW = {
     "headline": "90-second proof-of-work for hiring managers",
     "roles": [
+        "GRC Analyst (Governance, Risk & Compliance)",
         "SOC Analyst (Tier 1)",
         "Junior Network Engineer (CCNA)",
         "Cloud Security",
@@ -8,7 +9,7 @@ RECRUITER_QUICK_VIEW = {
     ],
     "location": "Adelaide, SA, Australia",
     "education": "CSU Bachelor of Information Technology, GPA 6.09 / 7.0, 186 credit points, 5 High Distinctions, 8 Distinctions. TAFE NSW Diploma of Information Technology (Networking).",
-    "tools": "Splunk SPL, Wazuh, Wireshark, Nmap, Cisco Packet Tracer, Azure/AWS free-tier labs, Python, Linux, Windows event review",
+    "tools": "Risk registers, ISO 27001 SoA workbooks, Essential Eight assessments, Splunk SPL, Wazuh, Wireshark, Nmap, Cisco Packet Tracer, Azure/AWS free-tier labs, Python, Linux",
     "honesty": "All projects below are personal labs or university exercises. This site describes study and lab work only.",
 }
 
@@ -19,6 +20,7 @@ ROLE_MATRIX = [
         "network": "Traffic and ACL logs",
         "cloud": "CloudTrail / GuardDuty review",
         "analyst": "Ticket notes and evidence",
+        "grc": "Evidence quality and control notes",
         "evidence": "https://github.com/pradippandey555/SOC-Lab",
     },
     {
@@ -27,6 +29,7 @@ ROLE_MATRIX = [
         "network": "Device syslog awareness",
         "cloud": "Activity log review",
         "analyst": "Auth and service logs",
+        "grc": "Access review evidence",
         "evidence": "/paths/cybersecurity/fundamentals",
     },
     {
@@ -35,6 +38,7 @@ ROLE_MATRIX = [
         "network": "Mail path awareness",
         "cloud": "Mailbox and identity follow-up",
         "analyst": "User-report handling",
+        "grc": "Incident notification awareness",
         "evidence": "/paths/cybersecurity/lab-4",
     },
     {
@@ -43,6 +47,7 @@ ROLE_MATRIX = [
         "network": "VLANs, OSPF, ACLs, NAT",
         "cloud": "VNet / VPC segmentation",
         "analyst": "Layered fault isolation",
+        "grc": "Boundary control mapping",
         "evidence": "https://github.com/pradippandey555/Network-Security-Project",
     },
     {
@@ -51,6 +56,7 @@ ROLE_MATRIX = [
         "network": "AAA concepts",
         "cloud": "IAM / RBAC labs",
         "analyst": "Access review notes",
+        "grc": "Joiner-mover-leaver evidence",
         "evidence": "/paths/iam",
     },
     {
@@ -59,6 +65,7 @@ ROLE_MATRIX = [
         "network": "NSG / security group rules",
         "cloud": "Azure and AWS labs",
         "analyst": "Control evidence",
+        "grc": "Cloud control testing",
         "evidence": "https://github.com/pradippandey555/SOC_LAB1",
     },
     {
@@ -67,7 +74,8 @@ ROLE_MATRIX = [
         "network": "Config templates",
         "cloud": "Bash / CloudFormation",
         "analyst": "SQL, Python, write-ups",
-        "evidence": "/paths/ict-analyst",
+        "grc": "Registers, SoA, executive memos",
+        "evidence": "/paths/grc",
     },
     {
         "requirement": "ASD Essentials, Essential Eight, ATT&CK, NIST CSF 2.0, ISO 27001",
@@ -75,9 +83,17 @@ ROLE_MATRIX = [
         "network": "Boundary and identity controls",
         "cloud": "Cloud control mapping",
         "analyst": "Gap assessment write-up",
-        "evidence": "/#frameworks",
+        "grc": "SoA, maturity scoring, residual risk",
+        "evidence": "/paths/grc/lab-4",
     },
 ]
+
+GRC_ALIGNMENT = {
+    "title": "GRC Analyst (Entry-Level / Junior Cyber Risk & Compliance)",
+    "subjects": "ITC240 Cyber Security Management DI, ITC331 Ethics and Professional Practice DI, ITC218 ICT Project Management DI, ITC358 Cyber Security DI, ITC306 Project Preparation HD, ITC308 IT Project HD, ITC211 Systems Analysis and Design CR, plus the TAFE NSW Diploma of IT (Networking).",
+    "criteria": "Entry-level GRC hiring commonly looks for policy writing, risk registers, control mapping, evidence collection, vendor questionnaires, privacy awareness, and clear executive writing.",
+    "evidence": "/paths/grc",
+}
 
 FRAMEWORKS = [
     {
@@ -97,12 +113,41 @@ FRAMEWORKS = [
         "detail": "Six functions: Govern, Identify, Protect, Detect, Respond, Recover. Useful for explaining where a lab control or detection sits.",
     },
     {
-        "name": "ISO/IEC 27001",
-        "detail": "Information security management system standard. Relevant to ICT analyst and GRC-flavoured work: risk assessment, treatment, and Annex A control evidence.",
+        "name": "ISO/IEC 27001:2022",
+        "detail": "ISMS clauses 4 to 10 and Annex A with 93 controls in four themes. GRC work uses the Statement of Applicability, risk treatment, and control evidence.",
+    },
+    {
+        "name": "ASD ISM and PSPF",
+        "detail": "The Australian Government Information Security Manual and Protective Security Policy Framework. PSPF Policy 10 still names Essential Eight Maturity Level Two for non-corporate Commonwealth entities.",
+    },
+    {
+        "name": "APRA CPS 234",
+        "detail": "Information security standard for APRA-regulated entities. Entry-level GRC work includes control evidence, incident notification awareness, and third-party assurance.",
+    },
+    {
+        "name": "Privacy Act 1988, APPs, and NDB",
+        "detail": "Australian Privacy Principles and the Notifiable Data Breaches scheme. Eligible breaches are assessed and, where required, notified to the OAIC and affected individuals.",
+    },
+    {
+        "name": "SOCI Act",
+        "detail": "Security of Critical Infrastructure obligations, including awareness of 12-hour and 72-hour cyber incident reporting windows for relevant entities.",
+    },
+    {
+        "name": "SOC 2",
+        "detail": "Trust Services Criteria used in vendor assurance. Type I reports on design at a point in time. Type II reports on operating effectiveness over a period. CUECs are complementary user entity controls.",
     },
 ]
 
 FLAGSHIP_CASES = [
+    {
+        "title": "Essential Eight and ASD Essentials GRC assessment",
+        "role": "GRC Analyst",
+        "problem": "A fictional Adelaide SME still reports Essential Eight maturity while ASD Essentials is the 2026 successor framework, and leadership needs a residual-risk view.",
+        "method": "Score the eight strategies, map them to ASD Essentials priority phases, record evidence quality, and write a 90-day remediation roadmap tied to CSU security-management coursework.",
+        "artefact": "GRC Lab 4 workbook, gap notes, and executive summary from the GRC path.",
+        "result": "A maturity assessment that keeps Essential Eight language for current contracts and rates ASD Essentials actions by evidence of effectiveness.",
+        "href": "/paths/grc/lab-4",
+    },
     {
         "title": "Suspicious authentication investigation",
         "role": "SOC Analyst (Tier 1)",

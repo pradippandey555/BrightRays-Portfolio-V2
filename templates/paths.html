@@ -4,15 +4,15 @@
 <section class="page-hero">
     <div class="wrap section-head">
         <div class="kicker">Job Role Paths</div>
-        <h1>Eight complete learning tracks</h1>
-        <p>CCNA, Cybersecurity, Cloud, Administration, IAM, DevOps, Linux, and ICT Analyst. Every fundamentals guide and lab is free to complete, readable on this site, and downloadable as a PDF.</p>
+        <h1>Nine learning tracks, GRC first</h1>
+        <p>Governance, Risk and Compliance is the priority path, followed by CCNA, Cybersecurity, Cloud, Administration, IAM, DevOps, Linux, and ICT Analyst. Every fundamentals guide and lab is free to complete, readable on this site, and downloadable as a PDF.</p>
     </div>
 </section>
 <section class="section" style="padding-top:1rem;">
     <div class="wrap path-grid">
         {% for path in role_paths %}
         <article class="card path-card">
-            <div class="kicker"><i class="fas {{ path.icon }}"></i> {{ path.short }}</div>
+            <div class="kicker"><i class="fas {{ path.icon }}"></i> {{ path.short }}{% if path.priority %} · Priority{% endif %}</div>
             <h2>{{ path.title }}</h2>
             <p>{{ path.audience }}</p>
             <p>{{ path.summary }}</p>
