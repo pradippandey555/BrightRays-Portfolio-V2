@@ -127,3 +127,13 @@ If any box is still unclear, repeat the matching lab before the capstone.
 
 ## 13. First action
 Complete Step 0 of Lab 1 only after you can open the main tool for this path and save a notes file.
+## Employer knowledge: ICT and cybersecurity analyst
+Freshers are often asked for SQL joins and aggregates, spreadsheet analysis, Power BI, requirements, user stories, and process mapping.
+
+BA workflow: Elicit, Analyse, Document, Communicate, Validate.
+
+ITIL 4: incident versus problem versus change versus request. Priority is impact times urgency.
+
+Security-flavoured analyst work: risk register, gap analysis against Essential Eight, ASD Essentials, or ISO 27001 Annex A, and control evidence.
+
+Portfolio evidence: requirements for a fictional SOC ticket improvement, SQL of incident data, dashboard of trends, and an Essential Eight to ASD Essentials gap note.

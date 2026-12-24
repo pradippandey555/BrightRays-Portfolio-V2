@@ -232,3 +232,18 @@ Portfolio tips:
 - Write three sentences: what you built, how you tested it, and what you would improve.
 - Add the write-up to GitHub or LinkedIn only after secrets and public IPs are removed.
 - Keep cloud, container, and VM resources stopped or deleted when the lab is finished.
+## Employer practice addendum
+
+## Output-reading check
+Paste or screenshot the relevant `show` command. Explain each important line in plain English.
+
+## Deliberate fault
+Break one item, such as a VLAN assignment, gateway, or OSPF network statement. Use the layered troubleshooting method and record before-and-after output.
+
+## v2.0 note
+Practise reading output, not only typing commands. CCNA v2.0 adds more troubleshooting and a 10% AI, Network Operations and Management domain.
+
+## Interview questions from this lab
+- How do you verify this VLAN or route?
+- What would `show ip interface brief` show if the interface were down?
+- Where would you place the ACL and why?

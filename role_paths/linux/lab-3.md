@@ -187,3 +187,18 @@ Portfolio tips:
 - Write three sentences: what you built, how you tested it, and what you would improve.
 - Add the write-up to GitHub or LinkedIn only after secrets and public IPs are removed.
 - Keep cloud, container, and VM resources stopped or deleted when the lab is finished.
+## Employer practice addendum
+
+## Analyst interpretation
+Record the log or command that proves the change. For auth work, check `auth.log` or `journalctl -u ssh`.
+
+## Deliberate fault
+Stop a service or use the wrong permission, then diagnose with `systemctl status` or `ls -l` before changing anything else.
+
+## Portfolio deliverable
+Commands, expected output, verification, and cleanup note.
+
+## Interview questions from this lab
+- How do you investigate a service that will not start?
+- Why is `chmod -R 777` a red flag?
+- How do you confirm SSH hardening did not lock you out?

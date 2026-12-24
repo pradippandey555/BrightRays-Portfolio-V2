@@ -456,14 +456,24 @@ h1 {
 .reader-body code { font-family: "IBM Plex Mono", monospace; color: #99f6e4; }
 .reader-body pre { background: #061017; border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem; overflow: auto; }
 .reader-body pre code { color: #e7eef4; }
+.recruiter-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1rem; }
+.matrix-hint { display: none; color: var(--muted); font-size: 0.9rem; }
+.matrix-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; }
+.matrix { width: 100%; border-collapse: collapse; min-width: 860px; }
+.matrix th, .matrix td { padding: 0.75rem 0.8rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 0.92rem; }
+.matrix th { color: var(--accent); background: #0d1a24; }
+.matrix a { color: var(--accent-2); }
+.reader-body table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; }
+.reader-body th, .reader-body td { border: 1px solid var(--line); padding: 0.45rem 0.55rem; text-align: left; font-size: 0.9rem; }
 
 @media (max-width: 900px) {
-    .hero-grid, .about-grid, .edu-grid, .contact-grid, .skills-grid, .project-grid, .cert-grid, .subject-grid, .stats, .path-grid, .reader-layout, .reader-top, .doc-row {
+    .hero-grid, .about-grid, .edu-grid, .contact-grid, .skills-grid, .project-grid, .cert-grid, .subject-grid, .stats, .path-grid, .reader-layout, .reader-top, .doc-row, .recruiter-grid {
         grid-template-columns: 1fr;
     }
 
     .doc-row { display: grid; }
     .reader-nav { position: static; }
+    .matrix-hint { display: block; }
 
     .menu-btn { display: inline-grid; place-items: center; }
 

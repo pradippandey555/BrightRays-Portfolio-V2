@@ -185,3 +185,18 @@ Portfolio tips:
 - Write three sentences: what you built, how you tested it, and what you would improve.
 - Add the write-up to GitHub or LinkedIn only after secrets and public IPs are removed.
 - Keep cloud, container, and VM resources stopped or deleted when the lab is finished.
+## Employer practice addendum
+
+## Analyst interpretation
+Record the log or command that proved the service, account, or restore worked.
+
+## Deliberate fault
+Introduce one fault, such as a stopped service or a missing restore file. Read the status before changing settings.
+
+## Portfolio deliverable
+Change note: what changed, verification, and backout step.
+
+## Interview questions from this lab
+- How do you check a failed service?
+- When did you last test a restore?
+- Why read logs before rebooting?

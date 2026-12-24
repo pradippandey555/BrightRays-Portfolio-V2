@@ -133,3 +133,18 @@ Portfolio tips:
 - Write three sentences: what you built, how you tested it, and what you would improve.
 - Add the write-up to GitHub or LinkedIn only after secrets and public IPs are removed.
 - Keep cloud, container, and VM resources stopped or deleted when the lab is finished.
+## Employer practice addendum
+
+## Analyst interpretation
+Record which identity performed the change and where the Activity Log, CloudTrail, or NSG evidence lives.
+
+## Deliberate fault
+Remove one required rule or role, observe the failure, then restore least privilege and retest.
+
+## Portfolio deliverable
+Before-and-after access, allowed test, denied test, and cleanup confirmation.
+
+## Interview questions from this lab
+- What is the shared responsibility in this lab?
+- How did you prove least privilege?
+- How did you avoid leftover billable resources?

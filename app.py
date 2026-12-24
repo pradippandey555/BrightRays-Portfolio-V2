@@ -7,6 +7,7 @@ import shodan
 from dotenv import load_dotenv
 
 from markdown_docs import markdown_to_pdf, pdf_safe, render_markdown
+from recruiter_data import FLAGSHIP_CASES, FRAMEWORKS, RECRUITER_QUICK_VIEW, ROLE_MATRIX
 from role_paths_catalog import CURRENTLY_LEARNING, FUTURE_LEARNING, ROLE_PATHS
 
 load_dotenv()
@@ -541,6 +542,10 @@ def template_context(**extra):
         "role_paths": ROLE_PATHS,
         "currently_learning": CURRENTLY_LEARNING,
         "future_learning": FUTURE_LEARNING,
+        "recruiter": RECRUITER_QUICK_VIEW,
+        "role_matrix": ROLE_MATRIX,
+        "frameworks": FRAMEWORKS,
+        "flagship_cases": FLAGSHIP_CASES,
     }
     context.update(extra)
     return context

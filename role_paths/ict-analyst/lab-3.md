@@ -145,3 +145,18 @@ Portfolio tips:
 - Write three sentences: what you built, how you tested it, and what you would improve.
 - Add the write-up to GitHub or LinkedIn only after secrets and public IPs are removed.
 - Keep cloud, container, and VM resources stopped or deleted when the lab is finished.
+## Employer practice addendum
+
+## Analyst interpretation
+Tie every recommendation to a requirement, process step, or query result.
+
+## Deliberate fault
+Use a vague requirement or an unchecked chart total, then correct it with acceptance criteria or a matching SQL count.
+
+## Portfolio deliverable
+Brief, evidence, recommendation, risk, and next step.
+
+## Interview questions from this lab
+- What makes this requirement testable?
+- How did you check the dashboard totals?
+- How would Essential Eight and ASD Essentials both appear in a gap note?

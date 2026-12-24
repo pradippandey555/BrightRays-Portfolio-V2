@@ -125,3 +125,20 @@ If any box is still unclear, repeat the matching lab before the capstone.
 
 ## 13. First action
 Complete Step 0 of Lab 1 only after you can open the main tool for this path and save a notes file.
+## Employer knowledge: identity and access management
+IAM analyst work includes access requests, joiner-mover-leaver, access reviews, and audit reporting.
+
+### Core controls
+Least privilege, RBAC, separation of duties, MFA, phishing-resistant MFA, Conditional Access signals and controls, SAML, OAuth 2.0 with PKCE, OIDC.
+
+### Privileged access
+PIM eligible versus active roles, just-in-time access, break-glass accounts.
+
+### Free labs
+Keycloak, FreeIPA, Entra ID free tier.
+
+### SC-300 alignment
+SC-300 covers user identities, authentication and access management, workload identities, and identity governance. This path does not claim the certification.
+
+### Interview scenarios
+A manager approved admin rights for an intern. How do you find accounts of people who left? A mover kept old access.

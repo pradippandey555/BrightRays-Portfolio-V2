@@ -129,3 +129,105 @@ If any box is still unclear, repeat the matching lab before the capstone.
 
 ## 13. First action
 Complete Step 0 of Lab 1 only after you can open the main tool for this path and save a notes file.
+## Employer knowledge: Tier 1 SOC and junior cyber analyst
+Australian SOC work is commonly described as Monitor, Validate, Triage, Escalate, Record. Interviews test investigation thinking. The usual question is: walk me through a suspicious login.
+
+### Investigation flow
+1. Validate the alert and confirm the source system.
+2. Gather user, host, and asset context.
+3. Analyse the indicator, including logon type and failure code.
+4. Correlate a wider time window and other log sources.
+5. Decide and document, including what would change your mind.
+6. Escalate with a plain handover if confidence or impact requires it.
+
+### Windows Event IDs
+| ID | Meaning | Analyst use |
+|---|---|---|
+| 4624 | Successful logon | Check logon type, account, source IP, workstation |
+| 4625 | Failed logon | Brute force or spray; check Status and Sub Status |
+| 4648 | Explicit credential logon | runas or stolen credentials |
+| 4672 | Special privileges | Admin session, noisy for SYSTEM |
+| 4740 | Account lockout | Often first sign of spray |
+| 4688 | Process created | Command line needs the audit GPO |
+| 4720 | User created | Persistence |
+| 4732 | Member added to local group | 4720 then 4732 can mean a backdoor admin |
+| 7045 | New service installed | Persistence or PsExec-style service |
+| 1102 | Security log cleared | High priority |
+| 4104 | PowerShell script block | Deobfuscated script content |
+
+Logon types to memorise: 2 interactive, 3 network, 5 service, 7 unlock, 10 RDP, 11 cached.
+
+4625 codes: 0xC000006A valid user wrong password; 0xC0000064 user does not exist; 0xC0000234 locked out. Many 0xC000006A across many accounts from one IP suggests password spray.
+
+### Sysmon IDs
+| ID | Meaning |
+|---|---|
+| 1 | Process creation with command line, parent, hashes |
+| 3 | Network connection |
+| 10 | Process access, including LSASS |
+| 11 | File created |
+| 12/13/14 | Registry persistence |
+| 22 | DNS query with process |
+
+Correlate processes with ProcessGuid, not PID.
+
+### Linux log sources
+- Ubuntu: `/var/log/auth.log`
+- RHEL family: `/var/log/secure`
+- `journalctl -u ssh`, `last`, `lastb`, `ss -tulpn`
+- SSH strings: Failed password, Accepted password, Invalid user
+
+### Microsoft Sentinel KQL
+```kusto
+SecurityEvent
+| where TimeGenerated > ago(1h)
+| where EventID == 4625
+| summarize Attempts = count() by TargetAccount, IpAddress
+| where Attempts > 10
+```
+
+```kusto
+SecurityEvent
+| where EventID in (4624, 4625)
+| summarize Fails = countif(EventID == 4625), Success = countif(EventID == 4624) by Account, IpAddress
+| where Fails > 10 and Success > 0
+```
+
+### Splunk SPL
+```spl
+index=windows sourcetype=WinEventLog:Security EventCode=4625 earliest=-24h
+| stats count by Account_Name, src_ip
+| where count > 5
+| sort - count
+```
+
+Wazuh is the free SIEM for labs. Test every custom rule against a malicious case and a benign look-alike.
+
+### Phishing headers
+Preserve the original `.eml`. Read Received hops bottom-up. Weigh SPF, DKIM, and DMARC together. Compare From, Reply-To, and Return-Path. If a user entered credentials: reset the password, revoke sessions, review sign-in logs, and check mailbox rules.
+
+### PCAP triage
+Use display filters such as `ip.addr ==`, `dns`, `http.request`, and `tcp.flags.syn == 1 && tcp.flags.ack == 0`. Follow TCP stream. Look for scans, cleartext credentials, odd DNS, and beaconing.
+
+### Vulnerability prioritisation
+Order: CISA KEV first, then EPSS, then CVSS as a tiebreaker, then exposure and asset criticality. CVSS should not be used alone.
+
+### Frameworks
+Teach ASD Essentials (15 October 2026) and Essential Eight together. Also know MITRE ATT&CK, NIST CSF 2.0 including Govern, NIST SP 800-61 Rev. 3, and ISO 27001.
+
+### SC-200 alignment
+From 19 January 2027, SC-200 skills cover managing a security operations environment, responding to incidents, and threat hunting. Use that as a study checklist. This path does not claim the certification.
+
+### Escalation handover template
+- Alert name and ID
+- Time in UTC and local time
+- User, host, IP
+- What was observed and what was checked
+- Queries and evidence
+- Competing explanations
+- Verdict and confidence
+- Actions taken and recommended
+- Open questions
+
+### Interview walkthrough: suspicious login
+Say the flow out loud. Name the Event IDs you would open. State one benign explanation and one malicious explanation. Finish with what you would write in the ticket.

@@ -5,7 +5,7 @@ ROLE_PATHS = [
         "short": "CCNA",
         "icon": "fa-network-wired",
         "audience": "Junior network engineer and SOC roles that need packet-level networking.",
-        "summary": "Build Cisco Packet Tracer labs from addressing and VLANs through OSPF, ACLs, and a segmented campus capstone.",
+        "summary": "CCNA 200-301 v1.1 until 2 Feb 2027, then v2.0 from 3 Feb 2027. Packet Tracer labs cover VLANs, OSPF, ACLs, troubleshooting output, and network operations.",
     },
     {
         "slug": "cybersecurity",

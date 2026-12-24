@@ -127,3 +127,16 @@ If any box is still unclear, repeat the matching lab before the capstone.
 
 ## 13. First action
 Complete Step 0 of Lab 1 only after you can open the main tool for this path and save a notes file.
+## Employer knowledge: Linux administration
+Must-haves: CLI, permissions, sudo, systemd, journald, logs, DNS, `ss`, ticketing, change windows, Bash.
+
+### Commands
+`ls -l`, `chmod`, `chown`, `useradd`, `usermod -aG`, `systemctl status`, `journalctl -u`, `df -h`, `du -sh`, `ss -tulpn`, `ip a`, `ufw status`, `crontab -l`, `tar`.
+
+### Hardening
+`PermitRootLogin no`, `PasswordAuthentication no`, key auth, default-deny firewall, updates, fail2ban, auditd, CIS awareness.
+
+### Practical exercises
+Disk full triage, service will not start, least-privilege sudo request, Bash script listing the largest directories in `/var`.
+
+Red flags: `chmod -R 777`, disabling the firewall without a reason, rebooting first, no verification.

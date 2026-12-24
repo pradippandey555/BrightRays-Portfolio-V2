@@ -179,3 +179,18 @@ Portfolio tips:
 - Write three sentences: what you built, how you tested it, and what you would improve.
 - Add the write-up to GitHub or LinkedIn only after secrets and public IPs are removed.
 - Keep cloud, container, and VM resources stopped or deleted when the lab is finished.
+## Employer practice addendum
+
+## Analyst interpretation
+Ask what this lab would look like in logs. For authentication work, name 4624 or 4625, the logon type, and one Linux auth.log string. For detection work, write the query and one benign case that must not alert.
+
+## Deliberate fault
+Break one setting on purpose, such as the wrong log source or a rule that is too broad. Record the symptom, the check you ran, and the fix.
+
+## Portfolio deliverable
+Write the lab as a ticket: scope, evidence, competing explanations, verdict, and next action.
+
+## Interview questions from this lab
+- Walk me through a suspicious login.
+- Which Event IDs matter for this case?
+- How did you test that the detection does not fire on benign activity?

@@ -133,3 +133,18 @@ Portfolio tips:
 - Write three sentences: what you built, how you tested it, and what you would improve.
 - Add the write-up to GitHub or LinkedIn only after secrets and public IPs are removed.
 - Keep cloud, container, and VM resources stopped or deleted when the lab is finished.
+## Employer practice addendum
+
+## Analyst interpretation
+Record the pipeline stage that failed or passed and the log line that proves it.
+
+## Deliberate fault
+Break a test or Dockerfile path, read the Actions log, then restore the pipeline.
+
+## Portfolio deliverable
+Repository link, successful run note, and rollback step. No secrets in the workflow.
+
+## Interview questions from this lab
+- What does CI check on every push?
+- How do you keep secrets out of Git?
+- How would you roll back a bad change?

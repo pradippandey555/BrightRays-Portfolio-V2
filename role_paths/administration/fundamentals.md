@@ -127,3 +127,18 @@ If any box is still unclear, repeat the matching lab before the capstone.
 
 ## 13. First action
 Complete Step 0 of Lab 1 only after you can open the main tool for this path and save a notes file.
+## Employer knowledge: systems administration
+### Active Directory and Group Policy
+Domains, OUs, users, groups, AGDLP, FSMO awareness. GPO order LSDOU. Verify with `gpupdate /force` and `gpresult /r`.
+
+### DNS and DHCP
+A, AAAA, CNAME, MX, PTR, SRV, TXT. Scopes, reservations, relay.
+
+### PowerShell
+`Get-ADUser`, `Get-WinEvent`, `Get-Service`, `Import-Csv`.
+
+### Operations
+Patch windows, CIS or Microsoft baselines, 3-2-1 backups, restore testing, RPO and RTO. Interviewers ask when you last restored something.
+
+### Practical test style
+A sandbox with several faults. Read logs before changing settings. Ask before rebooting. Document remaining issues.

@@ -149,3 +149,18 @@ Portfolio tips:
 - Write three sentences: what you built, how you tested it, and what you would improve.
 - Add the write-up to GitHub or LinkedIn only after secrets and public IPs are removed.
 - Keep cloud, container, and VM resources stopped or deleted when the lab is finished.
+## Employer practice addendum
+
+## Analyst interpretation
+Record who received which role and how you proved another user did not receive it.
+
+## Deliberate fault
+Assign the wrong role, observe the access review finding, then correct it.
+
+## Portfolio deliverable
+Access matrix, review note, and disabled unused account evidence.
+
+## Interview questions from this lab
+- What is the difference between authentication and authorisation?
+- How do you handle a leaver account?
+- Why is least privilege reviewed after a mover change?

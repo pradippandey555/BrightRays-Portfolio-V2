@@ -30,6 +30,7 @@ def render_markdown(markdown_text):
     code_lines = []
     in_ul = False
     in_ol = False
+    in_table = False
     paragraph = []
 
     def close_lists():
@@ -40,6 +41,12 @@ def render_markdown(markdown_text):
         if in_ol:
             html_parts.append("</ol>")
             in_ol = False
+
+    def close_table():
+        nonlocal in_table
+        if in_table:
+            html_parts.append("</table>")
+            in_table = False
 
     def flush_paragraph():
         nonlocal paragraph
@@ -60,6 +67,7 @@ def render_markdown(markdown_text):
         if line.startswith("```"):
             flush_paragraph()
             close_lists()
+            close_table()
             if in_code:
                 html_parts.append("<pre><code>" + html.escape("\n".join(code_lines)) + "</code></pre>")
                 code_lines = []
@@ -73,22 +81,42 @@ def render_markdown(markdown_text):
         if not line.strip():
             flush_paragraph()
             close_lists()
+            close_table()
             continue
         if line.startswith("# "):
             flush_paragraph()
             close_lists()
+            close_table()
             html_parts.append(f"<h1>{inline(line[2:])}</h1>")
             continue
         if line.startswith("## "):
             flush_paragraph()
             close_lists()
+            close_table()
             html_parts.append(f"<h2>{inline(line[3:])}</h2>")
             continue
         if line.startswith("### "):
             flush_paragraph()
             close_lists()
+            close_table()
             html_parts.append(f"<h3>{inline(line[4:])}</h3>")
             continue
+        if line.startswith("|") and line.endswith("|"):
+            flush_paragraph()
+            close_lists()
+            cells = [cell.strip() for cell in line.strip("|").split("|")]
+            if all(set(cell) <= set("-: ") and cell for cell in cells):
+                continue
+            if not in_table:
+                html_parts.append("<table>")
+                in_table = True
+                tag = "th"
+            else:
+                tag = "td"
+            row = "".join(f"<{tag}>{inline(cell)}</{tag}>" for cell in cells)
+            html_parts.append(f"<tr>{row}</tr>")
+            continue
+        close_table()
         if line.startswith("- "):
             flush_paragraph()
             if in_ol:
@@ -117,6 +145,8 @@ def render_markdown(markdown_text):
     close_lists()
     if in_code:
         html_parts.append("<pre><code>" + html.escape("\n".join(code_lines)) + "</code></pre>")
+    if in_table:
+        html_parts.append("</table>")
     return "\n".join(html_parts)
 
 
@@ -156,6 +186,12 @@ def markdown_to_pdf(title, markdown_text):
         elif safe.startswith("### "):
             pdf.set_font("Arial", "B", 12)
             pdf.multi_cell(0, 7, safe[4:])
+        elif safe.startswith("|") and safe.endswith("|"):
+            pdf.set_font("Arial", size=9)
+            cells = [cell.strip() for cell in safe.strip("|").split("|")]
+            if all(set(cell) <= set("-: ") and cell for cell in cells):
+                continue
+            pdf.multi_cell(0, 5, " | ".join(cells))
         elif safe.startswith("- "):
             pdf.set_font("Arial", size=11)
             pdf.multi_cell(0, 6, "- " + safe[2:])

@@ -127,3 +127,23 @@ If any box is still unclear, repeat the matching lab before the capstone.
 
 ## 13. First action
 Complete Step 0 of Lab 1 only after you can open the main tool for this path and save a notes file.
+## Employer knowledge: cloud and cloud security
+Know the shared responsibility model, IaaS/PaaS/SaaS, and Zero Trust: verify explicitly, least privilege, assume breach.
+
+### Azure focus
+- Entra ID users, groups, roles
+- RBAC roles and scopes
+- VNets, subnets, NSGs, route tables
+- Azure Monitor, Activity Log, Log Analytics
+- Microsoft Sentinel and Defender for Cloud
+- Key Vault and managed identities
+- Storage public access disabled
+
+### AWS equivalents
+IAM, VPC, security groups, CloudTrail, GuardDuty, Security Hub, AWS Config, KMS, S3 Block Public Access.
+
+### Certification alignment
+Study path often listed in ads: AZ-900, then AZ-104, then AZ-500 or SC-200. This path does not claim those certifications.
+
+### Portfolio evidence
+Least-privilege assessment: excessive policy, restricted policy, allowed test, denied test, audit log.

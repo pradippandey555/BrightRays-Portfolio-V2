@@ -126,3 +126,40 @@ If any box is still unclear, repeat the matching lab before the capstone.
 
 ## 13. First action
 Complete Step 0 of Lab 1 only after you can open the main tool for this path and save a notes file.
+## Employer knowledge: CCNA 200-301 v1.1 and v2.0
+CCNA 200-301 v1.1 remains available until 2 February 2027. v2.0 starts 3 February 2027. v1.1 domains: Network Fundamentals 20%, Network Access 20%, IP Connectivity 25%, IP Services 10%, Security Fundamentals 15%, Automation and Programmability 10%.
+
+v2.0 regroups into Network Infrastructure and Connectivity, Switching and Network Access, IP Routing, Network Services and Security, and a new AI, Network Operations and Management domain at 10%. Expect more troubleshooting and output-reading questions. This path does not claim a CCNA certificate.
+
+### Command reference
+| Task | Commands |
+|---|---|
+| Health | `show ip interface brief`, `show interfaces status`, `show version`, `show running-config` |
+| VLANs | `show vlan brief`, `show interfaces trunk` |
+| Routing | `show ip route`, `show ip route ospf` |
+| OSPF | `show ip ospf neighbor`, `show ip ospf interface brief` |
+| ACLs | `show access-lists` |
+| NAT | `show ip nat translations` |
+| Client | `ipconfig /all`, `ping`, `tracert`, `nslookup` |
+
+### Administrative distances
+Connected 0, static 1, eBGP 20, EIGRP 90, OSPF 110, RIP 120, iBGP 200.
+
+### OSPF neighbour states
+Down, Init, 2-Way, ExStart, Exchange, Loading, Full. Neighbours must match area, subnet, hello/dead timers, authentication, and MTU. ExStart often means MTU mismatch.
+
+### ACL placement
+Standard ACLs, numbered 1-99 or 1300-1999, go near the destination. Extended ACLs, numbered 100-199 or 2000-2699, go near the source. Every ACL ends with an implicit deny.
+
+### Junior troubleshooting scenarios
+1. PC cannot reach another VLAN: check IP, mask, gateway, VLAN, trunk, SVI, routing, then ACL.
+2. DHCP failure: pool, relay `ip helper-address`, or VLAN.
+3. OSPF stuck: timers, area, subnet, auth, passive interface, MTU.
+4. Err-disabled port: port security or BPDU Guard.
+5. ACL blocks legitimate traffic: order, implicit deny, wrong direction.
+6. NAT not translating: missing inside/outside or ACL mismatch.
+
+Use the method: identify, gather facts, hypothesise, test, fix, verify, document.
+
+### AI and network operations
+v2.0 adds AI and network operations. At entry level, know that telemetry, baselines, and automation can assist troubleshooting, and that an analyst still verifies the device output.

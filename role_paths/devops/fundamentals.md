@@ -128,3 +128,15 @@ If any box is still unclear, repeat the matching lab before the capstone.
 
 ## 13. First action
 Complete Step 0 of Lab 1 only after you can open the main tool for this path and save a notes file.
+## Employer knowledge: DevOps and DevSecOps
+Git clone, branch, commit, pull request, protected branches, `.gitignore`.
+
+GitHub Actions: workflows, jobs, steps, secrets, environments.
+
+Docker: image versus container, Dockerfile, `docker run`, `docker ps`, `docker logs`.
+
+Terraform: `init`, `plan`, `apply`, state.
+
+Shift-left tools: Gitleaks, Dependabot, `pip-audit`, Trivy, Semgrep awareness, SBOM awareness, OWASP Top 10, STRIDE.
+
+Australian junior ads often ask for Linux CLI, Python or Bash, networking basics, CI troubleshooting, and runbooks. AWS Cloud Practitioner is sometimes listed as desirable. This path does not claim that certification.

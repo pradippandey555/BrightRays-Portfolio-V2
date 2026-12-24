@@ -35,6 +35,89 @@
     </div>
 </section>
 
+<section class="section" id="recruiter">
+    <div class="wrap">
+        <div class="section-head">
+            <div class="kicker">Recruiter Quick-View</div>
+            <h2>{{ recruiter.headline }}</h2>
+            <p>{{ recruiter.honesty }}</p>
+        </div>
+        <div class="recruiter-grid">
+            <article class="card">
+                <h3>Target roles</h3>
+                <div class="chip-row">
+                    {% for role in recruiter.roles %}
+                    <span class="tag">{{ role }}</span>
+                    {% endfor %}
+                </div>
+                <p><strong>Location:</strong> {{ recruiter.location }}</p>
+                <p><strong>Education:</strong> {{ recruiter.education }}</p>
+                <p><strong>Lab tools:</strong> {{ recruiter.tools }}</p>
+            </article>
+            <article class="card">
+                <h3>Flagship evidence</h3>
+                <div class="role-list">
+                    {% for case in flagship_cases[:3] %}
+                    <div class="role-item">
+                        <strong>{{ case.title }}</strong>
+                        <span>{{ case.role }} · {{ case.result }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </article>
+        </div>
+        <div class="section-head" style="margin-top:2rem;">
+            <h3>Role-alignment matrix</h3>
+            <p>Common hiring requirements mapped to verified study and public lab evidence.</p>
+        </div>
+        <p class="matrix-hint">Swipe sideways to see every role column.</p>
+        <div class="matrix-wrap">
+            <table class="matrix">
+                <thead>
+                    <tr>
+                        <th>Requirement</th>
+                        <th>SOC Tier 1</th>
+                        <th>CCNA / Network</th>
+                        <th>Cloud Security</th>
+                        <th>ICT / Cyber Analyst</th>
+                        <th>Evidence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in role_matrix %}
+                    <tr>
+                        <td>{{ row.requirement }}</td>
+                        <td>{{ row.soc }}</td>
+                        <td>{{ row.network }}</td>
+                        <td>{{ row.cloud }}</td>
+                        <td>{{ row.analyst }}</td>
+                        <td><a href="{{ row.evidence }}">Open</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="frameworks">
+    <div class="wrap">
+        <div class="section-head">
+            <div class="kicker">Australian and global frameworks</div>
+            <h2>ASD Essentials, Essential Eight, and shared control language</h2>
+            <p>Australian interviews still ask about the Essential Eight. ASD Essentials, published on 15 October 2026, is the successor framework and should be discussed alongside it.</p>
+        </div>
+        <div class="skills-grid">
+            {% for item in frameworks %}
+            <article class="card">
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.detail }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
 <section class="section" id="about">
     <div class="wrap about-grid">
         <div class="card">
@@ -97,6 +180,27 @@
     <div class="wrap">
         <div class="section-head">
             <div class="kicker">Hands-on work</div>
+            <h2>Flagship proof-of-work</h2>
+            <p>Each case is written as problem, method, artefact, and verified result. These are personal labs or university exercises.</p>
+        </div>
+        <div class="project-grid">
+            {% for case in flagship_cases %}
+            <article class="card project-card">
+                <div class="project-top">
+                    <span class="tag">{{ case.role }}</span>
+                </div>
+                <h3>{{ case.title }}</h3>
+                <p><strong>Problem:</strong> {{ case.problem }}</p>
+                <p><strong>Method:</strong> {{ case.method }}</p>
+                <p><strong>Artefact:</strong> {{ case.artefact }}</p>
+                <p><strong>Result:</strong> {{ case.result }}</p>
+                <div class="project-actions">
+                    <a class="btn btn-secondary" href="{{ case.href }}">Open evidence</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        <div class="section-head" style="margin-top:2rem;">
             <h2>Featured labs and repositories</h2>
             <p>Public GitHub projects and documented lab manuals. Filter by the role you are hiring for.</p>
         </div>
