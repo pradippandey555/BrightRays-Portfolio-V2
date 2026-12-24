@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="wrap section-head">
+        <div class="kicker"><i class="fas {{ path.icon }}"></i> {{ path.short }}</div>
+        <h1>{{ path.title }}</h1>
+        <p>{{ path.summary }}</p>
+        <p>{{ path.audience }}</p>
+    </div>
+</section>
+<section class="section" style="padding-top:1rem;">
+    <div class="wrap">
+        <div class="doc-list">
+            {% for doc in documents %}
+            <article class="card doc-row">
+                <div>
+                    <span class="tag">{{ doc.kind }}</span>
+                    <span class="tag">{{ doc.level }}</span>
+                    <h2>{{ doc.title }}</h2>
+                </div>
+                <div class="project-actions">
+                    <a class="btn btn-primary" href="{{ url_for('path_reader', slug=path.slug, doc_id=doc.id) }}">Read online</a>
+                    <a class="btn btn-secondary" href="{{ url_for('path_pdf', slug=path.slug, doc_id=doc.id) }}">Download PDF</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

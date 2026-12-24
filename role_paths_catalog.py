@@ -1,0 +1,129 @@
+ROLE_PATHS = [
+    {
+        "slug": "ccna",
+        "title": "CCNA Networking",
+        "short": "CCNA",
+        "icon": "fa-network-wired",
+        "audience": "Junior network engineer and SOC roles that need packet-level networking.",
+        "summary": "Build Cisco Packet Tracer labs from addressing and VLANs through OSPF, ACLs, and a segmented campus capstone.",
+    },
+    {
+        "slug": "cybersecurity",
+        "title": "Cybersecurity",
+        "short": "Cybersecurity",
+        "icon": "fa-shield-halved",
+        "audience": "SOC Analyst and junior defensive security roles.",
+        "summary": "Progress from an isolated lab and reconnaissance to packet analysis, detection engineering, and incident response.",
+    },
+    {
+        "slug": "cloud",
+        "title": "Cloud",
+        "short": "Cloud",
+        "icon": "fa-cloud",
+        "audience": "Cloud security and cloud engineering pathways on Azure and AWS free tiers.",
+        "summary": "Stand up free-tier cloud networks, identity, logging, and a monitored workload, then clean everything up.",
+    },
+    {
+        "slug": "administration",
+        "title": "Systems Administration",
+        "short": "Administration",
+        "icon": "fa-server",
+        "audience": "Systems administrator and IT operations roles.",
+        "summary": "Practise users, services, name resolution, patching, backups, and a hardened file-server capstone.",
+    },
+    {
+        "slug": "iam",
+        "title": "Identity & Access Management",
+        "short": "IAM",
+        "icon": "fa-id-badge",
+        "audience": "IAM analyst and cloud identity roles.",
+        "summary": "Use Keycloak and free identity tooling to model users, roles, least privilege, and access reviews.",
+    },
+    {
+        "slug": "devops",
+        "title": "DevOps",
+        "short": "DevOps",
+        "icon": "fa-gears",
+        "audience": "Junior DevOps and DevSecOps roles.",
+        "summary": "Move from Git and Docker to GitHub Actions, Terraform, and a secured delivery pipeline.",
+    },
+    {
+        "slug": "linux",
+        "title": "Linux",
+        "short": "Linux",
+        "icon": "fa-terminal",
+        "audience": "Linux administration, SOC, and cloud support roles.",
+        "summary": "Learn the shell, permissions, SSH, logs, and a CIS-inspired hardening capstone on Ubuntu.",
+    },
+    {
+        "slug": "ict-analyst",
+        "title": "ICT Analyst",
+        "short": "ICT Analyst",
+        "icon": "fa-chart-column",
+        "audience": "ICT analyst, business analyst, and security analyst reporting roles.",
+        "summary": "Gather requirements, model processes, analyse data in SQLite and Python, and publish a free Power BI dashboard.",
+    },
+]
+
+
+CURRENTLY_LEARNING = [
+    {
+        "title": "Ethical Hacking (ITC398)",
+        "status": "In progress · CSU 2026",
+        "detail": "Final-year Charles Sturt University subject covering authorised offensive testing, scoping, and defensive takeaways.",
+    },
+    {
+        "title": "IT Project and IT Work Placement",
+        "status": "In progress · CSU 2026",
+        "detail": "ITC308 IT Project and ITC396 IT Work Placement, alongside Project Preparation, Ethics, and Personal Portfolio.",
+    },
+    {
+        "title": "SOC detection and SIEM engineering",
+        "status": "Active lab practice",
+        "detail": "Splunk SPL detections, alert triage notes, and investigation write-ups from the public SOC lab repositories.",
+    },
+    {
+        "title": "Azure cloud security",
+        "status": "Active lab practice",
+        "detail": "VNets, NSGs, identity, and logging patterns practised in Azure labs and the Azure-hosted portfolio.",
+    },
+    {
+        "title": "CCNA networking labs",
+        "status": "Active lab practice",
+        "detail": "Packet Tracer work on VLANs, routing, ACLs, and segmentation, building on the TAFE NSW networking diploma.",
+    },
+]
+
+
+FUTURE_LEARNING = [
+    {
+        "title": "Microsoft AZ-500",
+        "status": "Planned certification goal",
+        "detail": "Azure Security Engineer study path. Planned future target.",
+    },
+    {
+        "title": "Microsoft SC-200",
+        "status": "Planned certification goal",
+        "detail": "Security Operations Analyst study path aligned with SOC detection and response work.",
+    },
+    {
+        "title": "CompTIA CySA+",
+        "status": "Planned certification goal",
+        "detail": "Analyst-focused security certification goal covering detection, analysis, and response.",
+    },
+    {
+        "title": "IAM and Zero Trust architecture",
+        "status": "Planned learning goal",
+        "detail": "Identity lifecycle, conditional access, and least-privilege design for cloud and hybrid environments.",
+    },
+    {
+        "title": "DevSecOps and Kubernetes hardening",
+        "status": "Planned learning goal",
+        "detail": "Secure pipelines, image scanning, and cluster baseline controls after the current DevSecOps coursework.",
+    },
+    {
+        "title": "Threat hunting",
+        "status": "Planned learning goal",
+        "detail": "Hypothesis-driven hunts using endpoint, identity, and network telemetry after core SOC triage practice.",
+    },
+]

@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="wrap section-head">
+        <div class="kicker">Job Role Paths</div>
+        <h1>Eight complete learning tracks</h1>
+        <p>CCNA, Cybersecurity, Cloud, Administration, IAM, DevOps, Linux, and ICT Analyst. Every fundamentals guide and lab is free to complete, readable on this site, and downloadable as a PDF.</p>
+    </div>
+</section>
+<section class="section" style="padding-top:1rem;">
+    <div class="wrap path-grid">
+        {% for path in role_paths %}
+        <article class="card path-card">
+            <div class="kicker"><i class="fas {{ path.icon }}"></i> {{ path.short }}</div>
+            <h2>{{ path.title }}</h2>
+            <p>{{ path.audience }}</p>
+            <p>{{ path.summary }}</p>
+            <div class="project-actions">
+                <a class="btn btn-primary" href="{{ url_for('path_detail', slug=path.slug) }}">Open path</a>
+                <a class="btn btn-secondary" href="{{ url_for('path_reader', slug=path.slug, doc_id='fundamentals') }}">Read fundamentals</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

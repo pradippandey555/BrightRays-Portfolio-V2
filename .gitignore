@@ -7,3 +7,10 @@ __pycache__/
 
 # Environment folder
 venv/
+
+# Local OS files
+.DS_Store
+
+# Do not commit uploaded academic records
+uploads/
+*.pdf
