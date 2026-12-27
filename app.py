@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, flash, redirect, url_for, jsonify, send_file
 from flask_mail import Mail, Message
 from fpdf import FPDF
+from werkzeug.middleware.proxy_fix import ProxyFix
 import io
 import os
 import shodan
@@ -13,6 +14,9 @@ from role_paths_catalog import CURRENTLY_LEARNING, FUTURE_LEARNING, ROLE_PATHS
 load_dotenv()
 
 app = Flask(__name__)
+# Trust one reverse-proxy hop (Heroku router or Azure App Service) so
+# request.scheme, host, and url_for(_external=True) follow X-Forwarded-* headers.
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_port=1, x_prefix=1)
 app.secret_key = os.getenv("SECRET_KEY", "default-secret-key-change-me")
 
 app.config["MAIL_SERVER"] = "smtp.gmail.com"
@@ -952,4 +956,5 @@ def handle_terminal_command():
 
 
 if __name__ == "__main__":
-    app.run(debug=False)
+    port = int(os.environ.get("PORT", "5000"))
+    app.run(host="0.0.0.0", port=port, debug=False)
